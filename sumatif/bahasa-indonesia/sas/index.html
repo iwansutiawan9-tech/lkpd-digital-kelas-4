@@ -1,1 +1,2038 @@
+<!doctype html>
+<!-- MESIN ASESMEN SUMATIF V4.3 (LMS INTEGRATED — NISN, KKTP, GRAFIK TP & ANALISIS BUTIR) -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sumatif Akhir Semester (SAS) Bahasa Indonesia - Kelas IV</title>
+<style>
+:root{
+  --green:#059669;--green2:#047857;--mint:#d1fae5;--mint-soft:#ecfdf5;
+  --ink:#0f172a;--slate:#334155;--muted:#64748b;--line:#e2e8f0;
+  --white:#ffffff;--blue:#0284c7;--blue-soft:#e0f2fe;--blue-dark:#0369a1;
+  --amber:#d97706;--amber-soft:#fef3c7;--red:#dc2626;--red-soft:#fee2e2;
+  --purple:#7c3aed;--purple-soft:#ede9fe;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:linear-gradient(135deg,#ecfdf5,#f0f9ff 55%,#fffbeb);
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  color:var(--ink);line-height:1.65;overflow-x:hidden;padding-bottom:56px;
+}
 
+/* APPBAR & PROGRESS BAR */
+.appbar{
+  position:sticky;top:0;z-index:50;display:flex;gap:10px;align-items:center;
+  justify-content:space-between;padding:12px 18px;
+  background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);flex-wrap:wrap;
+}
+.brand{font-weight:900;color:var(--green2);font-size:14.5px;letter-spacing:.2px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.status-banner{
+  display:none;font-size:13px;font-weight:800;color:var(--blue-dark);
+  background:var(--blue-soft);padding:8px 14px;border-radius:999px;
+}
+button{
+  border:0;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;
+  transition:.2s transform,.2s box-shadow;font-family:inherit;font-size:14px;
+}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,0.09)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-light{background:#f1f5f9;color:#334155}
+.btn-main{background:var(--green);color:#fff}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-amber{background:var(--amber);color:#fff}
+
+.progress{height:6px;background:var(--mint);position:sticky;top:61px;z-index:49}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--blue));transition:.25s}
+
+/* SHEET & HERO */
+.sheet{
+  width:min(1040px,calc(100% - 24px));margin:20px auto;background:var(--white);
+  border-radius:24px;box-shadow:0 12px 35px rgba(15,23,42,0.06);
+  padding:28px;border:1px solid var(--line);
+}
+.hero{display:grid;grid-template-columns:1.75fr .75fr;gap:20px;align-items:stretch}
+.hero-card{
+  background:linear-gradient(135deg,#ecfdf5,#e0f2fe);
+  border-radius:22px;padding:24px;border:1px solid #a7f3d0;
+}
+.badge{
+  display:inline-block;background:var(--green);color:#fff;
+  padding:6px 14px;border-radius:999px;font-weight:900;font-size:12px;
+  margin-bottom:10px;letter-spacing:.4px;
+}
+h1{font-size:clamp(22px,3.4vw,32px);line-height:1.18;margin:6px 0 10px;font-weight:900}
+h2{margin:0;font-size:20px;font-weight:900}
+p{line-height:1.7;font-size:15px;color:var(--slate);margin:0 0 10px}
+
+.mission{
+  background:#fffbeb;border-radius:20px;padding:22px;display:flex;
+  flex-direction:column;justify-content:center;text-align:center;
+  font-size:14.5px;border:2px dashed #f59e0b;
+}
+.mission-icon{font-size:52px;margin-bottom:8px}
+
+.tp-box{
+  background:#fff;border-radius:14px;padding:12px 16px;margin:12px 0;
+  font-size:13.5px;border:1px solid #cbd5e1;
+}
+.tp-box ul{margin:6px 0 0;padding-left:18px}
+.tp-box li{margin-bottom:5px;color:var(--slate)}
+
+/* IDENTITAS FORM */
+.idgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.field label{display:block;font-size:13px;font-weight:800;color:#334155;margin-bottom:6px}
+input:not([type="radio"]):not([type="checkbox"]),textarea,select{
+  width:100%;font:inherit;border:2px solid #cbd5e1;border-radius:12px;
+  padding:11px 14px;outline:none;background:#fff;font-size:14.5px;font-weight:600;
+  color:var(--ink);
+}
+input:not([type="radio"]):not([type="checkbox"]):focus,textarea:focus,select:focus{
+  border-color:var(--green);box-shadow:0 0 0 3px rgba(5,150,105,0.15);
+}
+input[readonly]{background:#f1f5f9;color:#1e293b}
+.nisn-feedback{font-size:12.5px;font-weight:800;margin-top:6px;min-height:18px}
+.nisn-ok{color:var(--green2)}
+.nisn-err{color:var(--red)}
+.nisn-wait{color:var(--blue-dark)}
+
+/* SECTION HEADERS & BANNERS */
+.section-title{
+  display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--mint);
+  padding-bottom:12px;margin-bottom:18px;
+}
+.num{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:var(--green);color:#fff;font-weight:900;flex:0 0 auto;font-size:18px;
+}
+.tip{
+  background:#fff9d6;border-left:5px solid #f2d73a;padding:14px 16px;
+  border-radius:12px;margin:14px 0;font-size:14.5px;
+}
+.sub-banner{
+  background:linear-gradient(90deg,#047857,#0284c7);color:#fff;
+  padding:12px 16px;border-radius:14px;font-weight:900;font-size:15px;
+  margin:26px 0 14px;box-shadow:0 4px 12px rgba(2,132,199,0.16);
+}
+.sub-banner:first-of-type{margin-top:6px}
+
+/* QUESTION CARDS & STIMULUS */
+.question-card{
+  background:#f8fafc;border:2px solid #e2e8f0;border-radius:18px;
+  padding:20px;margin-bottom:18px;
+}
+.question-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:10px;flex-wrap:wrap;gap:8px;
+}
+.q-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.q-number{
+  font-weight:900;color:var(--green2);background:var(--mint);
+  padding:4px 12px;border-radius:8px;font-size:13px;
+}
+.q-tp{
+  font-weight:800;color:var(--blue-dark);background:var(--blue-soft);
+  padding:4px 10px;border-radius:8px;font-size:12px;
+}
+.q-weight{
+  font-size:12px;font-weight:800;color:var(--muted);
+  background:#e2e8f0;padding:4px 10px;border-radius:8px;
+}
+.stimulus-box{
+  background:#ffffff;border:2px solid #e2e8f0;border-left:5px solid var(--green);
+  border-radius:12px;padding:14px 16px;margin:10px 0 12px;font-size:14.5px;
+  color:var(--slate);
+}
+.svg-wrap{
+  margin:10px 0 6px;display:flex;justify-content:center;
+  background:#fff;border-radius:12px;overflow:hidden;
+}
+.svg-wrap svg{max-width:100%;height:auto;display:block}
+.stim-caption{
+  font-size:12.5px;color:var(--muted);font-style:italic;
+  margin-top:8px;text-align:center;line-height:1.45;
+}
+
+/* GAMBAR GITHUB & VIDEO GOOGLE DRIVE */
+.stim-img-wrap{
+  margin:10px 0 4px;padding:12px;background:#f8fafc;border:1.5px solid #e2e8f0;
+  border-radius:14px;display:flex;flex-direction:column;align-items:center;
+}
+.stim-img-wrap img{
+  max-width:100%;max-height:340px;border-radius:12px;object-fit:contain;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);background:#fff;display:block;
+}
+.img-fallback-note{
+  display:none;font-size:12.5px;color:var(--amber);font-weight:700;
+  background:var(--amber-soft);padding:8px 12px;border-radius:10px;margin-top:6px;
+}
+.video-wrap{
+  position:relative;width:100%;aspect-ratio:16/9;max-width:680px;margin:10px auto 8px;
+  border-radius:14px;overflow:hidden;background:#0f172a;
+  box-shadow:0 6px 18px rgba(15,23,42,0.14);border:2px solid #cbd5e1;
+}
+.video-wrap iframe{
+  position:absolute;inset:0;width:100%;height:100%;border:0;display:block;
+}
+.video-fallback{
+  margin-top:8px;background:#f0f9ff;border:1.5px solid #bae6fd;
+  border-radius:10px;padding:8px 12px;font-size:13.5px;
+}
+.video-fallback summary{
+  cursor:pointer;font-weight:800;color:var(--blue-dark);outline:none;
+}
+.video-fallback p{margin:8px 0 2px;font-size:13.5px;color:var(--slate)}
+
+/* TABLES, INFOGRAPHIC & STORYBOARD */
+.stim-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}
+.stim-table th,.stim-table td{
+  border:1px solid #cbd5e1;padding:8px 10px;text-align:left;
+}
+.stim-table th{background:#ecfdf5;color:var(--green2);font-weight:800}
+
+.infographic-poster{
+  margin-top:10px;background:linear-gradient(135deg,#ecfdf5,#e0f2fe);
+  border:2px solid #10b981;border-radius:16px;padding:16px;
+}
+.infographic-title{
+  text-align:center;font-weight:900;color:#065f46;font-size:15.5px;
+  margin-bottom:12px;letter-spacing:.3px;
+}
+.infographic-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.info-step{
+  background:#fff;border:1.5px solid #a7f3d0;border-radius:12px;padding:10px 12px;
+  display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:var(--ink);
+}
+.info-step .ico{
+  width:36px;height:36px;border-radius:10px;background:#d1fae5;display:grid;
+  place-items:center;font-size:19px;flex:0 0 auto;
+}
+
+.storyboard{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));
+  gap:10px;margin-top:10px;
+}
+.sb-panel{
+  background:linear-gradient(180deg,#f8fafc,#ffffff);
+  border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.sb-tag{
+  display:inline-block;align-self:flex-start;background:var(--blue-soft);
+  color:var(--blue-dark);font-size:11px;font-weight:900;
+  padding:2px 8px;border-radius:999px;
+}
+.sb-scene{
+  font-size:28px;text-align:center;background:#f0fdf4;
+  border-radius:10px;padding:8px 4px;letter-spacing:3px;
+}
+.sb-desc{font-size:13px;line-height:1.5;color:var(--slate)}
+
+/* OPTIONS, PGK & MENJODOHKAN */
+.options-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.option-item{
+  display:flex;align-items:flex-start;gap:10px;background:#fff;
+  border:2px solid #e2e8f0;padding:11px 14px;border-radius:12px;
+  cursor:pointer;font-size:14.5px;font-weight:600;transition:.15s;
+}
+.option-item:hover{border-color:var(--green);background:#f0fdf4}
+.option-item input{width:auto;margin:3px 0 0;flex:0 0 auto;transform:scale(1.15)}
+.pgk-hint{font-size:12.5px;font-weight:800;color:var(--amber);margin-top:8px}
+
+.mj-legend{
+  background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;
+  padding:10px 14px;margin-bottom:10px;font-size:13.5px;color:#1e3a8a;
+}
+.mj-box{display:flex;flex-direction:column;gap:8px}
+.mj-row{
+  display:grid;grid-template-columns:1.25fr 1fr;gap:10px;align-items:center;
+  background:#fff;border:2px solid #e2e8f0;border-radius:12px;padding:10px 12px;
+}
+.mj-premise{font-weight:700;font-size:14px;color:var(--ink)}
+
+/* TEACHER RUBRIC & GRADING */
+.teacher-rubric{
+  display:none;margin-top:12px;background:var(--purple-soft);
+  border-left:4px solid var(--purple);border-radius:10px;
+  padding:10px 14px;font-size:13px;color:#3b0764;
+}
+.teacher-rubric.show{display:block}
+.grading-row{
+  display:none;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;
+  background:#fffbeb;padding:12px 14px;border-radius:12px;border:2px dashed #f59e0b;
+}
+.grading-row.show{display:flex}
+.grading-row input[type="number"]{
+  width:110px;text-align:center;font-weight:900;color:var(--green2);background:#fff;
+}
+
+/* SCORE CARD, HIGHLIGHTS & TP CHART */
+.score-card-display{
+  display:none;background:linear-gradient(135deg,#f0fdf4,#dcfce7);
+  border:3px solid var(--green);border-radius:20px;padding:18px;
+  text-align:center;margin-top:16px;
+}
+.score-card-display.remedial{
+  background:linear-gradient(135deg,#fef2f2,#fee2e2);border-color:var(--red);
+}
+.score-big{font-size:48px;font-weight:900;color:var(--green2);line-height:1.1;margin:6px 0}
+.score-card-display.remedial .score-big{color:var(--red)}
+
+.tp-highlights{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.hl-card{border-radius:16px;padding:16px;border:2px solid transparent}
+.hl-best{background:#ecfdf5;border-color:#6ee7b7}
+.hl-improve{background:#fff7ed;border-color:#fdba74}
+.hl-label{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.hl-value{font-size:20px;font-weight:900;color:var(--ink);margin:4px 0}
+.hl-sub{font-size:13px;color:var(--slate);font-weight:600}
+
+.chart-panel{
+  background:#f8fafc;border:2px solid #cbd5e1;border-radius:18px;
+  padding:18px;margin-bottom:18px;
+}
+.chart-header{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px;margin-bottom:16px;
+}
+.chart-legend{display:flex;gap:14px;font-size:12.5px;font-weight:800;color:var(--slate);flex-wrap:wrap}
+.chart-legend .dot{
+  display:inline-block;width:11px;height:11px;border-radius:3px;
+  margin-right:5px;vertical-align:middle;
+}
+.tp-chart-list{display:flex;flex-direction:column;gap:14px;padding-top:14px}
+.tp-bar-row{display:grid;grid-template-columns:210px 1fr 56px;gap:12px;align-items:center}
+.tp-bar-name{font-weight:900;font-size:13.5px;color:var(--ink);line-height:1.25}
+.tp-bar-name small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);margin-top:2px}
+.tp-bar-track{
+  position:relative;height:30px;background:#e2e8f0;border-radius:999px;
+  overflow:visible;
+}
+.tp-bar-fill{
+  height:100%;border-radius:999px;display:flex;align-items:center;
+  justify-content:flex-end;padding-right:10px;color:#fff;font-size:12px;
+  font-weight:900;transition:width .4s ease;min-width:14px;
+}
+.tp-bar-fill.pass{background:linear-gradient(90deg,#10b981,#059669)}
+.tp-bar-fill.warn{background:linear-gradient(90deg,#f97316,#ef4444)}
+.kktp-line{
+  position:absolute;top:-5px;bottom:-5px;width:2px;
+  border-left:2px dashed #0f172a;z-index:3;pointer-events:none;
+}
+.kktp-line-tag{
+  position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+  background:#0f172a;color:#fff;font-size:10px;font-weight:900;
+  padding:2px 6px;border-radius:6px;white-space:nowrap;
+}
+.tp-bar-pct{font-size:14.5px;font-weight:900;text-align:right}
+
+.recap-box{background:#fff;border:2px solid #cbd5e1;border-radius:16px;padding:16px;margin-top:16px}
+.recap-table{width:100%;border-collapse:collapse;margin-top:10px}
+.recap-table th,.recap-table td{
+  border:1px solid #e2e8f0;padding:10px 12px;font-size:13.5px;text-align:left;
+}
+.recap-table th{background:var(--mint);color:var(--green2);font-weight:900}
+.pill-tuntas{
+  display:inline-block;background:#d1fae5;color:#065f46;
+  padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;
+}
+.pill-belum{
+  display:inline-block;background:#fee2e2;color:#991b1b;
+  padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;
+}
+
+.grade-panel{display:none}
+.grade-panel.show{display:block}
+.teacher-status{
+  background:#fef3c7;border-left:5px solid #f59e0b;padding:12px 16px;
+  border-radius:12px;margin-bottom:16px;font-size:14px;
+}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.modal{
+  position:fixed;inset:0;background:rgba(15,23,42,0.55);
+  display:none;place-items:center;z-index:100;padding:18px;
+}
+.modal-card{
+  width:min(500px,100%);background:#fff;border-radius:22px;padding:24px;
+  text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2);
+}
+.spinner{
+  width:40px;height:40px;border:5px solid #d1fae5;border-top-color:var(--green);
+  border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 12px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:780px){
+  .hero,.idgrid,.tp-highlights,.infographic-grid,.mj-row{grid-template-columns:1fr}
+  .tp-bar-row{grid-template-columns:1fr;gap:6px}
+  .tp-bar-pct{text-align:left}
+  .sheet{padding:16px}
+  .actions button{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- APPBAR & PROGRESS -->
+<div class="appbar">
+  <div class="brand">📘 ASESMEN SUMATIF • BAHASA INDONESIA KELAS IV</div>
+  <div class="top-actions" id="topActions">
+    <button type="button" class="btn-light" id="saveDraftBtn">💾 Simpan Draf</button>
+    <button type="button" class="btn-main" id="submitBtn">📤 Kirim Jawaban</button>
+  </div>
+  <div class="status-banner" id="statusBanner">✅ Jawaban Sumatif Tersimpan di LMS</div>
+</div>
+<div class="progress"><i id="progressBar"></i></div>
+
+<form id="sumatifForm" onsubmit="return false;">
+  <!-- 1. IDENTITAS SISWA -->
+  <section class="sheet">
+    <div class="hero">
+      <div class="hero-card">
+        <span class="badge">ASESMEN SUMATIF • SAS (BAB 1–4)</span>
+        <h1 id="examTitleDisplay">Sumatif Akhir Semester (SAS) Bahasa Indonesia</h1>
+        <p><b>Mata Pelajaran:</b> <span id="subjectDisplay">Bahasa Indonesia</span> • <b>Kelas:</b> IV • <b>KKTP:</b> <span id="kktpDisplay">75</span></p>
+
+        <div class="tp-box">
+          <b>Tujuan Pembelajaran (TP) Bab 1 – Bab 4:</b>
+          <ul>
+            <li><b>TP1 (Bab 1 - Sudah Besar):</b> Memaknai teks narasi dan kosakata baru bermakna denotatif dari bacaan lingkungan sekitar, serta menerapkan kaidah kalimat transitif-intransitif dan tanda baca yang tepat.</li>
+            <li><b>TP2 (Bab 2 - Di Bawah Atap):</b> Memahami kosakata terkait kelistrikan dan hemat energi di rumah, menerapkan kaidah awalan 'me-' dan kalimat majemuk setara, serta menyusun paragraf deskripsi.</li>
+            <li><b>TP3 (Bab 3 - Lihat Sekitar):</b> Memaknai kosakata rambu lalu lintas dan lingkungan sekitar, menerapkan kaidah awalan 'ber-', serta menyusun teks argumentasi dan deskripsi.</li>
+            <li><b>TP4 (Bab 4 - Meliuk dan Menerjang):</b> Mengidentifikasi ide pokok dan ide pendukung pada teks informatif, menggunakan majas personifikasi dan kalimat persuasif, serta menyusun daftar pertanyaan wawancara berbasis ADiKSiMBa.</li>
+          </ul>
+        </div>
+
+        <div class="score-card-display" id="scoreCardDisplay">
+          <div style="font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:1px">Nilai Akhir Sumatif</div>
+          <div class="score-big" id="finalScoreBig">0</div>
+          <div id="kktpBadgeText" style="font-weight:800;font-size:14px"></div>
+        </div>
+
+        <div class="idgrid">
+          <div class="field">
+            <label>NISN Siswa <span style="color:var(--red)">*</span></label>
+            <input type="text" id="inNisn" name="nisn" inputmode="numeric" placeholder="Ketik NISN lalu cocokkan..." required autocomplete="off">
+            <div class="nisn-feedback nisn-wait" id="nisnStatus">⏳ Memuat data siswa dari database sekolah...</div>
+          </div>
+
+          <div class="field">
+            <label>Hari / Tanggal <span style="color:var(--red)">*</span></label>
+            <input type="date" id="inTanggal" name="tanggal" required>
+            <div class="nisn-feedback" id="tanggalFormatted" style="color:var(--muted)"></div>
+          </div>
+
+          <div class="field">
+            <label>Nama Lengkap Siswa (Otomatis dari NISN)</label>
+            <input type="text" id="inNama" name="nama" placeholder="Terisi otomatis setelah NISN cocok" readonly required>
+          </div>
+
+          <div class="field">
+            <label>Kelas / Rombel (Otomatis dari NISN) &amp; No. Absen (Opsional)</label>
+            <div style="display:grid;grid-template-columns:1.3fr .7fr;gap:8px;">
+              <input type="text" id="inKelas" name="kelas" placeholder="Kelas / Rombel" readonly>
+              <input type="number" id="inAbsen" name="absen" placeholder="No. Absen">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mission">
+        <div class="mission-icon">📖</div>
+        <b>🛡️ Mode Asesmen Aktif</b>
+        <p style="margin-top:8px;">Masukkan <b>NISN</b> terdaftar agar identitas terverifikasi otomatis. Simak bacaan, gambar, grafik, dan video dengan saksama, lalu kerjakan 40 butir soal dengan jujur tanpa berpindah tab.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PETUNJUK & KOMPOSISI PENILAIAN -->
+  <section class="sheet">
+    <div class="section-title"><div class="num">2</div><h2>📋 Petunjuk &amp; Komposisi Penilaian</h2></div>
+    <div class="tip">
+      <b>Kriteria Ketercapaian Tujuan Pembelajaran (KKTP):</b> Nilai minimal tuntas adalah <b><span id="kktpTip">75</span></b>.
+      Rumus Nilai Akhir: <code>(Skor Perolehan / 56) × 100</code>.
+    </div>
+    <div style="overflow-x:auto">
+      <table class="recap-table">
+        <thead>
+          <tr><th>Jenis Soal</th><th>Butir Soal</th><th>Jumlah &amp; Bobot</th><th>Total Poin</th><th>Sistem Penilaian</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pilihan Ganda (PG)</td><td>No. 1 – 8</td><td>8 soal × 1 poin</td><td>8 Poin</td><td>Otomatis sesuai kunci</td></tr>
+          <tr><td>Pilihan Ganda Kompleks (PGK)</td><td>No. 9 – 16</td><td>8 soal × 2 poin</td><td>16 Poin</td><td>Otomatis (Skor Parsial: benar 2 = 2, benar 1 = 1)</td></tr>
+          <tr><td>Benar / Salah (BS)</td><td>No. 17 – 24</td><td>8 soal × 1 poin</td><td>8 Poin</td><td>Otomatis sesuai kunci</td></tr>
+          <tr><td>Menjodohkan (MJ)</td><td>No. 25 – 28</td><td>4 soal × 2 poin</td><td>8 Poin</td><td>Otomatis sesuai kunci (benar semua 3 pasangan)</td></tr>
+          <tr><td>Isian Singkat</td><td>No. 29 – 36</td><td>8 soal × 1 poin</td><td>8 Poin</td><td>Penilaian Guru di LMS</td></tr>
+          <tr><td>Uraian</td><td>No. 37 – 40</td><td>4 soal × 2 poin</td><td>8 Poin</td><td>Penilaian Guru di LMS</td></tr>
+        </tbody>
+        <tfoot>
+          <tr style="font-weight:900;background:#f8fafc">
+            <td colspan="2">Total Keseluruhan (10 Soal per TP)</td>
+            <td>40 Butir Soal</td>
+            <td>56 Poin</td>
+            <td>Hibrida (Otomatis + Validasi Guru)</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. LEMBAR SOAL (40 BUTIR TERBENTUK PENUH DI DOM) -->
+  <section class="sheet">
+    <div class="section-title"><div class="num">3</div><h2>✍️ Butir Soal Sumatif Akhir Semester (40 Soal)</h2></div>
+    <div id="questionsContainer"></div>
+
+    <div class="actions">
+      <button type="button" class="btn-light" id="saveDraftBtn2">💾 Simpan Draf</button>
+      <button type="button" class="btn-main" id="submitBtn2">📤 Kirim Jawaban Sumatif</button>
+    </div>
+  </section>
+</form>
+
+<!-- 4. PANEL REKAP, GRAFIK TP & PENILAIAN GURU DI LMS -->
+<section class="sheet grade-panel" id="gradePanel">
+  <div class="section-title"><div class="num" style="background:var(--purple)">★</div><h2>Rekapitulasi, Grafik TP &amp; Validasi Guru (LMS)</h2></div>
+  <div class="teacher-status" id="teacherStatus">⏳ Memuat status penilaian sumatif...</div>
+
+  <div class="tp-highlights">
+    <div class="hl-card hl-best">
+      <div class="hl-label">🏆 Capaian TP Terbaik</div>
+      <div class="hl-value" id="hlBestTitle">-</div>
+      <div class="hl-sub" id="hlBestSub">-</div>
+    </div>
+    <div class="hl-card hl-improve">
+      <div class="hl-label">🎯 Fokus Peningkatan TP</div>
+      <div class="hl-value" id="hlImproveTitle">-</div>
+      <div class="hl-sub" id="hlImproveSub">-</div>
+    </div>
+  </div>
+
+  <div class="chart-panel">
+    <div class="chart-header">
+      <h3 style="margin:0;color:var(--ink)">📈 Grafik Capaian Nilai per Tujuan Pembelajaran (TP)</h3>
+      <div class="chart-legend">
+        <span><i class="dot" style="background:#059669"></i>Tuntas (&ge; KKTP <span class="kktpLbl">75</span>%)</span>
+        <span><i class="dot" style="background:#ef4444"></i>Perlu Peningkatan (&lt; <span class="kktpLbl">75</span>%)</span>
+      </div>
+    </div>
+    <div class="tp-chart-list" id="tpChartList"></div>
+  </div>
+
+  <div class="recap-box" id="recapBox">
+    <h3 style="margin:0;font-size:16px;color:var(--green2)">📊 Data Ketercapaian Tujuan Pembelajaran (TP) &amp; KKTP</h3>
+    <div style="overflow-x:auto">
+      <table class="recap-table">
+        <thead>
+          <tr><th>Kode TP</th><th>Fokus Tujuan Pembelajaran</th><th>Skor Perolehan</th><th>Capaian (%)</th><th>Ketercapaian TP</th></tr>
+        </thead>
+        <tbody id="tpRecapBody"></tbody>
+        <tfoot>
+          <tr style="font-weight:900;background:#f8fafc">
+            <td colspan="2">Total Skor &amp; Nilai Akhir</td>
+            <td id="totalSkorCell">-</td>
+            <td id="nilaiAkhirCell" colspan="2">-</td>
+          </tr>
+          <tr style="font-weight:900;background:#f8fafc">
+            <td colspan="2">Status Ketuntasan KKTP (<span class="kktpLbl">75</span>)</td>
+            <td id="statusKktpCell" colspan="3">-</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="field" style="margin-top:16px;">
+    <label>Catatan / Umpan Balik Guru</label>
+    <textarea id="teacherNote" rows="3" placeholder="Tuliskan umpan balik, apresiasi, atau arahan penguatan TP untuk siswa..."></textarea>
+  </div>
+
+  <div class="actions" id="teacherActions">
+    <button type="button" class="btn-blue" id="btnRecalculate">🔄 Hitung Ulang Rekap &amp; Grafik</button>
+    <button type="button" class="btn-main" id="btnSaveGrade">🔒 Simpan &amp; Kunci Nilai Sumatif</button>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-card" id="modalBody"></div></div>
+
+<script>
+// =========================================================================
+// KONFIGURASI WAJIB MESIN ASESMEN SUMATIF V4.3 (LMS SDN 1 SUKAHAJI)
+// =========================================================================
+const ENDPOINT   = 'https://script.google.com/macros/s/AKfycby5rj16xD-15Q1s0UxtK-h8AZEwbvAt5bsdGtsBuhkP-urB5SJzKlk8usPaNkdwcoqS/exec';
+const SUBJECT    = 'Bahasa Indonesia';
+const SUMATIF_ID = 'SAS-BahasaIndonesia-kls4';
+const EXAM_TITLE = 'Sumatif Akhir Semester (SAS) Bahasa Indonesia';
+const KKTP       = 75;
+const STORAGE    = 'sumatif_v43_' + SUMATIF_ID;
+
+const TP_META = {
+  TP1: {
+    title: 'Teks Narasi, Kosakata & Kalimat Transitif',
+    desc: 'Memaknai teks narasi dan kosakata baru bermakna denotatif dari bacaan lingkungan sekitar, serta menerapkan kaidah kalimat transitif-intransitif dan tanda baca yang tepat.'
+  },
+  TP2: {
+    title: "Hemat Energi, Awalan 'me-' & Majemuk",
+    desc: "Memahami kosakata terkait kelistrikan dan hemat energi di rumah, menerapkan kaidah awalan 'me-' dan kalimat majemuk setara, serta menyusun paragraf deskripsi."
+  },
+  TP3: {
+    title: "Lalu Lintas, Awalan 'ber-' & Argumentasi",
+    desc: "Memaknai kosakata rambu lalu lintas dan lingkungan sekitar, menerapkan kaidah awalan 'ber-', serta menyusun teks argumentasi dan deskripsi."
+  },
+  TP4: {
+    title: 'Ide Pokok, Personifikasi & Wawancara',
+    desc: 'Mengidentifikasi ide pokok dan ide pendukung pada teks informatif, menggunakan majas personifikasi dan kalimat persuasif, serta menyusun daftar pertanyaan wawancara berbasis ADiKSiMBa.'
+  }
+};
+
+// =========================================================================
+// HELPER STIMULUS GAMBAR GITHUB & VIDEO GOOGLE DRIVE EMBED
+// =========================================================================
+function renderImgStim(fileName, altText, caption) {
+  return `<div class="stim-img-wrap">
+    <img src="https://iwansutiawan9-tech.github.io/lkpd-digital-kelas-4/asset/${fileName}"
+         alt="${altText}"
+         loading="lazy"
+         onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../../../asset/${fileName}';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';}">
+    <div class="img-fallback-note">🖼️ Gambar stimulus (${fileName}) belum dapat dimuat. Perhatikan keterangan di bawah ini.</div>
+    ${caption ? `<div class="stim-caption">${caption}</div>` : ''}
+  </div>`;
+}
+
+function renderVideoStim(driveId, title, fallbackSummary) {
+  return `<div class="video-wrap">
+    <iframe src="https://drive.google.com/file/d/${driveId}/preview"
+            allow="autoplay; fullscreen"
+            allowfullscreen
+            loading="lazy"
+            title="${title}"></iframe>
+  </div>
+  <details class="video-fallback">
+    <summary>📄 Tampilkan teks ringkasan video (jika video lambat dimuat / tanpa suara)</summary>
+    <p>${fallbackSummary}</p>
+  </details>`;
+}
+
+// =========================================================================
+// ASET STIMULUS MANDIRI (INLINE SVG & HTML/CSS — TANPA CDN)
+// =========================================================================
+const SVG_STIM = {
+  listrikPakBudi: `<div class="svg-wrap"><svg viewBox="0 0 560 225" width="530" role="img" aria-label="Grafik Batang Pemakaian Listrik Rumah Pak Budi">
+    <rect width="560" height="225" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="280" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a" font-family="sans-serif">Pemakaian Listrik Rumah Pak Budi (kWh) Tahun 2026</text>
+    <!-- Sumbu & Garis Bantu (Skala: 0-200 kWh, 0.65px per kWh, baseline y=178) -->
+    <line x1="68" y1="178" x2="520" y2="178" stroke="#64748b" stroke-width="2"/>
+    <line x1="68" y1="145.5" x2="520" y2="145.5" stroke="#e2e8f0" stroke-dasharray="4"/>
+    <line x1="68" y1="113" x2="520" y2="113" stroke="#e2e8f0" stroke-dasharray="4"/>
+    <line x1="68" y1="80.5" x2="520" y2="80.5" stroke="#e2e8f0" stroke-dasharray="4"/>
+    <line x1="68" y1="48" x2="520" y2="48" stroke="#e2e8f0" stroke-dasharray="4"/>
+    <text x="58" y="182" text-anchor="end" font-size="11" fill="#64748b" font-family="sans-serif">0</text>
+    <text x="58" y="149" text-anchor="end" font-size="11" fill="#64748b" font-family="sans-serif">50</text>
+    <text x="58" y="117" text-anchor="end" font-size="11" fill="#64748b" font-family="sans-serif">100</text>
+    <text x="58" y="84" text-anchor="end" font-size="11" fill="#64748b" font-family="sans-serif">150</text>
+    <text x="58" y="52" text-anchor="end" font-size="11" fill="#64748b" font-family="sans-serif">200</text>
+    <!-- Januari 180 kWh -> h=117, y=61 -->
+    <rect x="104" y="61" width="60" height="117" rx="6" fill="#ef4444"/>
+    <text x="134" y="55" text-anchor="middle" font-size="12" font-weight="900" fill="#b91c1c" font-family="sans-serif">180 kWh</text>
+    <text x="134" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#334155" font-family="sans-serif">Januari</text>
+    <!-- Februari 175 kWh -> h=113.75, y=64.25 -->
+    <rect x="208" y="64" width="60" height="114" rx="6" fill="#f97316"/>
+    <text x="238" y="58" text-anchor="middle" font-size="12" font-weight="900" fill="#c2410c" font-family="sans-serif">175 kWh</text>
+    <text x="238" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#334155" font-family="sans-serif">Februari</text>
+    <!-- Maret 140 kWh -> h=91, y=87 -->
+    <rect x="312" y="87" width="60" height="91" rx="6" fill="#0284c7"/>
+    <text x="342" y="81" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1" font-family="sans-serif">140 kWh</text>
+    <text x="342" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#334155" font-family="sans-serif">Maret</text>
+    <!-- April 120 kWh -> h=78, y=100 -->
+    <rect x="416" y="100" width="60" height="78" rx="6" fill="#059669"/>
+    <text x="446" y="94" text-anchor="middle" font-size="12" font-weight="900" fill="#047857" font-family="sans-serif">120 kWh</text>
+    <text x="446" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#334155" font-family="sans-serif">April</text>
+    <text x="280" y="216" text-anchor="middle" font-size="11" font-weight="800" fill="#047857" font-family="sans-serif">Catatan: Mulai Maret, keluarga Pak Budi rutin mencabut steker alat elektronik dan mengganti lampu ke LED.</text>
+  </svg></div>`,
+
+  denahSekolah: `<div class="svg-wrap"><svg viewBox="0 0 580 230" width="540" role="img" aria-label="Denah dan Rambu Jalan Merdeka di Depan SD">
+    <rect width="580" height="230" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <!-- Bangunan Sekolah -->
+    <rect x="34" y="16" width="210" height="62" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+    <text x="139" y="44" text-anchor="middle" font-size="13" font-weight="900" fill="#92400e" font-family="sans-serif">🏫 SD NEGERI HARAPAN</text>
+    <text x="139" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309" font-family="sans-serif">Gerbang Utama Siswa</text>
+    <!-- Balai Desa (Barat/Timur) -->
+    <rect x="365" y="16" width="180" height="62" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="455" y="46" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0369a1" font-family="sans-serif">🏛️ BALAI DESA</text>
+    <text x="455" y="63" text-anchor="middle" font-size="10" font-weight="700" fill="#0284c7" font-family="sans-serif">Area Fasilitas Umum</text>
+    <!-- Trotoar Luas -->
+    <rect x="16" y="88" width="548" height="24" rx="4" fill="#cbd5e1" stroke="#94a3b8"/>
+    <text x="130" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155" font-family="sans-serif">🚶 TROTOAR LUAS (PEJALAN KAKI)</text>
+    <text x="450" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155" font-family="sans-serif">🚶 TROTOAR BEBAS PARKIR</text>
+    <!-- Jalur Khusus Sepeda -->
+    <rect x="16" y="114" width="548" height="22" fill="#10b981"/>
+    <text x="290" y="129" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff" font-family="sans-serif">🚲 JALUR KHUSUS SEPEDA 🚲</text>
+    <!-- Jalan Raya Merdeka -->
+    <rect x="16" y="138" width="548" height="62" fill="#334155"/>
+    <line x1="20" y1="169" x2="220" y2="169" stroke="#facc15" stroke-width="3" stroke-dasharray="14 10"/>
+    <line x1="340" y1="169" x2="560" y2="169" stroke="#facc15" stroke-width="3" stroke-dasharray="14 10"/>
+    <!-- Zebra Cross -->
+    <rect x="242" y="142" width="76" height="8" fill="#fff"/><rect x="242" y="156" width="76" height="8" fill="#fff"/>
+    <rect x="242" y="170" width="76" height="8" fill="#fff"/><rect x="242" y="184" width="76" height="8" fill="#fff"/>
+    <text x="115" y="192" text-anchor="middle" font-size="11" font-weight="800" fill="#e2e8f0" font-family="sans-serif">JALAN MERDEKA</text>
+    <text x="280" y="216" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46" font-family="sans-serif">Zebra Cross Penyeberangan Siswa</text>
+    <!-- Rambu Batas Kecepatan 20 km/jam -->
+    <line x1="305" y1="45" x2="305" y2="90" stroke="#475569" stroke-width="4"/>
+    <circle cx="305" cy="44" r="24" fill="#ffffff" stroke="#dc2626" stroke-width="6"/>
+    <text x="305" y="48" text-anchor="middle" font-size="15" font-weight="900" fill="#0f172a" font-family="sans-serif">20</text>
+    <text x="305" y="79" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b91c1c" font-family="sans-serif">Maks 20 km/jam</text>
+  </svg></div><div class="stim-caption">Denah Jalan Merdeka di depan SD dilengkapi trotoar luas, jalur khusus sepeda, zebra cross, dan rambu batas kecepatan 20 km/jam.</div>`,
+
+  ekskulKelas4: `<div class="svg-wrap"><svg viewBox="0 0 560 220" width="520" role="img" aria-label="Grafik Minat Ekstrakurikuler Kelas IV">
+    <rect width="560" height="220" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="280" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a" font-family="sans-serif">Minat Ekstrakurikuler Siswa Kelas IV (Jumlah Siswa)</text>
+    <!-- Skala: 0-16 siswa, 7.5px per siswa, baseline y=175 -->
+    <line x1="65" y1="175" x2="520" y2="175" stroke="#64748b" stroke-width="2"/>
+    <line x1="65" y1="145" x2="520" y2="145" stroke="#e2e8f0" stroke-dasharray="4"/>
+    <line x1="65" y1="115" x2="520" y2="115" stroke="#e2e8f0" stroke-dasharray="4"/>
+    <line x1="65" y1="85" x2="520" y2="85" stroke="#e2e8f0" stroke-dasharray="4"/>
+    <line x1="65" y1="55" x2="520" y2="55" stroke="#e2e8f0" stroke-dasharray="4"/>
+    <text x="55" y="179" text-anchor="end" font-size="11" fill="#64748b" font-family="sans-serif">0</text>
+    <text x="55" y="149" text-anchor="end" font-size="11" fill="#64748b" font-family="sans-serif">4</text>
+    <text x="55" y="119" text-anchor="end" font-size="11" fill="#64748b" font-family="sans-serif">8</text>
+    <text x="55" y="89" text-anchor="end" font-size="11" fill="#64748b" font-family="sans-serif">12</text>
+    <text x="55" y="59" text-anchor="end" font-size="11" fill="#64748b" font-family="sans-serif">16</text>
+    <!-- Pencak Silat 14 -> h=105, y=70 -->
+    <rect x="98" y="70" width="64" height="105" rx="6" fill="#059669"/>
+    <text x="130" y="64" text-anchor="middle" font-size="12" font-weight="900" fill="#047857" font-family="sans-serif">14</text>
+    <text x="130" y="195" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" font-family="sans-serif">Pencak Silat</text>
+    <!-- Tari Tradisional 10 -> h=75, y=100 -->
+    <rect x="206" y="100" width="64" height="75" rx="6" fill="#7c3aed"/>
+    <text x="238" y="94" text-anchor="middle" font-size="12" font-weight="900" fill="#6d28d9" font-family="sans-serif">10</text>
+    <text x="238" y="195" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" font-family="sans-serif">Tari Tradisional</text>
+    <!-- Futsal 12 -> h=90, y=85 -->
+    <rect x="314" y="85" width="64" height="90" rx="6" fill="#0284c7"/>
+    <text x="346" y="79" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1" font-family="sans-serif">12</text>
+    <text x="346" y="195" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" font-family="sans-serif">Futsal</text>
+    <!-- Bulu Tangkis 8 -> h=60, y=115 -->
+    <rect x="422" y="115" width="64" height="60" rx="6" fill="#d97706"/>
+    <text x="454" y="109" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309" font-family="sans-serif">8</text>
+    <text x="454" y="195" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" font-family="sans-serif">Bulu Tangkis</text>
+  </svg></div>`,
+
+  listrikRani: `<div class="svg-wrap"><svg viewBox="0 0 560 225" width="530" role="img" aria-label="Grafik Penurunan Tagihan Listrik Rumah Rani">
+    <rect width="560" height="225" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+    <text x="280" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="#065f46" font-family="sans-serif">Perbandingan Pemakaian Listrik Bulanan Rumah Rani</text>
+    <line x1="65" y1="168" x2="320" y2="168" stroke="#64748b" stroke-width="2"/>
+    <!-- Sebelum Hemat: 100% / 200 kWh (h=110, y=58) -->
+    <rect x="95" y="58" width="76" height="110" rx="8" fill="#f97316"/>
+    <text x="133" y="51" text-anchor="middle" font-size="12" font-weight="900" fill="#c2410c" font-family="sans-serif">200 kWh (100%)</text>
+    <text x="133" y="186" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155" font-family="sans-serif">Sebelum Hemat</text>
+    <!-- Sesudah Hemat: Turun 30% -> 140 kWh (h=77, y=91) -->
+    <rect x="215" y="91" width="76" height="77" rx="8" fill="#059669"/>
+    <text x="253" y="84" text-anchor="middle" font-size="12" font-weight="900" fill="#047857" font-family="sans-serif">140 kWh (-30%)</text>
+    <text x="253" y="186" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46" font-family="sans-serif">Sesudah Hemat</text>
+    <!-- Panel Keterangan 3 Kebiasaan -->
+    <rect x="335" y="44" width="208" height="145" rx="12" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+    <text x="439" y="64" text-anchor="middle" font-size="11.5" font-weight="900" fill="#047857" font-family="sans-serif">⚡ Tagihan Turun 30%!</text>
+    <text x="348" y="88" font-size="11" font-weight="700" fill="#334155" font-family="sans-serif">1. Mematikan lampu kamar</text>
+    <text x="360" y="102" font-size="10.5" fill="#64748b" font-family="sans-serif">saat tidak dipakai.</text>
+    <text x="348" y="124" font-size="11" font-weight="700" fill="#334155" font-family="sans-serif">2. Membuka jendela siang</text>
+    <text x="360" y="138" font-size="10.5" fill="#64748b" font-family="sans-serif">hari untuk cahaya alami.</text>
+    <text x="348" y="160" font-size="11" font-weight="700" fill="#334155" font-family="sans-serif">3. Mencabut steker televisi</text>
+    <text x="360" y="174" font-size="10.5" fill="#64748b" font-family="sans-serif">sebelum tidur malam.</text>
+    <text x="280" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#047857" font-family="sans-serif">Hemat energi di rumah membantu mengurangi biaya tagihan sekaligus menjaga bumi.</text>
+  </svg></div>`
+};
+
+// =========================================================================
+// BANK 40 BUTIR SOAL SAS BAHASA INDONESIA KELAS IV (BAB 1–4)
+// =========================================================================
+const SECTION_BANNERS = {
+  1:  'A. Pilihan Ganda (Nomor 1 – 8) • Pilihlah satu jawaban yang paling tepat!',
+  9:  'B. Pilihan Ganda Kompleks (Nomor 9 – 16) • Pilihlah DUA (2) jawaban yang benar! (Skor Parsial)',
+  17: 'C. Benar / Salah (Nomor 17 – 24) • Tentukan apakah pernyataan berikut Benar atau Salah!',
+  25: 'D. Menjodohkan (Nomor 25 – 28) • Pasangkan setiap pernyataan di sebelah kiri dengan pasangan yang tepat!',
+  29: 'E. Isian Singkat (Nomor 29 – 36) • Isilah titik-titik berikut dengan jawaban yang singkat dan tepat!',
+  37: 'F. Uraian (Nomor 37 – 40) • Jawablah pertanyaan berikut dengan jelas, runtut, dan lengkap!'
+};
+
+const QUESTIONS = [
+  // ==================== BAGIAN A: PILIHAN GANDA (1–8) ====================
+  {
+    qnum:1, tp:'TP1', type:'PG', weight:1, scoring:'auto', key:'B',
+    stimulus:`<b>Stimulus Teks Bacaan — Pengurangan Sampah Pakaian:</b><br>Rina sadar baju seragam kelas 3 miliknya sudah tidak muat lagi. Ibu mengusulkan agar baju yang masih layak pakai itu disumbangkan ke panti asuhan, bukan dibuang ke tempat sampah agar tidak menambah tumpukan limbah kain. Rina pun mengemas bajunya dengan gembira.`,
+    question:'Berdasarkan teks narasi di atas, alasan utama ibu menyarankan baju Rina disumbangkan adalah ....',
+    options:[
+      ['A','A. Baju lama Rina sudah robek dan tidak berwarna'],
+      ['B','B. Mengurangi limbah kain sekaligus membantu anak lain yang membutuhkan'],
+      ['C','C. Lemari pakaian Rina sudah rusak dimakan rayap'],
+      ['D','D. Rina ingin segera membeli banyak pakaian baru yang mahal']
+    ]
+  },
+  {
+    qnum:2, tp:'TP1', type:'PG', weight:1, scoring:'auto', key:'B',
+    stimulus:`<b>Stimulus Gambar — Kegiatan Siswa di Halaman Sekolah:</b>${renderImgStim('bi2.png','Ilustrasi tiga siswa kelas IV di halaman sekolah','Di halaman sekolah yang asri, tiga siswa kelas IV sedang berkegiatan: Bima menyiram tanaman hias di pot, Siti duduk di bangku kayu, dan Edo tersenyum kepada teman barunya.')}`,
+    question:'Manakah kalimat di bawah ini yang merupakan kalimat transitif (memerlukan objek) berdasarkan ilustrasi tersebut?',
+    options:[
+      ['A','A. Edo tersenyum di halaman sekolah.'],
+      ['B','B. Bima menyiram tanaman hias.'],
+      ['C','C. Tiga siswa berkumpul di taman.'],
+      ['D','D. Siti duduk di bangku kayu.']
+    ]
+  },
+  {
+    qnum:3, tp:'TP2', type:'PG', weight:1, scoring:'auto', key:'B',
+    stimulus:`<b>Stimulus Grafik Batang — Hemat Energi di Rumah:</b>${SVG_STIM.listrikPakBudi}`,
+    question:'Berdasarkan grafik di atas, makna kata <b>"steker"</b> yang berkaitan dengan kelistrikan rumah tangga adalah ....',
+    options:[
+      ['A','A. Alat pemutus arus otomatis saat hujan lebat'],
+      ['B','B. Pencocok atau colokan yang dipasang pada ujung kabel listrik'],
+      ['C','C. Meteran pengukur jumlah pemakaian air bersih'],
+      ['D','D. Baling-baling yang memutar turbin pembangkit listrik']
+    ]
+  },
+  {
+    qnum:4, tp:'TP2', type:'PG', weight:1, scoring:'auto', key:'C',
+    stimulus:`<b>Stimulus Teks Bacaan — Gotong Royong di Rumah:</b><br>Setiap Minggu pagi, keluarga Raka bekerja bakti membersihkan rumah. Ayah bertugas ... (sapu) halaman depan agar saluran air tidak tersumbat daun kering, sedangkan ibu merapikan rak buku.`,
+    question:'Penulisan kata berawalan <b>"me-"</b> yang tepat untuk kata dasar <b>"sapu"</b> agar sesuai kaidah peluluhan huruf K-T-S-P adalah ....',
+    options:[
+      ['A','A. mensapu'],
+      ['B','B. mesapu'],
+      ['C','C. menyapu'],
+      ['D','D. mengsapu']
+    ]
+  },
+  {
+    qnum:5, tp:'TP3', type:'PG', weight:1, scoring:'auto', key:'B',
+    stimulus:`<b>Stimulus Gambar — Keselamatan Lalu Lintas:</b>${renderImgStim('bi5.png','Rambu lalu lintas warna biru bergambar pejalan kaki','Rambu lalu lintas di depan gerbang sekolah.')}`,
+    question:'Makna rambu berwarna dasar biru dengan gambar pejalan kaki di atas garis putih tersebut adalah ....',
+    options:[
+      ['A','A. Larangan berjalan kaki di sepanjang jalan raya'],
+      ['B','B. Petunjuk tempat penyeberangan pejalan kaki (zebra cross)'],
+      ['C','C. Peringatan adanya jalan licin saat musim hujan'],
+      ['D','D. Tempat khusus parkir kendaraan roda dua dan roda empat']
+    ]
+  },
+  {
+    qnum:6, tp:'TP3', type:'PG', weight:1, scoring:'auto', key:'B',
+    stimulus:`<b>Stimulus Tabel — Data Cara Berangkat ke Sekolah Kelas IV:</b>
+      <table class="stim-table">
+        <thead><tr><th>Cara Berangkat ke Sekolah</th><th>Jumlah Siswa</th></tr></thead>
+        <tbody>
+          <tr><td>Jalan kaki</td><td>12 siswa</td></tr>
+          <tr><td>Sepeda kayuh</td><td>8 siswa</td></tr>
+          <tr><td>Angkutan umum</td><td>4 siswa</td></tr>
+          <tr><td>Diantar sepeda motor</td><td>6 siswa</td></tr>
+        </tbody>
+      </table>`,
+    question:'Kalimat argumentasi (pendapat disertai alasan) yang paling tepat berdasarkan tabel tersebut adalah ....',
+    options:[
+      ['A','A. Jumlah siswa yang berjalan kaki adalah dua belas orang.'],
+      ['B','B. Menurut saya, berjalan kaki dan bersepeda sangat baik dipertahankan karena menyehatkan badan dan bebas polusi udara.'],
+      ['C','C. Ada enam siswa kelas IV yang diantar menggunakan sepeda motor.'],
+      ['D','D. Sekolah kami memiliki tempat parkir sepeda di dekat lapangan upacara.']
+    ]
+  },
+  {
+    qnum:7, tp:'TP4', type:'PG', weight:1, scoring:'auto', key:'B',
+    stimulus:`<b>Stimulus Teks Informatif — Gaya Hidup Aktif &amp; Kurangi Gawai:</b><br>"Bermain permainan tradisional seperti lompat tali dan gobak sodor membawa banyak manfaat bagi anak-anak. Saat bermain, tubuh bergerak aktif sehingga otot menjadi kuat dan jantung lebih sehat. Selain itu, anak-anak belajar bekerja sama secara langsung, bukan hanya menatap layar gawai sendirian."`,
+    question:'Ide pokok paragraf informatif di atas adalah ....',
+    options:[
+      ['A','A. Anak-anak sering menatap layar gawai sendirian di rumah.'],
+      ['B','B. Manfaat bermain permainan tradisional bagi kesehatan dan kerja sama anak.'],
+      ['C','C. Cara membuat tali dari karet gelang untuk bermain lompat tali.'],
+      ['D','D. Permainan gobak sodor hanya boleh dimainkan oleh siswa kelas IV.']
+    ]
+  },
+  {
+    qnum:8, tp:'TP4', type:'PG', weight:1, scoring:'auto', key:'C',
+    stimulus:`<b>Stimulus Video Wawancara — Atlet Cilik Daerah:</b>${renderVideoStim('1JgnGEuZ96N4wdp_8YsT9Ix9AlqARd29v','Video Wawancara Pelatih Pencak Silat','Seorang reporter cilik mewawancarai pelatih pencak silat desa. Reporter ingin mengetahui alasan pentingnya bela diri pencak silat dipelajari sejak usia SD.')}`,
+    question:'Berdasarkan panduan ADiKSiMBa, kata tanya yang paling tepat digunakan reporter cilik tersebut untuk menanyakan alasan adalah ....',
+    options:[
+      ['A','A. Di mana'],
+      ['B','B. Kapan'],
+      ['C','C. Mengapa'],
+      ['D','D. Siapa']
+    ]
+  },
+
+  // ==================== BAGIAN B: PG KOMPLEKS (9–16, SKOR PARSIAL) ====================
+  {
+    qnum:9, tp:'TP1', type:'PGK', weight:2, scoring:'auto', key:'A,C',
+    stimulus:`<b>Stimulus Teks Bacaan — Peduli Lingkungan Sekolah:</b><br>Pagi itu, kelas IV mengadakan gerakan "Sekolah Bebas Sampah Plastik". Fajar membawa botol minum isi ulang dari rumah. Dinda memungut bungkus permen di depan teras kelas. Sementara itu, Andi duduk tenang di perpustakaan dan Susi tersenyum gembira melihat halaman bersih.`,
+    question:'Manakah <b>dua</b> kalimat transitif (memiliki objek) yang terdapat pada teks bacaan di atas? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options:[
+      ['A','A. Fajar membawa botol minum isi ulang.'],
+      ['B','B. Andi duduk tenang di perpustakaan.'],
+      ['C','C. Dinda memungut bungkus permen.'],
+      ['D','D. Susi tersenyum gembira di halaman.']
+    ]
+  },
+  {
+    qnum:10, tp:'TP1', type:'PGK', weight:2, scoring:'auto', key:'A,B',
+    stimulus:`<b>Stimulus Tabel — Kata &amp; Makna Denotatif (Literasi Digital Anak):</b>
+      <table class="stim-table">
+        <thead><tr><th>Kosakata</th><th>Makna Denotatif (KBBI)</th></tr></thead>
+        <tbody>
+          <tr><td><b>Gawai</b></td><td>Perangkat elektronik berukuran kecil (ponsel/tablet).</td></tr>
+          <tr><td><b>Mengoleksi</b></td><td>Mengumpulkan benda yang menarik atau berguna.</td></tr>
+          <tr><td><b>Fokus</b></td><td>Pusat perhatian pada satu hal.</td></tr>
+        </tbody>
+      </table>`,
+    question:'Manakah <b>dua</b> kalimat berikut yang menggunakan kosakata baru dengan makna denotatif dan tanda baca yang tepat? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options:[
+      ['A','A. Adik sedang belajar membatasi waktu penggunaan gawai di rumah.'],
+      ['B','B. Kakak gemar mengoleksi buku cerita rakyat dari berbagai daerah di Indonesia.'],
+      ['C','C. Mengapa kamu tidak fokus belajar hari ini.'],
+      ['D','D. Hati-hati, jangan bermain gawai sambil berjalan di jalan raya?']
+    ]
+  },
+  {
+    qnum:11, tp:'TP2', type:'PGK', weight:2, scoring:'auto', key:'A,C',
+    stimulus:`<b>Stimulus Infografik — Tips Hemat Listrik di Rumah:</b>
+      <div class="infographic-poster">
+        <div class="infographic-title">⚡ POSTER: 4 LANGKAH BIJAK LISTRIK DI RUMAH ⚡</div>
+        <div class="infographic-grid">
+          <div class="info-step"><div class="ico">💡</div><span>1. Mematikan lampu pada siang hari</span></div>
+          <div class="info-step"><div class="ico">🧊</div><span>2. Menutup rapat pintu kulkas</span></div>
+          <div class="info-step"><div class="ico">🔆</div><span>3. Memakai lampu LED hemat daya</span></div>
+          <div class="info-step"><div class="ico">🔌</div><span>4. Mencabut kabel pengisi daya bila baterai penuh</span></div>
+        </div>
+      </div>`,
+    question:'Manakah <b>dua</b> kata berawalan <b>"me-"</b> berikut yang penulisannya sudah sesuai dengan kaidah peluluhan huruf awal K-T-S-P? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options:[
+      ['A','A. Menutup (dari kata dasar tutup)'],
+      ['B','B. Mempakai (dari kata dasar pakai)'],
+      ['C','C. Memakai (dari kata dasar pakai)'],
+      ['D','D. Mengtutup (dari kata dasar tutup)']
+    ]
+  },
+  {
+    qnum:12, tp:'TP2', type:'PGK', weight:2, scoring:'auto', key:'A,C',
+    stimulus:`<b>Stimulus Teks Bacaan — Kerja Sama Keluarga:</b><br>Pada hari libur, semua anggota keluarga berbagi tugas di rumah. Ibu membersihkan dapur dan ayah memperbaiki keran air yang bocor. Riko ingin bermain sepeda, tetapi hujan turun sangat deras sehingga ia memilih membaca buku di ruang tamu.`,
+    question:'Manakah <b>dua</b> kalimat berikut yang merupakan kalimat majemuk setara berdasarkan teks di atas? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options:[
+      ['A','A. Ibu membersihkan dapur dan ayah memperbaiki keran air yang bocor.'],
+      ['B','B. Semua anggota keluarga berbagi tugas di rumah.'],
+      ['C','C. Riko ingin bermain sepeda, tetapi hujan turun sangat deras.'],
+      ['D','D. Hujan turun sangat deras pada hari libur.']
+    ]
+  },
+  {
+    qnum:13, tp:'TP3', type:'PGK', weight:2, scoring:'auto', key:'A,B',
+    stimulus:`<b>Stimulus Denah &amp; Rambu Lingkungan Sekolah:</b>${SVG_STIM.denahSekolah}`,
+    question:'Manakah <b>dua</b> pernyataan yang termasuk kalimat argumentasi yang logis mengenai keselamatan di sekitar sekolah tersebut? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options:[
+      ['A','A. Pengendara motor wajib melambat di depan sekolah karena banyak anak kecil yang menyeberang jalan.'],
+      ['B','B. Menurut saya, trotoar harus bebas dari parkir kendaraan agar pejalan kaki dapat melintas dengan aman.'],
+      ['C','C. Jalan Merdeka terletak tepat di sebelah timur balai desa.'],
+      ['D','D. Rambu batas kecepatan di depan sekolah berbentuk lingkaran merah.']
+    ]
+  },
+  {
+    qnum:14, tp:'TP3', type:'PGK', weight:2, scoring:'auto', key:'A,C',
+    stimulus:`<b>Stimulus Video Edukatif — Tertib di Transportasi Umum:</b>${renderVideoStim('1LC5sdM6PkC01ZrhDDlDAIUkkJBK7450v','Video Edukatif Tertib di Bus Sekolah','Anak-anak naik bus sekolah bersama. Dalam video dibahas beberapa kegiatan anak yang tertib seperti saling menolong, menjaga kerapian rambut, dan memakai sepatu hitam.')}`,
+    question:'Manakah <b>dua</b> kata berawalan <b>"ber-"</b> berikut yang penulisannya TEPAT sesuai kaidah bahasa Indonesia? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options:[
+      ['A','A. bekerja (dari kata dasar kerja)'],
+      ['B','B. berkerja (dari kata dasar kerja)'],
+      ['C','C. berambut (dari kata dasar rambut)'],
+      ['D','D. berrambut (dari kata dasar rambut)']
+    ]
+  },
+  {
+    qnum:15, tp:'TP4', type:'PGK', weight:2, scoring:'auto', key:'A,C',
+    stimulus:`<b>Stimulus Teks Bacaan — Lestarikan Alam &amp; Gerak Tubuh:</b><br>Pagi yang cerah di kaki gunung. Angin pegunungan berbisik lembut menyapa para peserta jalan sehat. Daun-daun pinus ikut melambai-lambai seolah memberi semangat. Semua peserta berjalan dengan gembira sambil memungut sampah di jalur pendakian.`,
+    question:'Manakah <b>dua</b> kalimat dalam bacaan di atas yang menggunakan majas personifikasi? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options:[
+      ['A','A. Angin pegunungan berbisik lembut menyapa para peserta jalan sehat.'],
+      ['B','B. Pagi yang cerah di kaki gunung.'],
+      ['C','C. Daun-daun pinus ikut melambai-lambai seolah memberi semangat.'],
+      ['D','D. Semua peserta berjalan sambil memungut sampah di jalur pendakian.']
+    ]
+  },
+  {
+    qnum:16, tp:'TP4', type:'PGK', weight:2, scoring:'auto', key:'A,C',
+    stimulus:`<b>Stimulus Tabel — Persiapan Wawancara (Kesehatan &amp; Olahraga):</b>
+      <table class="stim-table">
+        <tbody>
+          <tr><th style="width:160px">Topik Wawancara</th><td>Pentingnya pemanasan sebelum berolahraga</td></tr>
+          <tr><th>Narasumber</th><td>Pak Hendra (Guru PJOK)</td></tr>
+        </tbody>
+      </table>`,
+    question:'Manakah <b>dua</b> kalimat pertanyaan wawancara yang santun dan sesuai unsur ADiKSiMBa untuk diajukan kepada Pak Hendra? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options:[
+      ['A','A. Selamat pagi, Pak Hendra. Mengapa kita harus melakukan pemanasan sebelum berolahraga?'],
+      ['B','B. Cepat jelaskan gerakan pemanasan sekarang juga!'],
+      ['C','C. Bagaimana cara melakukan peregangan otot yang benar agar tidak cedera, Pak?'],
+      ['D','D. Apakah Bapak tidak lelah mengajar olahraga setiap hari?']
+    ]
+  },
+
+  // ==================== BAGIAN C: BENAR / SALAH (17–24) ====================
+  {
+    qnum:17, tp:'TP1', type:'BS', weight:1, scoring:'auto', key:'B',
+    stimulus:`<b>Stimulus Video Edukatif — Peduli Satwa Liar:</b>${renderVideoStim('1AFOnaQP41Ud1BRKqtlIwUdqe58z9dtOY','Video Edukatif Penangkaran Penyu','Siswa SD berkunjung ke penangkaran penyu. Narator berkata: "Anak-anak berjalan perlahan di tepi pantai agar tidak mengganggu tukik."')}`,
+    question:'<b>Pernyataan:</b> Kalimat <i>"Anak-anak berjalan perlahan di tepi pantai"</i> merupakan kalimat intransitif karena kata kerjanya tidak memerlukan objek langsung.'
+  },
+  {
+    qnum:18, tp:'TP1', type:'BS', weight:1, scoring:'auto', key:'S',
+    stimulus:`<b>Stimulus Teks Percakapan — Etika Berteman:</b><br>Bacalah dialog saat istirahat sekolah:<br><i>"Wah, bekal sayur bayam dan tempe buatan ibumu tampak lezat sekali, Lani!"</i> puji Dayu.`,
+    question:'<b>Pernyataan:</b> Tanda seru (!) pada akhir ucapan Dayu digunakan secara salah karena tanda seru hanya boleh dipakai untuk kalimat perintah atau larangan.'
+  },
+  {
+    qnum:19, tp:'TP2', type:'BS', weight:1, scoring:'auto', key:'B',
+    stimulus:`<b>Stimulus Gambar — Keselamatan Listrik:</b>${renderImgStim('bi19.png','Ilustrasi stopkontak penuh tumpukan kabel','Ilustrasi kondisi stopkontak di ruang tamu.')}`,
+    question:'<b>Pernyataan:</b> Kalimat <i>"Stopkontak di dinding dipenuhi tumpukan colokan kabel yang berbahaya dan memercikkan api"</i> merupakan contoh kalimat deskripsi yang menggambarkan ilustrasi tersebut.'
+  },
+  {
+    qnum:20, tp:'TP2', type:'BS', weight:1, scoring:'auto', key:'B',
+    stimulus:`<b>Stimulus Video Edukatif — Gerakan Hemat Listrik:</b>${renderVideoStim('10aZoqQR0Joc0eeEgpppAHlJtcrzjrEj7','Video Animasi Hemat Listrik','Animasi hemat listrik menampilkan kalimat: "Tono suka menonton kartun, tetapi ia selalu ingat mematikan televisi sebelum keluar rumah."')}`,
+    question:'<b>Pernyataan:</b> Penggunaan kata hubung <b>"tetapi"</b> pada kalimat tersebut sudah tepat karena kedua klausa saling bertentangan antara kesukaan menonton dan kebiasaan mematikan televisi saat keluar rumah.'
+  },
+  {
+    qnum:21, tp:'TP3', type:'BS', weight:1, scoring:'auto', key:'S',
+    stimulus:`<b>Stimulus Teks Bacaan — Transportasi Ramah Lingkungan:</b><br>Untuk mengurangi asap kendaraan di sekitar sekolah, banyak siswa memilih bersepeda bersama teman.`,
+    question:'<b>Pernyataan:</b> Penulisan kata <b>"berajar"</b> (dari awalan <i>ber-</i> + kata dasar <i>ajar</i>) adalah bentuk baku yang benar dalam bahasa Indonesia.'
+  },
+  {
+    qnum:22, tp:'TP3', type:'BS', weight:1, scoring:'auto', key:'B',
+    stimulus:`<b>Stimulus Teks Deskripsi Lingkungan — Ruang Terbuka Hijau:</b><br>"Taman kota di sebelah balai desa sangat sejuk. Deretan pohon trembesi rindang menaungi jalur pejalan kaki yang bersih dari sampah plastik."`,
+    question:'<b>Pernyataan:</b> Paragraf tersebut merupakan teks deskripsi karena menggambarkan keadaan taman kota secara jelas seolah-olah pembaca dapat melihat dan merasakannya langsung.'
+  },
+  {
+    qnum:23, tp:'TP4', type:'BS', weight:1, scoring:'auto', key:'B',
+    stimulus:`<b>Stimulus Poster — Kampanye Gerak Aktif Sekolah:</b>${renderImgStim('bi23.png','Poster kampanye gerak aktif sekolah','Poster kampanye gerak aktif sekolah.')}`,
+    question:'<b>Pernyataan:</b> Kalimat pada poster tersebut termasuk kalimat persuasif karena bertujuan mengajak pembaca melakukan kebiasaan hidup sehat.'
+  },
+  {
+    qnum:24, tp:'TP4', type:'BS', weight:1, scoring:'auto', key:'S',
+    stimulus:`<b>Stimulus Grafik Batang — Minat Ekstrakurikuler Kelas IV:</b>${SVG_STIM.ekskulKelas4}`,
+    question:'<b>Pernyataan:</b> Berdasarkan grafik di atas, jumlah siswa yang mengikuti ekstrakurikuler <b>Bulu Tangkis</b> lebih banyak dibandingkan peserta <b>Futsal</b>.'
+  },
+
+  // ==================== BAGIAN D: MENJODOHKAN (25–28) ====================
+  {
+    qnum:25, tp:'TP1', type:'MJ', weight:2, scoring:'auto', key:'C,A,B',
+    stimulus:`<b>Stimulus — Kosakata Kamus (Literasi Kesehatan &amp; Emosi):</b> Dalam membaca teks narasi, kita sering menemukan kosakata baru yang maknanya dapat dicari di KBBI.`,
+    question:'Jodohkan kosakata baru berikut dengan makna denotatifnya yang paling tepat!',
+    premises:['1. Alergi','2. Konsultasi','3. Histeris'],
+    choices:[
+      ['A','A. Bertukar pikiran untuk mendapatkan nasihat atau saran'],
+      ['B','B. Luapan emosi atau ketakutan yang tidak terkendali'],
+      ['C','C. Reaksi tubuh yang sangat peka terhadap zat tertentu']
+    ]
+  },
+  {
+    qnum:26, tp:'TP2', type:'MJ', weight:2, scoring:'auto', key:'B,C,A',
+    stimulus:`<b>Stimulus — Kaidah Awalan "me-" di Rumah:</b> Saat membantu pekerjaan rumah tangga, kita sering menggunakan kata kerja berawalan "me-".`,
+    question:'Jodohkan kata dasar berikut dengan hasil bentukan awalan <b>"me-"</b> yang tepat sesuai kaidah peluluhan!',
+    premises:['1. siram','2. tulis','3. pukul'],
+    choices:[
+      ['A','A. memukul'],
+      ['B','B. menyiram'],
+      ['C','C. menulis']
+    ]
+  },
+  {
+    qnum:27, tp:'TP3', type:'MJ', weight:2, scoring:'auto', key:'B,C,A',
+    stimulus:`<b>Stimulus Gambar — Rambu Lalu Lintas di Jalan Raya:</b>${renderImgStim('bi27.png','Contoh warna dasar rambu lalu lintas','Contoh warna dasar rambu lalu lintas di jalan raya.')}`,
+    question:'Jodohkan warna dasar rambu lalu lintas berikut dengan fungsinya secara tepat!',
+    premises:[
+      '1. Rambu berwarna dasar kuning',
+      '2. Rambu berwarna dasar merah',
+      '3. Rambu berwarna dasar biru'
+    ],
+    choices:[
+      ['A','A. Perintah atau petunjuk (misalnya tempat penyeberangan)'],
+      ['B','B. Peringatan (misalnya jalan licin atau banyak anak menyeberang)'],
+      ['C','C. Larangan (misalnya dilarang parkir atau dilarang berhenti)']
+    ]
+  },
+  {
+    qnum:28, tp:'TP4', type:'MJ', weight:2, scoring:'auto', key:'C,A,B',
+    stimulus:`<b>Stimulus — Persiapan Reporter Cilik:</b> Sebelum mewawancarai narasumber, pewawancara cilik menyusun daftar pertanyaan menggunakan panduan ADiKSiMBa.`,
+    question:'Jodohkan kata tanya ADiKSiMBa berikut dengan informasi yang ingin digali!',
+    premises:['1. Apa','2. Di mana','3. Siapa'],
+    choices:[
+      ['A','A. Menanyakan tempat terjadinya suatu peristiwa'],
+      ['B','B. Menanyakan orang atau tokoh yang terlibat'],
+      ['C','C. Menanyakan benda, hal, atau peristiwa yang terjadi']
+    ]
+  },
+
+  // ==================== BAGIAN E: ISIAN SINGKAT (29–36, MANUAL GURU) ====================
+  {
+    qnum:29, tp:'TP1', type:'Isian', weight:1, scoring:'manual',
+    stimulus:`<b>Stimulus Teks Bacaan — Kemandirian Anak Kelas IV:</b><br>"Setiap pagi, Nisa merapikan tempat tidurnya sendiri sebelum mandi."`,
+    question:'Pada kalimat <i>"Nisa merapikan tempat tidurnya"</i>, kata <b>"tempat tidurnya"</b> menduduki fungsi unsur kalimat sebagai ....',
+    rubric:'<b>Kunci Guru (Soal 29):</b> Objek (O) / Objek (Skor 1 jika tepat, 0 jika salah).'
+  },
+  {
+    qnum:30, tp:'TP1', type:'Isian', weight:1, scoring:'manual',
+    stimulus:`<b>Stimulus Tabel — Kamus Saku (Keragaman):</b>
+      <table class="stim-table">
+        <thead><tr><th>Kosakata</th><th>Makna</th></tr></thead>
+        <tbody>
+          <tr><td><b>Toleransi</b></td><td>Sikap menghargai dan menghormati perbedaan.</td></tr>
+          <tr><td><b>Fobia</b></td><td>Ketakutan yang sangat berlebihan terhadap benda atau keadaan tertentu.</td></tr>
+        </tbody>
+      </table>`,
+    question:'<i>"Meskipun berbeda suku dan agama, siswa kelas IV selalu menjaga ... saat bermain bersama."</i> Kata yang tepat dari tabel untuk melengkapi kalimat tersebut adalah ....',
+    rubric:'<b>Kunci Guru (Soal 30):</b> toleransi (Skor 1 jika tepat).'
+  },
+  {
+    qnum:31, tp:'TP2', type:'Isian', weight:1, scoring:'manual',
+    stimulus:`<b>Stimulus Gambar — Peduli Lingkungan Rumah:</b>${renderImgStim('bi31.png','Kegiatan mengolah botol plastik bekas menjadi pot','Kegiatan mengolah botol plastik bekas menjadi pot tanaman gantung di teras rumah.')}`,
+    question:'Kata dasar <b>"potong"</b> apabila mendapat awalan <b>"me-"</b> dalam kalimat <i>"Ayah ... botol plastik bekas menjadi pot"</i> akan berubah menjadi ....',
+    rubric:'<b>Kunci Guru (Soal 31):</b> memotong (Skor 1 jika tepat).'
+  },
+  {
+    qnum:32, tp:'TP2', type:'Isian', weight:1, scoring:'manual',
+    stimulus:`<b>Stimulus Teks Bacaan — Hemat Air &amp; Listrik:</b><br>"Keluarga Edo selalu mematikan keran air saat menyabuni tangan ... menutup jendela ketika pendingin ruangan dinyalakan."`,
+    question:'Kata hubung setara yang tepat untuk melengkapi kalimat majemuk di atas adalah ....',
+    rubric:'<b>Kunci Guru (Soal 32):</b> dan / serta (Skor 1 jika tepat).'
+  },
+  {
+    qnum:33, tp:'TP3', type:'Isian', weight:1, scoring:'manual',
+    stimulus:`<b>Stimulus Gambar — Rambu Lalu Lintas:</b>${renderImgStim('bi33.png','Lampu pengatur lalu lintas menyala merah','Lampu pengatur lalu lintas di perempatan jalan.')}`,
+    question:'Ketika lampu lalu lintas menyala merah, seluruh pengendara kendaraan bermotor wajib ....',
+    rubric:'<b>Kunci Guru (Soal 33):</b> berhenti (Skor 1 jika tepat).'
+  },
+  {
+    qnum:34, tp:'TP3', type:'Isian', weight:1, scoring:'manual',
+    stimulus:`<b>Stimulus Video Edukatif — Wisata Lingkungan:</b>${renderVideoStim('16nyUwWMgO7WjAH81YEDeG_KRYe5oAwO3','Video Edukatif Wisata Kebun Teh','Siswa kelas IV mengunjungi kebun teh yang hijau. Narator berpesan agar siswa selalu menjaga kebersihan selama berwisata.')}`,
+    question:'Kata berimbuhan <b>"berwisata"</b> terdiri atas awalan <b>"ber-"</b> dan kata dasar ....',
+    rubric:'<b>Kunci Guru (Soal 34):</b> wisata (Skor 1 jika tepat).'
+  },
+  {
+    qnum:35, tp:'TP4', type:'Isian', weight:1, scoring:'manual',
+    stimulus:`<b>Stimulus Poster Kesehatan — Gaya Hidup Sehat:</b>${renderImgStim('bi35.png','Poster kampanye gaya hidup sehat di sekolah','Poster kampanye gaya hidup sehat di sekolah.')}`,
+    question:'Kata yang menjadi ciri utama kalimat persuasif (ajakan) pada poster tersebut adalah ....',
+    rubric:'<b>Kunci Guru (Soal 35):</b> Mari (atau kata ajakan yang sesuai teks poster seperti Ayo/Mari; Skor 1 jika tepat).'
+  },
+  {
+    qnum:36, tp:'TP4', type:'Isian', weight:1, scoring:'manual',
+    stimulus:`<b>Stimulus Teks Wawancara Singkat — Pelestarian Budaya:</b><br>
+      <b>Pewawancara:</b> "... sanggar tari tradisional ini didirikan, Bu?"<br>
+      <b>Narasumber:</b> "Sanggar ini berdiri sejak tahun 2015."`,
+    question:'Kata tanya yang tepat untuk melengkapi pertanyaan wawancara di atas adalah ....',
+    rubric:'<b>Kunci Guru (Soal 36):</b> Kapan (Skor 1 jika tepat).'
+  },
+
+  // ==================== BAGIAN F: URAIAN (37–40, MANUAL GURU) ====================
+  {
+    qnum:37, tp:'TP1', type:'Uraian', weight:2, scoring:'manual',
+    stimulus:`<b>Stimulus Gambar — Peduli Lingkungan &amp; Pertumbuhan Diri:</b>${renderImgStim('bi37.png','Aktivitas dua siswa kelas IV di kebun sekolah','Aktivitas dua siswa kelas IV di kebun sekolah.')}`,
+    question:'Berdasarkan ilustrasi tersebut, buatlah <b>1 (satu) kalimat transitif</b> dan <b>1 (satu) kalimat intransitif</b> dengan memperhatikan penggunaan huruf kapital dan tanda titik yang benar!',
+    placeholder:'Kalimat transitif: ...\nKalimat intransitif: ...',
+    rubric:'<b>Rambu Kunci Guru (Soal 37):</b> Contoh: Kalimat transitif: <i>Bima menanam bibit pohon mangga di kebun sekolah.</i> Kalimat intransitif: <i>Sinta berlari riang menuju kelas.</i><br><i>Rubrik: Skor 2 = kedua kalimat tepat secara struktur transitif/intransitif serta ejaan/tanda baca benar; Skor 1 = hanya satu kalimat tepat atau ada kesalahan ejaan/tanda baca; Skor 0 = tidak sesuai/kosong.</i>'
+  },
+  {
+    qnum:38, tp:'TP2', type:'Uraian', weight:2, scoring:'manual',
+    stimulus:`<b>Stimulus Grafik — Pemakaian Listrik Bulanan Rumah Rani:</b>${SVG_STIM.listrikRani}`,
+    question:'Tulislah sebuah <b>paragraf deskripsi singkat (minimal 3 kalimat)</b> yang menggambarkan kebiasaan hemat listrik di rumahmu dengan menggunakan <b>minimal satu kata berawalan "me-"</b> dan <b>satu kalimat majemuk setara</b>!',
+    placeholder:'Tuliskan paragraf deskripsi minimal 3 kalimat tentang kebiasaan hemat listrik di rumahmu...',
+    rubric:'<b>Rambu Kunci Guru (Soal 38):</b> Contoh: <i>"Di rumahku, semua anggota keluarga disiplin menghemat energi listrik. Pada siang hari, aku membuka tirai jendela agar cahaya matahari masuk dan mematikan lampu ruang tamu. Ibu selalu mencabut steker penanak nasi setelah digunakan, sedangkan ayah memilih lampu LED yang hemat daya."</i><br><i>Rubrik: Skor 2 = minimal 3 kalimat deskriptif runtut, memuat awalan "me-" dan kalimat majemuk setara; Skor 1 = kurang dari 3 kalimat atau salah satu unsur kebahasaan belum muncul; Skor 0 = tidak sesuai/kosong.</i>'
+  },
+  {
+    qnum:39, tp:'TP3', type:'Uraian', weight:2, scoring:'manual',
+    stimulus:`<b>Stimulus Kasus — Keselamatan Jalan Raya:</b><br>Di depan sekolah sering terjadi kemacetan saat jam pulang karena beberapa pengendara motor berhenti sembarangan di atas zebra cross dan trotoar, sehingga siswa kesulitan menyeberang dengan aman.`,
+    question:'Tuliskan <b>pendapatmu (teks argumentasi singkat 2–3 kalimat)</b> mengenai perilaku pengendara tersebut beserta <b>saran perbaikan yang logis</b> untuk menjaga keselamatan siswa!',
+    placeholder:'Tuliskan pendapat, alasan logis, dan saran perbaikanmu di sini...',
+    rubric:'<b>Rambu Kunci Guru (Soal 39):</b> Contoh: <i>"Saya tidak setuju dengan pengendara motor yang berhenti di atas zebra cross dan trotoar karena melanggar aturan lalu lintas dan membahayakan siswa. Sebaiknya pengendara menunggu di area parkir yang sudah disediakan agar pejalan kaki dapat menyeberang dengan aman dan tertib."</i><br><i>Rubrik: Skor 2 = pendapat jelas disertai alasan logis dan saran solusi; Skor 1 = hanya menyatakan setuju/tidak setuju tanpa alasan atau saran; Skor 0 = tidak relevan/kosong.</i>'
+  },
+  {
+    qnum:40, tp:'TP4', type:'Uraian', weight:2, scoring:'manual',
+    stimulus:`<b>Stimulus Storyboard — Festival Permainan &amp; Tari Tradisional Desa:</b>
+      <div class="storyboard">
+        <div class="sb-panel"><span class="sb-tag">Adegan 1</span><div class="sb-scene">🎪🎋🎶</div><div class="sb-desc">Suasana lapangan desa dihias meriah dengan spanduk "Festival Permainan &amp; Tari Tradisional".</div></div>
+        <div class="sb-panel"><span class="sb-tag">Adegan 2</span><div class="sb-scene">🏃‍♂️👧👦🤸</div><div class="sb-desc">Anak-anak SD aktif bermain engklek, gobak sodor, dan egrang bersama teman-teman dengan gembira.</div></div>
+        <div class="sb-panel"><span class="sb-tag">Adegan 3</span><div class="sb-scene">💃🥁👏✨</div><div class="sb-desc">Di panggung utama, kelompok penari cilik mementaskan tarian daerah untuk melestarikan budaya lokal.</div></div>
+      </div>`,
+    question:'Bayangkan kamu adalah reporter cilik yang akan mewawancarai ketua panitia festival tersebut. Buatlah <b>2 (dua) kalimat pertanyaan wawancara yang santun</b> menggunakan unsur ADiKSiMBa (misalnya "Mengapa" dan "Bagaimana") serta <b>1 (satu) kalimat persuasif</b> untuk mengajak teman-temanmu ikut festival!',
+    placeholder:'Pertanyaan 1: ...\nPertanyaan 2: ...\nKalimat persuasif: ...',
+    rubric:'<b>Rambu Kunci Guru (Soal 40):</b> Contoh: P1: <i>"Mengapa Bapak mengadakan Festival Permainan dan Tari Tradisional di desa ini?"</i> P2: <i>"Bagaimana cara anak-anak SD mendaftar untuk mengikuti lomba permainan tradisional tersebut?"</i> Persuasif: <i>"Ayo, ikuti festival budaya desa agar tubuh kita sehat dan tradisi daerah tetap lestari!"</i><br><i>Rubrik: Skor 2 = 2 pertanyaan santun ADiKSiMBa + 1 kalimat persuasif tepat; Skor 1 = hanya memenuhi sebagian kriteria; Skor 0 = tidak sesuai/kosong.</i>'
+  }
+];
+
+// =========================================================================
+// STATE & ROUTING PARAMETER LMS
+// =========================================================================
+const urlParams     = new URLSearchParams(window.location.search);
+const viewMode      = (urlParams.get('view') || '').toLowerCase();
+const submissionId  = (urlParams.get('submissionId') || '').trim();
+const isReadOnly    = Boolean(submissionId);
+const SUBMISSION_ID = submissionId || ((window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('SUM-' + Date.now()));
+
+let studentDB = [];
+let matchedStudent = null;
+let loadedSubData = null;
+let violationCount = 0;
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !isReadOnly) violationCount++;
+});
+
+// =========================================================================
+// RENDER SELURUH 40 KARTU SOAL KE DOM SEBELUM LISTENER & EVALUASI
+// =========================================================================
+function renderQuestions() {
+  const container = document.getElementById('questionsContainer');
+  const typeLabels = {
+    PG: 'Pilihan Ganda',
+    PGK: 'PG Kompleks',
+    BS: 'Benar / Salah',
+    MJ: 'Menjodohkan',
+    Isian: 'Isian Singkat',
+    Uraian: 'Uraian'
+  };
+
+  const htmlParts = QUESTIONS.map(q => {
+    let out = '';
+    if (SECTION_BANNERS[q.qnum]) {
+      out += `<div class="sub-banner">${SECTION_BANNERS[q.qnum]}</div>`;
+    }
+
+    const weightText = q.scoring === 'manual'
+      ? `Maks. Bobot: ${q.weight} Poin`
+      : (q.type === 'PGK' ? `Bobot: ${q.weight} Poin (Parsial)` : `Bobot: ${q.weight} Poin`);
+    const keyAttr = q.key ? ` data-key="${q.key}"` : '';
+
+    let bodyHtml = '';
+    if (q.type === 'PG') {
+      const opts = q.options.map(([v, txt]) =>
+        `<label class="option-item"><input type="radio" name="soal${q.qnum}" value="${v}"> <span>${txt}</span></label>`
+      ).join('');
+      bodyHtml = `<p><b>Pertanyaan:</b> ${q.question}</p><div class="options-list">${opts}</div><div class="auto-fb" id="fb_soal${q.qnum}" style="display:none;margin-top:8px;font-weight:800"></div>`;
+    } else if (q.type === 'PGK') {
+      const opts = q.options.map(([v, txt]) =>
+        `<label class="option-item"><input type="checkbox" name="soal${q.qnum}" value="${v}"> <span>${txt}</span></label>`
+      ).join('');
+      bodyHtml = `<p><b>Pertanyaan:</b> ${q.question}</p><div class="options-list">${opts}</div><div class="pgk-hint" id="hint_soal${q.qnum}">ℹ️ Pilih tepat 2 jawaban.</div><div class="auto-fb" id="fb_soal${q.qnum}" style="display:none;margin-top:8px;font-weight:800"></div>`;
+    } else if (q.type === 'BS') {
+      bodyHtml = `<p>${q.question}</p>
+        <div class="options-list">
+          <label class="option-item"><input type="radio" name="soal${q.qnum}" value="B"> <span>Benar (✓)</span></label>
+          <label class="option-item"><input type="radio" name="soal${q.qnum}" value="S"> <span>Salah (✗)</span></label>
+        </div>
+        <div class="auto-fb" id="fb_soal${q.qnum}" style="display:none;margin-top:8px;font-weight:800"></div>`;
+    } else if (q.type === 'MJ') {
+      const legend = q.choices.map(([, txt]) => `<div>${txt}</div>`).join('');
+      const optTags = '<option value="">-- Pilih Pasangan --</option>' +
+        q.choices.map(([v, txt]) => `<option value="${v}">${txt}</option>`).join('');
+      const rows = q.premises.map(p =>
+        `<div class="mj-row"><div class="mj-premise">${p}</div><select data-group="soal${q.qnum}">${optTags}</select></div>`
+      ).join('');
+      bodyHtml = `<p><b>Pertanyaan:</b> ${q.question}</p>
+        <div class="mj-legend"><b>Pilihan Pasangan:</b>${legend}</div>
+        <div class="mj-box">${rows}</div>
+        <div class="auto-fb" id="fb_soal${q.qnum}" style="display:none;margin-top:8px;font-weight:800"></div>`;
+    } else if (q.type === 'Isian') {
+      bodyHtml = `<p><b>Pertanyaan:</b> ${q.question}</p>
+        <input type="text" name="soal${q.qnum}" placeholder="Ketik jawaban singkatmu di sini...">
+        <div class="teacher-rubric">${q.rubric}</div>`;
+    } else {
+      bodyHtml = `<p><b>Pertanyaan:</b> ${q.question}</p>
+        <textarea name="soal${q.qnum}" rows="4" placeholder="${q.placeholder || 'Tuliskan jawabanmu di sini...'}"></textarea>
+        <div class="teacher-rubric">${q.rubric}</div>`;
+    }
+
+    out += `<div class="question-card" data-qnum="${q.qnum}" data-tp="${q.tp}" data-type="${q.type}" data-weight="${q.weight}" data-scoring="${q.scoring}"${keyAttr}>
+      <div class="question-header">
+        <div class="q-meta">
+          <span class="q-number">Soal ${q.qnum} • ${typeLabels[q.type]}</span>
+          <span class="q-tp">${q.tp}</span>
+        </div>
+        <span class="q-weight">${weightText}</span>
+      </div>
+      <div class="stimulus-box">${q.stimulus}</div>
+      ${bodyHtml}
+    </div>`;
+    return out;
+  });
+
+  container.innerHTML = htmlParts.join('');
+}
+
+// =========================================================================
+// INISIALISASI APLIKASI
+// =========================================================================
+document.addEventListener('DOMContentLoaded', async () => {
+  // 1. Render sinkron seluruh 40 kartu .question-card sebelum event listener
+  renderQuestions();
+
+  document.getElementById('examTitleDisplay').textContent = EXAM_TITLE;
+  document.getElementById('subjectDisplay').textContent = SUBJECT;
+  document.getElementById('kktpDisplay').textContent = KKTP;
+  document.getElementById('kktpTip').textContent = KKTP;
+  document.querySelectorAll('.kktpLbl').forEach(el => { el.textContent = KKTP; });
+
+  const nisnInput = document.getElementById('inNisn');
+  const tglInput  = document.getElementById('inTanggal');
+
+  nisnInput.addEventListener('input', () => {
+    verifyNisnMatch(nisnInput.value.trim());
+    updateProgress();
+  });
+
+  tglInput.addEventListener('change', () => {
+    formatTanggalDisplay(tglInput.value);
+    updateProgress();
+  });
+
+  // Pembatasan maksimal 2 pilihan untuk PG Kompleks (PGK)
+  document.querySelectorAll('.question-card[data-type="PGK"]').forEach(card => {
+    const qnum = card.dataset.qnum;
+    const boxes = card.querySelectorAll('input[type="checkbox"][name="soal' + qnum + '"]');
+    const hint = document.getElementById('hint_soal' + qnum);
+    boxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        const checked = [...boxes].filter(b => b.checked);
+        if (checked.length > 2) {
+          cb.checked = false;
+          if (hint) {
+            hint.style.color = 'var(--red)';
+            hint.textContent = '⚠️ Maksimal memilih 2 jawaban! Lepas satu centang terlebih dahulu jika ingin mengganti.';
+          }
+        } else if (hint) {
+          hint.style.color = checked.length === 2 ? 'var(--green2)' : 'var(--amber)';
+          hint.textContent = checked.length === 2
+            ? '✅ 2 jawaban sudah dipilih.'
+            : 'ℹ️ Terpilih ' + checked.length + ' dari 2 jawaban.';
+        }
+        updateProgress();
+      });
+    });
+  });
+
+  document.querySelectorAll('#sumatifForm input, #sumatifForm textarea, #sumatifForm select').forEach(el => {
+    el.addEventListener('input', updateProgress);
+    el.addEventListener('change', updateProgress);
+  });
+
+  document.getElementById('saveDraftBtn').onclick = saveDraft;
+  document.getElementById('saveDraftBtn2').onclick = saveDraft;
+  document.getElementById('submitBtn').onclick = confirmSubmitSumatif;
+  document.getElementById('submitBtn2').onclick = confirmSubmitSumatif;
+
+  if (isReadOnly) {
+    await loadLMSSubmissionView();
+  } else {
+    await loadStudentsFromSchoolDB();
+    loadDraft();
+    updateProgress();
+  }
+});
+
+function formatTanggalDisplay(isoDate) {
+  const el = document.getElementById('tanggalFormatted');
+  if (!isoDate) { el.textContent = ''; return; }
+  const parts = isoDate.split('-');
+  if (parts.length !== 3) { el.textContent = isoDate; return; }
+  const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  if (isNaN(d)) { el.textContent = isoDate; return; }
+  el.textContent = d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+// =========================================================================
+// 1. PENCOCOKAN NISN OTOMATIS KE DATABASE SEKOLAH
+// =========================================================================
+async function loadStudentsFromSchoolDB() {
+  const fb = document.getElementById('nisnStatus');
+  fb.className = 'nisn-feedback nisn-wait';
+  fb.textContent = '⏳ Menghubungkan ke database siswa...';
+
+  try {
+    const res = await fetch(ENDPOINT + '?action=getSumatifStudents');
+    const json = await res.json();
+    if (json.status === 'success' && Array.isArray(json.data)) {
+      studentDB = json.data;
+      fb.className = 'nisn-feedback nisn-wait';
+      fb.textContent = 'ℹ️ Masukkan NISN siswa untuk mencocokkan nama & kelas.';
+      if (document.getElementById('inNisn').value.trim()) {
+        verifyNisnMatch(document.getElementById('inNisn').value.trim());
+      }
+    } else {
+      fb.className = 'nisn-feedback nisn-err';
+      fb.textContent = '⚠️ Gagal memuat database siswa.';
+    }
+  } catch (e) {
+    fb.className = 'nisn-feedback nisn-err';
+    fb.textContent = '⚠️ Koneksi ke database siswa terputus.';
+  }
+}
+
+function verifyNisnMatch(nisnVal) {
+  const fb = document.getElementById('nisnStatus');
+  const namaEl = document.getElementById('inNama');
+  const kelasEl = document.getElementById('inKelas');
+
+  if (!nisnVal) {
+    matchedStudent = null;
+    namaEl.value = '';
+    kelasEl.value = '';
+    fb.className = 'nisn-feedback nisn-wait';
+    fb.textContent = 'ℹ️ Masukkan NISN siswa untuk mencocokkan nama & kelas.';
+    return false;
+  }
+
+  if (studentDB.length === 0) {
+    matchedStudent = null;
+    namaEl.value = '';
+    kelasEl.value = '';
+    fb.className = 'nisn-feedback nisn-err';
+    fb.textContent = '⏳ Data siswa belum siap, tunggu sebentar lalu coba lagi.';
+    return false;
+  }
+
+  const found = studentDB.find(s => String(s.nisn).trim() === nisnVal);
+  if (found) {
+    matchedStudent = found;
+    namaEl.value = found.nama || '';
+    kelasEl.value = found.kelas || found.rombel || '';
+    fb.className = 'nisn-feedback nisn-ok';
+    fb.textContent = '✅ NISN cocok: ' + found.nama + (kelasEl.value ? ' (' + kelasEl.value + ')' : '');
+    return true;
+  } else {
+    matchedStudent = null;
+    namaEl.value = '';
+    kelasEl.value = '';
+    fb.className = 'nisn-feedback nisn-err';
+    fb.textContent = '❌ NISN tidak ditemukan di database siswa. Wajib cocok dengan NISN terdaftar.';
+    return false;
+  }
+}
+
+// =========================================================================
+// 2. KOLEKSI JAWABAN & EVALUASI HIBRIDA V4.3 (SIAP ANALISIS BUTIR LMS)
+// =========================================================================
+function collectAnswers() {
+  const ans = {};
+  document.querySelectorAll('.question-card').forEach(card => {
+    const qnum = card.dataset.qnum;
+    const type = card.dataset.type;
+    if (type === 'PG' || type === 'BS') {
+      const checked = document.querySelector('input[name="soal' + qnum + '"]:checked');
+      ans['soal' + qnum] = checked ? checked.value : '';
+    } else if (type === 'PGK') {
+      const checked = [...document.querySelectorAll('input[name="soal' + qnum + '"]:checked')]
+        .map(el => el.value).sort();
+      ans['soal' + qnum] = checked.join(',');
+    } else if (type === 'MJ') {
+      const sels = [...card.querySelectorAll('select[data-group="soal' + qnum + '"]')];
+      ans['soal' + qnum] = sels.map(s => s.value || '').join(',');
+    } else if (type === 'Isian') {
+      const inp = card.querySelector('input[name="soal' + qnum + '"]');
+      ans['soal' + qnum] = inp ? inp.value : '';
+    } else {
+      const ta = card.querySelector('textarea[name="soal' + qnum + '"]');
+      ans['soal' + qnum] = ta ? ta.value : '';
+    }
+  });
+  return ans;
+}
+
+function applyAnswersToForm(ansObj) {
+  if (!ansObj || typeof ansObj !== 'object') return;
+  document.querySelectorAll('.question-card').forEach(card => {
+    const qnum = card.dataset.qnum;
+    const type = card.dataset.type;
+    const val = ansObj['soal' + qnum];
+    if (val === undefined || val === null) return;
+
+    if (type === 'PG' || type === 'BS') {
+      const radio = document.querySelector('input[name="soal' + qnum + '"][value="' + val + '"]');
+      if (radio) radio.checked = true;
+    } else if (type === 'PGK') {
+      const arr = String(val).split(',').map(s => s.trim()).filter(Boolean);
+      document.querySelectorAll('input[name="soal' + qnum + '"]').forEach(cb => {
+        cb.checked = arr.includes(cb.value);
+      });
+      const hint = document.getElementById('hint_soal' + qnum);
+      if (hint && arr.length > 0) {
+        hint.style.color = arr.length === 2 ? 'var(--green2)' : 'var(--amber)';
+        hint.textContent = arr.length === 2 ? '✅ 2 jawaban dipilih.' : 'ℹ️ Terpilih ' + arr.length + ' dari 2 jawaban.';
+      }
+    } else if (type === 'MJ') {
+      const parts = String(val).split(',');
+      const sels = [...card.querySelectorAll('select[data-group="soal' + qnum + '"]')];
+      sels.forEach((s, idx) => { if (parts[idx] !== undefined) s.value = parts[idx]; });
+    } else if (type === 'Isian') {
+      const inp = card.querySelector('input[name="soal' + qnum + '"]');
+      if (inp) inp.value = val;
+    } else {
+      const ta = card.querySelector('textarea[name="soal' + qnum + '"]');
+      if (ta) ta.value = val;
+    }
+  });
+}
+
+function evaluateSumatif(manualScoresMap = {}, showAutoFeedback = false) {
+  let autoScore = 0;
+  let manualScore = 0;
+  let maxScore = 0;
+  let hasManual = false;
+  const itemScores = [];
+  const tpMap = {};
+
+  document.querySelectorAll('.question-card').forEach(card => {
+    const qnum = Number(card.dataset.qnum);
+    const tp = card.dataset.tp || 'TP';
+    const type = card.dataset.type || 'PG';
+    const weight = Number(card.dataset.weight || 1);
+    const scoring = card.dataset.scoring || 'auto';
+
+    maxScore += weight;
+    if (!tpMap[tp]) {
+      tpMap[tp] = {
+        code: tp,
+        title: (TP_META[tp] && TP_META[tp].title) || tp,
+        earned: 0,
+        max: 0,
+        totalItems: 0,
+        pct: 0,
+        status: 'Perlu Peningkatan'
+      };
+    }
+    tpMap[tp].max += weight;
+    tpMap[tp].totalItems += 1;
+
+    if (scoring === 'auto') {
+      const key = String(card.dataset.key || '').trim();
+      let ansStr = '';
+      let earned = 0;
+      let fbHtml = '';
+
+      if (type === 'PG' || type === 'BS') {
+        const checked = document.querySelector('input[name="soal' + qnum + '"]:checked');
+        ansStr = checked ? String(checked.value) : '';
+        const isRight = (ansStr !== '' && ansStr === key);
+        earned = isRight ? weight : 0;
+        fbHtml = isRight
+          ? '<span style="color:var(--green2)">✅ Benar (+' + earned + '/' + weight + ' Poin)</span>'
+          : '<span style="color:var(--red)">❌ Kurang tepat (+0/' + weight + ' Poin • Kunci: ' + key + ')</span>';
+      } else if (type === 'PGK') {
+        const keyArr = key.split(',').map(s => s.trim()).filter(Boolean).sort();
+        const selArr = [...document.querySelectorAll('input[name="soal' + qnum + '"]:checked')]
+          .map(el => el.value.trim()).sort();
+        ansStr = selArr.join(',');
+        const hits = selArr.filter(v => keyArr.includes(v)).length;
+        const extraPenalty = Math.max(0, selArr.length - keyArr.length);
+        earned = Math.max(0, Math.min(weight, hits - extraPenalty));
+
+        if (earned === weight) {
+          fbHtml = '<span style="color:var(--green2)">✅ Benar Penuh (+' + earned + '/' + weight + ' Poin)</span>';
+        } else if (earned > 0) {
+          fbHtml = '<span style="color:var(--amber)">🟡 Benar Sebagian / Parsial (+' + earned + '/' + weight + ' Poin • Kunci: ' + keyArr.join(', ') + ')</span>';
+        } else {
+          fbHtml = '<span style="color:var(--red)">❌ Kurang tepat (+0/' + weight + ' Poin • Kunci: ' + keyArr.join(', ') + ')</span>';
+        }
+      } else if (type === 'MJ') {
+        const keyArr = key.split(',').map(s => s.trim());
+        const sels = [...card.querySelectorAll('select[data-group="soal' + qnum + '"]')];
+        const selArr = sels.map(s => s.value.trim());
+        ansStr = selArr.join(',');
+        const exactMatch = keyArr.length > 0 && keyArr.every((k, i) => selArr[i] === k);
+        earned = exactMatch ? weight : 0;
+        const keyLabel = keyArr.map((k, i) => (i + 1) + '-' + k).join(', ');
+        fbHtml = exactMatch
+          ? '<span style="color:var(--green2)">✅ Semua Pasangan Benar (+' + earned + '/' + weight + ' Poin)</span>'
+          : '<span style="color:var(--red)">❌ Belum tepat semua (+0/' + weight + ' Poin • Kunci: ' + keyLabel + ')</span>';
+      }
+
+      autoScore += earned;
+      tpMap[tp].earned += earned;
+      const statusItem = earned === weight ? 'Benar' : (earned > 0 ? 'Parsial' : 'Salah');
+      itemScores.push({
+        qnum, tp, type, scoring: 'auto',
+        answer: ansStr, key, earned, max: weight,
+        ratio: weight > 0 ? Number((earned / weight).toFixed(4)) : 0,
+        status: statusItem
+      });
+
+      const fb = document.getElementById('fb_soal' + qnum);
+      if (fb) {
+        fb.style.display = showAutoFeedback ? 'block' : 'none';
+        if (showAutoFeedback) fb.innerHTML = fbHtml;
+      }
+    } else {
+      hasManual = true;
+      let ansText = '';
+      if (type === 'Isian') {
+        const inpAns = card.querySelector('input[name="soal' + qnum + '"]');
+        ansText = inpAns ? inpAns.value.trim() : '';
+      } else {
+        const taAns = card.querySelector('textarea[name="soal' + qnum + '"]');
+        ansText = taAns ? taAns.value.trim() : '';
+      }
+
+      let mVal = manualScoresMap[qnum];
+      const inp = document.getElementById('manual_s' + qnum);
+      let isScored = false;
+
+      if (mVal !== undefined && mVal !== null && mVal !== '') {
+        isScored = true;
+      } else if (inp && inp.value !== '') {
+        mVal = Number(inp.value);
+        isScored = true;
+      }
+
+      const earned = isScored && !isNaN(Number(mVal))
+        ? Math.max(0, Math.min(weight, Number(mVal)))
+        : 0;
+
+      if (inp && isScored) inp.value = earned;
+
+      manualScore += earned;
+      tpMap[tp].earned += earned;
+      const statusItem = !isScored
+        ? 'Belum Dinilai'
+        : (earned === weight ? 'Benar' : (earned > 0 ? 'Parsial' : 'Salah'));
+
+      itemScores.push({
+        qnum, tp, type, scoring: 'manual',
+        answer: ansText, key: 'Rubrik Guru', earned, max: weight,
+        ratio: weight > 0 ? Number((earned / weight).toFixed(4)) : 0,
+        status: statusItem
+      });
+    }
+  });
+
+  Object.keys(tpMap).forEach(tpCode => {
+    const st = tpMap[tpCode];
+    st.pct = st.max > 0 ? Math.round((st.earned / st.max) * 100) : 0;
+    st.status = st.pct >= KKTP ? 'Tuntas' : 'Perlu Peningkatan';
+  });
+
+  const totalEarned = autoScore + manualScore;
+  const finalScore = maxScore > 0 ? Math.round((totalEarned / maxScore) * 100) : 0;
+  const statusKktp = finalScore >= KKTP ? 'Tuntas' : 'Perlu Bimbingan';
+
+  return {
+    autoScore, manualScore, totalEarned, maxScore,
+    finalScore, statusKktp, hasManual, itemScores, tpSummary: tpMap
+  };
+}
+
+// =========================================================================
+// 3. RENDER GRAFIK BATANG TP, KARTU SOROTAN & TABEL KETERCAPAIAN TP
+// =========================================================================
+function renderTpRecap(evalRes) {
+  const tbody = document.getElementById('tpRecapBody');
+  const chartList = document.getElementById('tpChartList');
+  if (!tbody || !chartList) return;
+
+  tbody.innerHTML = '';
+  chartList.innerHTML = '';
+
+  const tpList = Object.keys(evalRes.tpSummary).map(code => evalRes.tpSummary[code]);
+
+  tpList.forEach((st, idx) => {
+    const isPass = st.pct >= KKTP;
+    const row = document.createElement('div');
+    row.className = 'tp-bar-row';
+    row.innerHTML =
+      '<div class="tp-bar-name">' + st.code + '<small>' + st.title + '</small></div>' +
+      '<div class="tp-bar-track">' +
+        '<div class="kktp-line" style="left:' + KKTP + '%">' +
+          (idx === 0 ? '<span class="kktp-line-tag">KKTP ' + KKTP + '%</span>' : '') +
+        '</div>' +
+        '<div class="tp-bar-fill ' + (isPass ? 'pass' : 'warn') + '" style="width:' + Math.max(st.pct, 4) + '%">' +
+          (st.pct >= 18 ? st.earned + '/' + st.max : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="tp-bar-pct" style="color:' + (isPass ? 'var(--green2)' : 'var(--red)') + '">' + st.pct + '%</div>';
+    chartList.appendChild(row);
+
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><b>' + st.code + '</b></td>' +
+      '<td>' + st.title + '</td>' +
+      '<td>' + st.earned + ' / ' + st.max + ' Poin</td>' +
+      '<td><b>' + st.pct + '%</b></td>' +
+      '<td>' + (isPass
+        ? '<span class="pill-tuntas">✅ Tuntas</span>'
+        : '<span class="pill-belum">⚠️ Perlu Peningkatan</span>') + '</td>';
+    tbody.appendChild(tr);
+  });
+
+  if (tpList.length > 0) {
+    const maxPct = Math.max(...tpList.map(t => t.pct));
+    const minPct = Math.min(...tpList.map(t => t.pct));
+    const bestTps = tpList.filter(t => t.pct === maxPct);
+    const lowTps  = tpList.filter(t => t.pct === minPct);
+    const belowKktp = tpList.filter(t => t.pct < KKTP);
+
+    document.getElementById('hlBestTitle').textContent =
+      bestTps.map(t => t.code).join(', ') + ' (' + maxPct + '%)';
+    document.getElementById('hlBestSub').textContent =
+      bestTps.map(t => t.title).join(' • ');
+
+    if (belowKktp.length > 0) {
+      document.getElementById('hlImproveTitle').textContent =
+        lowTps.map(t => t.code).join(', ') + ' (' + minPct + '%)';
+      document.getElementById('hlImproveSub').textContent =
+        'Belum mencapai KKTP ' + KKTP + '%: ' + belowKktp.map(t => t.code + ' (' + t.pct + '%)').join(', ');
+    } else {
+      document.getElementById('hlImproveTitle').textContent = 'Semua TP Tuntas! 🎉';
+      document.getElementById('hlImproveSub').textContent =
+        'Pengayaan dapat difokuskan pada ' + lowTps.map(t => t.code + ' (' + t.pct + '%)').join(', ');
+    }
+  }
+
+  document.getElementById('totalSkorCell').textContent =
+    evalRes.totalEarned + ' / ' + evalRes.maxScore + ' Poin (Otomatis: ' + evalRes.autoScore + ', Guru: ' + evalRes.manualScore + ')';
+  document.getElementById('nilaiAkhirCell').textContent = 'Nilai Akhir: ' + evalRes.finalScore;
+
+  const tuntas = evalRes.finalScore >= KKTP;
+  document.getElementById('statusKktpCell').innerHTML = tuntas
+    ? '<span style="color:var(--green2)">✅ Tuntas (Memenuhi KKTP ' + KKTP + ')</span>'
+    : '<span style="color:var(--red)">⚠️ Perlu Bimbingan (Di bawah KKTP ' + KKTP + ')</span>';
+
+  const card = document.getElementById('scoreCardDisplay');
+  const big = document.getElementById('finalScoreBig');
+  const badge = document.getElementById('kktpBadgeText');
+  if (card && big && badge) {
+    card.style.display = 'block';
+    big.textContent = evalRes.finalScore;
+    if (tuntas) {
+      card.classList.remove('remedial');
+      badge.innerHTML = '<span style="color:var(--green2)">🎉 Tuntas (Memenuhi KKTP ' + KKTP + ')</span>';
+    } else {
+      card.classList.add('remedial');
+      badge.innerHTML = '<span style="color:var(--red)">📌 Belum Mencapai KKTP (' + KKTP + ')</span>';
+    }
+  }
+}
+
+// =========================================================================
+// 4. DRAF LOKAL, PROGRESS & PENGIRIMAN JAWABAN SISWA
+// =========================================================================
+function updateProgress() {
+  const cards = [...document.querySelectorAll('.question-card')];
+  let done = 0;
+  if (matchedStudent) done++;
+  if (document.getElementById('inTanggal').value) done++;
+
+  cards.forEach(card => {
+    const qnum = card.dataset.qnum;
+    const type = card.dataset.type;
+    if (type === 'PG' || type === 'BS') {
+      if (document.querySelector('input[name="soal' + qnum + '"]:checked')) done++;
+    } else if (type === 'PGK') {
+      if (document.querySelectorAll('input[name="soal' + qnum + '"]:checked').length > 0) done++;
+    } else if (type === 'MJ') {
+      const sels = [...card.querySelectorAll('select[data-group="soal' + qnum + '"]')];
+      if (sels.length > 0 && sels.every(s => s.value !== '')) done++;
+    } else if (type === 'Isian') {
+      const inp = card.querySelector('input[name="soal' + qnum + '"]');
+      if (inp && inp.value.trim()) done++;
+    } else {
+      const ta = card.querySelector('textarea[name="soal' + qnum + '"]');
+      if (ta && ta.value.trim()) done++;
+    }
+  });
+  const total = cards.length + 2;
+  document.getElementById('progressBar').style.width = Math.round((done / total) * 100) + '%';
+}
+
+function saveDraft() {
+  const payload = {
+    nisn: document.getElementById('inNisn').value.trim(),
+    tanggal: document.getElementById('inTanggal').value,
+    absen: document.getElementById('inAbsen').value.trim(),
+    answers: collectAnswers()
+  };
+  try { localStorage.setItem(STORAGE, JSON.stringify(payload)); } catch (e) {}
+  showModal('<div style="font-size:44px">💾</div><h3>Draf Tersimpan</h3><p>Jawaban sementara tersimpan di peramban ini.</p><button class="btn-main" onclick="closeModal()">Lanjutkan</button>');
+}
+
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(STORAGE);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d.nisn) {
+      document.getElementById('inNisn').value = d.nisn;
+      verifyNisnMatch(d.nisn);
+    }
+    if (d.tanggal) {
+      document.getElementById('inTanggal').value = d.tanggal;
+      formatTanggalDisplay(d.tanggal);
+    }
+    if (d.absen) document.getElementById('inAbsen').value = d.absen;
+    if (d.answers) applyAnswersToForm(d.answers);
+  } catch (e) {}
+}
+
+function confirmSubmitSumatif() {
+  const nisnVal = document.getElementById('inNisn').value.trim();
+  const tglVal = document.getElementById('inTanggal').value;
+
+  if (!nisnVal || !verifyNisnMatch(nisnVal)) {
+    return showModal('<div style="font-size:44px">🆔</div><h3>NISN Belum Valid</h3><p>Masukkan NISN yang terdaftar dan cocok dengan database siswa.</p><button class="btn-main" onclick="closeModal()">Periksa NISN</button>');
+  }
+  if (!tglVal) {
+    return showModal('<div style="font-size:44px">📅</div><h3>Tanggal Wajib Diisi</h3><p>Pilih Hari / Tanggal pada form kalender terlebih dahulu.</p><button class="btn-main" onclick="closeModal()">Pilih Tanggal</button>');
+  }
+
+  showModal('<div style="font-size:44px">📤</div><h3>Kirim Jawaban SAS?</h3><p>Pastikan seluruh 40 soal telah diperiksa. Setelah dikirim, jawaban akan disimpan ke database LMS dan dikunci.</p><div style="display:flex;gap:10px;justify-content:center;margin-top:14px"><button class="btn-light" onclick="closeModal()">Batal</button><button class="btn-main" id="btnConfirmSend">Ya, Kirim</button></div>');
+
+  document.getElementById('btnConfirmSend').onclick = async () => {
+    closeModal();
+    showModal('<div class="spinner"></div><h3>Mengirim Jawaban...</h3><p>Menyimpan ke database sumatif mata pelajaran ' + SUBJECT + '.</p>');
+
+    const evalRes = evaluateSumatif({}, false);
+    const payload = {
+      action: 'submitSumatif',
+      submissionId: SUBMISSION_ID,
+      sumatifId: SUMATIF_ID,
+      examTitle: EXAM_TITLE,
+      subject: SUBJECT,
+      kktp: KKTP,
+      nisn: matchedStudent.nisn,
+      nama: matchedStudent.nama,
+      kelas: matchedStudent.kelas || matchedStudent.rombel || '',
+      absen: document.getElementById('inAbsen').value.trim(),
+      tanggal: tglVal,
+      answersJson: JSON.stringify(collectAnswers()),
+      itemScoresJson: JSON.stringify(evalRes.itemScores),
+      tpSummaryJson: JSON.stringify(evalRes.tpSummary),
+      autoScore: evalRes.autoScore,
+      manualScore: 0,
+      maxScore: evalRes.maxScore,
+      hasManual: evalRes.hasManual,
+      violations: violationCount
+    };
+
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json();
+      if (result.status === 'success') {
+        try { localStorage.removeItem(STORAGE); } catch (e) {}
+        lockStudentForm();
+        document.getElementById('topActions').style.display = 'none';
+        document.getElementById('statusBanner').style.display = 'block';
+        showModal('<div style="font-size:48px">✅</div><h3>Berhasil Dikirim!</h3><p>Jawaban SAS Bahasa Indonesia sudah masuk ke database LMS.</p><button class="btn-main" onclick="closeModal()">Selesai</button>');
+      } else {
+        showModal('<div style="font-size:44px">⚠️</div><h3>Gagal Mengirim</h3><p>' + (result.message || 'Terjadi kesalahan pada server.') + '</p><button class="btn-light" onclick="closeModal()">Tutup</button>');
+      }
+    } catch (e) {
+      showModal('<div style="font-size:44px">⚠️</div><h3>Koneksi Terputus</h3><p>Silakan coba kirim kembali.</p><button class="btn-light" onclick="closeModal()">Tutup</button>');
+    }
+  };
+}
+
+function lockStudentForm() {
+  document.querySelectorAll('#sumatifForm input, #sumatifForm textarea, #sumatifForm select').forEach(el => {
+    el.disabled = true;
+  });
+}
+
+// =========================================================================
+// 5. MODE BACA SISWA & PENILAIAN GURU VIA LMS
+// =========================================================================
+function injectManualScoreInputs(allowEdit) {
+  document.querySelectorAll('.question-card[data-scoring="manual"]').forEach(card => {
+    const qnum = card.dataset.qnum;
+    const maxW = Number(card.dataset.weight || 1);
+    const tp = card.dataset.tp || 'TP';
+    const type = card.dataset.type || 'Uraian';
+    if (document.getElementById('manualBox_' + qnum)) return;
+
+    const row = document.createElement('div');
+    row.className = 'grading-row show';
+    row.id = 'manualBox_' + qnum;
+    row.innerHTML =
+      '<span style="font-size:13px;font-weight:900;color:#92400e">Skor Guru (Soal ' + qnum + ' • ' + type + ' • ' + tp + '):</span>' +
+      '<input type="number" id="manual_s' + qnum + '" min="0" max="' + maxW + '" step="1" placeholder="0-' + maxW + '"' + (allowEdit ? '' : ' disabled') + '>' +
+      '<span style="font-size:12px;color:var(--muted);font-weight:700">Maks: ' + maxW + ' Poin</span>';
+
+    card.appendChild(row);
+    const inp = document.getElementById('manual_s' + qnum);
+    if (inp && allowEdit) {
+      inp.addEventListener('input', () => {
+        renderTpRecap(evaluateSumatif({}, true));
+      });
+    }
+  });
+}
+
+async function loadLMSSubmissionView() {
+  document.getElementById('topActions').style.display = 'none';
+  document.getElementById('statusBanner').style.display = 'block';
+  showModal('<div class="spinner"></div><h3>Memuat Data Sumatif dari LMS...</h3>');
+
+  try {
+    const url = ENDPOINT + '?action=getSumatifSubmission&submissionId=' + encodeURIComponent(submissionId) + '&subject=' + encodeURIComponent(SUBJECT);
+    const res = await fetch(url);
+    const json = await res.json();
+
+    if (json.status !== 'success' || !json.data) {
+      return showModal('<div style="font-size:44px">❌</div><h3>Data Tidak Ditemukan</h3><p>' + (json.message || 'Submisi tidak ditemukan.') + '</p><button class="btn-light" onclick="closeModal()">Tutup</button>');
+    }
+
+    loadedSubData = json.data;
+    document.getElementById('inNisn').value = loadedSubData.nisn || '';
+    document.getElementById('inNama').value = loadedSubData.nama || '';
+    document.getElementById('inKelas').value = loadedSubData.kelas || '';
+    document.getElementById('inAbsen').value = loadedSubData.absen || '';
+    document.getElementById('inTanggal').value = loadedSubData.tanggal || '';
+    formatTanggalDisplay(loadedSubData.tanggal || '');
+
+    const nisnFb = document.getElementById('nisnStatus');
+    nisnFb.className = 'nisn-feedback nisn-ok';
+    nisnFb.textContent = '✅ Terverifikasi: ' + (loadedSubData.nama || loadedSubData.nisn);
+
+    try { applyAnswersToForm(JSON.parse(loadedSubData.answersJson || '{}')); } catch (e) {}
+
+    lockStudentForm();
+    closeModal();
+
+    document.getElementById('gradePanel').classList.add('show');
+
+    // Kotak kunci/rambu jawaban HANYA tampil untuk Mode Guru
+    if (viewMode === 'guru') {
+      document.querySelectorAll('.teacher-rubric').forEach(el => el.classList.add('show'));
+    }
+
+    const manualMap = {};
+    try {
+      const items = JSON.parse(loadedSubData.itemScoresJson || '[]');
+      items.forEach(it => {
+        if (it.scoring === 'manual' && it.status !== 'Belum Dinilai') {
+          manualMap[it.qnum] = it.earned;
+        }
+      });
+    } catch (e) {}
+
+    const canTeacherEdit = (viewMode === 'guru') && (loadedSubData.gradeStatus !== 'Sudah Dinilai');
+    injectManualScoreInputs(canTeacherEdit);
+
+    Object.keys(manualMap).forEach(qnum => {
+      const inp = document.getElementById('manual_s' + qnum);
+      if (inp) inp.value = manualMap[qnum];
+    });
+
+    const noteEl = document.getElementById('teacherNote');
+    noteEl.value = loadedSubData.feedback || '';
+
+    renderTpRecap(evaluateSumatif(manualMap, true));
+
+    const stEl = document.getElementById('teacherStatus');
+    const actEl = document.getElementById('teacherActions');
+
+    if (viewMode === 'guru') {
+      if (loadedSubData.gradeStatus === 'Sudah Dinilai') {
+        noteEl.disabled = true;
+        actEl.style.display = 'none';
+        stEl.innerHTML = '🔒 <b>Penilaian Sudah Dikunci.</b> Nilai akhir: <b>' + loadedSubData.finalScore + '</b> (' + loadedSubData.statusKktp + ').';
+      } else {
+        noteEl.disabled = false;
+        actEl.style.display = 'flex';
+        stEl.innerHTML = '📝 <b>Mode Penilaian Guru Aktif.</b> Soal No. 1–28 dikoreksi otomatis; silakan isi skor Isian Singkat (No. 29–36) &amp; Uraian (No. 37–40) sesuai kotak rambu kunci, lalu klik <b>Simpan &amp; Kunci Nilai Sumatif</b>.';
+        document.getElementById('btnRecalculate').onclick = () => renderTpRecap(evaluateSumatif({}, true));
+        document.getElementById('btnSaveGrade').onclick = handleSaveGradeClick;
+      }
+    } else {
+      noteEl.disabled = true;
+      actEl.style.display = 'none';
+      if (loadedSubData.gradeStatus === 'Sudah Dinilai') {
+        stEl.innerHTML = '🏆 <b>Hasil Penilaian Guru Telah Ditetapkan.</b> Status: <b>' + loadedSubData.statusKktp + '</b>. Perhatikan grafik capaian per TP di bawah untuk melihat kekuatan dan fokus peningkatan.';
+      } else {
+        stEl.innerHTML = '⏳ <b>Menunggu Validasi Isian &amp; Uraian dari Guru.</b> Skor objektif (No. 1–28) sudah tampil sementara pada grafik &amp; tabel di bawah.';
+      }
+    }
+  } catch (e) {
+    showModal('<div style="font-size:44px">⚠️</div><h3>Gagal Memuat Data</h3><p>Periksa koneksi ke server LMS.</p><button class="btn-light" onclick="closeModal()">Tutup</button>');
+  }
+}
+
+function handleSaveGradeClick() {
+  const emptyInputs = [...document.querySelectorAll('.grading-row input[type="number"]')]
+    .filter(inp => inp.value.trim() === '');
+  if (emptyInputs.length > 0) {
+    showModal(
+      '<div style="font-size:44px">⚠️</div><h3>Ada Skor Manual Kosong</h3>' +
+      '<p>Masih ada <b>' + emptyInputs.length + ' butir</b> soal Isian/Uraian yang belum diisi skornya (akan dihitung 0). Tetap simpan &amp; kunci nilai?</p>' +
+      '<div style="display:flex;gap:10px;justify-content:center;margin-top:14px">' +
+      '<button class="btn-light" id="btnCancelSave">Periksa Dulu</button>' +
+      '<button class="btn-main" id="btnForceSave">Ya, Simpan &amp; Kunci</button></div>'
+    );
+    document.getElementById('btnCancelSave').onclick = () => {
+      closeModal();
+      emptyInputs[0].focus();
+    };
+    document.getElementById('btnForceSave').onclick = () => {
+      emptyInputs.forEach(inp => { inp.value = '0'; });
+      closeModal();
+      executeSaveFinalTeacherGrade();
+    };
+    return;
+  }
+  executeSaveFinalTeacherGrade();
+}
+
+async function executeSaveFinalTeacherGrade() {
+  const evalRes = evaluateSumatif({}, true);
+  renderTpRecap(evalRes);
+  const noteVal = document.getElementById('teacherNote').value;
+  const btn = document.getElementById('btnSaveGrade');
+
+  btn.disabled = true;
+  btn.textContent = '⏳ Menyimpan ke Database...';
+
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'saveSumatifGrade',
+        submissionId: SUBMISSION_ID,
+        subject: SUBJECT,
+        kktp: KKTP,
+        autoScore: evalRes.autoScore,
+        manualScore: evalRes.manualScore,
+        maxScore: evalRes.maxScore,
+        finalScore: evalRes.finalScore,
+        itemScoresJson: JSON.stringify(evalRes.itemScores),
+        tpSummaryJson: JSON.stringify(evalRes.tpSummary),
+        feedback: noteVal
+      })
+    });
+    const json = await res.json();
+    if (json.status === 'success') {
+      document.querySelectorAll('.grading-row input').forEach(i => { i.disabled = true; });
+      document.getElementById('teacherNote').disabled = true;
+      document.getElementById('teacherActions').style.display = 'none';
+      document.getElementById('teacherStatus').innerHTML = '🔒 <b>Penilaian Berhasil Disimpan &amp; Dikunci.</b> Nilai Akhir: <b>' + evalRes.finalScore + '</b> (' + evalRes.statusKktp + ').';
+      showModal('<div style="font-size:48px">🔒</div><h3>Nilai Tersimpan</h3><p>Hasil penilaian sumatif, grafik TP, dan data analisis butir soal sudah diperbarui di database LMS.</p><button class="btn-main" onclick="closeModal()">Selesai</button>');
+    } else {
+      showModal('<div style="font-size:44px">⚠️</div><h3>Gagal Menyimpan</h3><p>' + (json.message || 'Terjadi kesalahan pada server.') + '</p><button class="btn-light" onclick="closeModal()">Tutup</button>');
+      btn.disabled = false;
+      btn.textContent = '🔒 Simpan & Kunci Nilai Sumatif';
+    }
+  } catch (e) {
+    showModal('<div style="font-size:44px">⚠️</div><h3>Koneksi Gagal</h3><p>Koneksi terputus saat menyimpan nilai. Silakan coba lagi.</p><button class="btn-light" onclick="closeModal()">Tutup</button>');
+    btn.disabled = false;
+    btn.textContent = '🔒 Simpan & Kunci Nilai Sumatif';
+  }
+}
+
+function showModal(html) {
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modal').style.display = 'grid';
+}
+function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+</script>
+</body>
+</html>
