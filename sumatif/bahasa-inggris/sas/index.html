@@ -1,1 +1,2174 @@
+<!doctype html>
+<!-- MESIN ASESMEN SUMATIF V4.3 (LMS INTEGRATED — NISN, KKTP, GRAFIK TP, ANALISIS BUTIR & READ-CIRCLE) -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sumatif Akhir Semester (SAS) Bahasa Inggris - Kelas IV</title>
+<style>
+:root{
+  --green:#059669;--green2:#047857;--mint:#d1fae5;--mint-soft:#ecfdf5;
+  --ink:#0f172a;--slate:#334155;--muted:#64748b;--line:#e2e8f0;
+  --white:#ffffff;--blue:#0284c7;--blue-soft:#e0f2fe;--blue-dark:#0369a1;
+  --amber:#d97706;--amber-soft:#fef3c7;--red:#dc2626;--red-soft:#fee2e2;
+  --purple:#7c3aed;--purple-soft:#ede9fe;--pink:#e11d48;--pink-soft:#ffe4e6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:linear-gradient(135deg,#ecfdf5,#f0f9ff 55%,#fff1f2);
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);
+  line-height:1.65;overflow-x:hidden;padding-bottom:56px;
+}
+.appbar{
+  position:sticky;top:0;z-index:50;display:flex;gap:10px;align-items:center;
+  justify-content:space-between;padding:12px 18px;background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+}
+.brand{font-weight:900;color:var(--green2);font-size:15px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.status-banner{
+  display:none;font-size:13px;font-weight:800;color:var(--blue-dark);
+  background:var(--blue-soft);padding:8px 14px;border-radius:999px;
+}
+button{
+  border:0;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;
+  transition:.2s transform,.2s box-shadow;font-family:inherit;font-size:14px;
+}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,0.09)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-light{background:#f1f5f9;color:#334155}
+.btn-main{background:var(--green);color:#fff}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-amber{background:var(--amber);color:#fff}
 
+.progress{height:6px;background:var(--mint);position:sticky;top:61px;z-index:49}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--blue));transition:.25s}
+
+.sheet{
+  width:min(1040px,calc(100% - 24px));margin:20px auto;background:var(--white);
+  border-radius:24px;box-shadow:0 12px 35px rgba(15,23,42,0.06);padding:28px;border:1px solid var(--line);
+}
+.hero{display:grid;grid-template-columns:1.7fr .8fr;gap:20px;align-items:stretch}
+.hero-card{background:linear-gradient(135deg,#ecfdf5,#e0f2fe);border-radius:22px;padding:26px;border:1px solid #a7f3d0}
+.badge{display:inline-block;background:var(--blue);color:#fff;padding:6px 14px;border-radius:999px;font-weight:900;font-size:12.5px;margin-bottom:10px}
+h1{font-size:clamp(22px,3.6vw,33px);line-height:1.18;margin:6px 0 10px;font-weight:900}
+h2{margin:0;font-size:20px;font-weight:900}
+p{line-height:1.7;font-size:15px;color:var(--slate);margin:0 0 10px}
+
+.mission{
+  background:#fffbeb;border-radius:20px;padding:22px;display:flex;flex-direction:column;
+  justify-content:center;text-align:center;font-size:14.5px;border:2px dashed #f59e0b;
+}
+.mission-icon{font-size:52px;margin-bottom:8px}
+
+.tp-box{
+  background:#fff;border-radius:14px;padding:12px 16px;margin:12px 0;font-size:13.5px;
+  border:1px solid #cbd5e1;
+}
+.tp-box ul{margin:6px 0 0;padding-left:18px}
+.tp-box li{margin-bottom:5px}
+
+.idgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.field label{display:block;font-size:13px;font-weight:800;color:#334155;margin-bottom:6px}
+input:not([type="radio"]):not([type="checkbox"]),textarea,select{
+  width:100%;font:inherit;border:2px solid #cbd5e1;border-radius:12px;
+  padding:11px 14px;outline:none;background:#fff;font-size:14.5px;font-weight:600;
+}
+input:not([type="radio"]):not([type="checkbox"]):focus,textarea:focus,select:focus{
+  border-color:var(--green);box-shadow:0 0 0 3px rgba(5,150,105,0.15);
+}
+input[readonly]{background:#f1f5f9;color:#1e293b}
+.nisn-feedback{font-size:12.5px;font-weight:800;margin-top:6px;min-height:18px}
+.nisn-ok{color:var(--green2)}
+.nisn-err{color:var(--red)}
+.nisn-wait{color:var(--blue-dark)}
+
+.section-title{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--mint);padding-bottom:12px;margin-bottom:18px}
+.num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-weight:900;flex:0 0 auto;font-size:18px}
+.tip{background:#fff9d6;border-left:5px solid #f2d73a;padding:14px 16px;border-radius:12px;margin:16px 0;font-size:14.5px}
+
+.sub-banner{
+  background:linear-gradient(90deg,#047857,#0284c7);color:#fff;padding:12px 18px;
+  border-radius:14px;font-weight:900;font-size:15px;margin:26px 0 16px;
+}
+.sub-banner:first-of-type{margin-top:8px}
+
+.question-card{background:#f8fafc;border:2px solid #e2e8f0;border-radius:18px;padding:20px;margin-bottom:18px}
+.question-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.q-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.q-number{font-weight:900;color:var(--green2);background:var(--mint);padding:4px 12px;border-radius:8px;font-size:13px}
+.q-tp{font-weight:800;color:var(--blue-dark);background:var(--blue-soft);padding:4px 10px;border-radius:8px;font-size:12px}
+.q-weight{font-size:12px;font-weight:800;color:var(--muted);background:#e2e8f0;padding:4px 10px;border-radius:8px}
+
+.stimulus-box{
+  background:#fff;border:2px solid #e2e8f0;border-left:5px solid var(--green);
+  border-radius:12px;padding:14px 16px;margin:10px 0 14px;font-size:14.5px;
+}
+.svg-wrap{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin:10px 0}
+.svg-wrap svg{max-width:100%;height:auto}
+.stim-caption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px;font-style:italic}
+.stim-img{
+  max-width:100%;max-height:360px;object-fit:contain;border-radius:14px;
+  border:2px solid #cbd5e1;display:block;margin:10px auto;background:#fff;
+}
+.comic-wrapper{
+  width:min(720px,100%);margin:10px auto;border-radius:16px;overflow:hidden;
+  border:3px solid #fda4af;background:#e6f6f2;display:flex;flex-direction:column;gap:0;
+}
+.comic-wrapper img{width:100%;height:auto;display:block}
+.stim-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+.stim-table th,.stim-table td{border:1px solid #cbd5e1;padding:8px 12px;text-align:left}
+.stim-table th{background:#ecfdf5;color:var(--green2);font-weight:800}
+
+/* Lunchbox Visual Stimulus (Soal 11) */
+.lunchbox-shell{
+  max-width:460px;margin:10px auto;border-radius:26px;padding:14px;border:4px solid #7c2d12;
+  background:#f05a84;display:grid;grid-template-columns:0.95fr 1.2fr;grid-template-rows:80px 80px;gap:10px;
+}
+.lunch-comp{
+  border-radius:16px;border:2px dashed #7c2d12;background:#f9c4d4;color:#831843;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:15px;padding:8px;text-align:center;
+}
+.lunch-comp.left{grid-row:1 / 3}
+.wood-tag{
+  display:inline-block;background:linear-gradient(180deg,#b47743,#8f5729);color:#fff;
+  padding:5px 18px;border-radius:8px;font-weight:900;font-size:14px;border:2px solid #6b3d17;margin-bottom:6px;
+}
+
+/* Texture Cards & Step Cards */
+.mini-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.mini-card{
+  background:#f8fafc;border:2px solid #cbd5e1;border-radius:12px;padding:10px;text-align:center;font-size:13px;font-weight:800;color:var(--ink);
+}
+.mini-card .em{font-size:32px;display:block;margin-bottom:4px}
+.mini-card small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+
+.dialogue-box{
+  background:#f0f9ff;border:2px solid #bae6fd;border-radius:14px;padding:12px 16px;margin-top:8px;
+}
+.dialogue-box p{margin:4px 0;font-size:14.5px;color:#0f172a}
+.lyrics-box{
+  background:linear-gradient(135deg,#fce7f3,#fff1f2);border:2px dashed #f472b6;
+  border-radius:14px;padding:14px 18px;margin-top:8px;font-weight:700;color:#831843;font-style:italic;
+}
+
+/* Options */
+.options-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.option-item{
+  display:flex;align-items:flex-start;gap:10px;background:#fff;border:2px solid #e2e8f0;
+  padding:11px 14px;border-radius:12px;cursor:pointer;font-size:14.5px;font-weight:600;
+}
+.option-item:hover{border-color:var(--green);background:#f0fdf4}
+.option-item input{width:auto;margin-top:3px;flex-shrink:0}
+.pgk-hint{font-size:12.5px;font-weight:800;color:var(--amber);margin-top:8px}
+
+/* Read & Circle (RC — Adaptasi LKPD 2.3) */
+.rc-notebook{
+  background:#fef3c7;border:2px solid #d97706;border-radius:16px;padding:18px 20px;
+  font-size:16.5px;font-weight:600;color:#1e293b;line-height:2.2;margin-top:10px;
+}
+.choice-pair{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin:0 4px}
+.choice-slash{color:#92400e;font-weight:900;user-select:none}
+.circle-opt{
+  display:inline-block;background:#fff;color:#0f172a;font-weight:800;font-size:15.5px;
+  padding:2px 14px;border-radius:999px;border:2px solid #cbd5e1;cursor:pointer;
+  transition:.18s ease;line-height:1.6;user-select:none;
+}
+.circle-opt:hover{border-color:var(--pink);transform:translateY(-1px)}
+.circle-opt.circled{
+  border:3.5px solid var(--pink);
+  border-radius:52% 46% 54% 48% / 48% 54% 46% 52%;
+  background:#fff1f2;color:#be123c;
+  box-shadow:0 0 0 3px rgba(225,29,72,0.16);
+  transform:rotate(-1.2deg) scale(1.04);
+}
+.circle-opt.dimmed{opacity:.48;text-decoration:line-through;text-decoration-color:#94a3b8}
+.circle-opt.disabled-opt{cursor:default;pointer-events:none}
+
+/* Matching (MJ) */
+.mj-legend{
+  background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:12px;padding:10px 14px;
+  margin:10px 0;font-size:13.5px;
+}
+.mj-box{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.mj-row{
+  display:grid;grid-template-columns:1.35fr 1fr;gap:12px;align-items:center;
+  background:#fff;border:2px solid #e2e8f0;padding:10px 14px;border-radius:12px;
+}
+.mj-premise{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14.5px;color:#1e293b}
+.mj-thumb{
+  width:72px;height:62px;object-fit:contain;border-radius:10px;border:1.5px solid #cbd5e1;
+  background:#f8fafc;padding:4px;flex-shrink:0;
+}
+
+/* Digital Clock Input (Soal 29 — Adaptasi LKPD 1.6) */
+.clock-input-wrap{
+  display:inline-flex;align-items:center;gap:8px;background:#0f172a;padding:12px 18px;
+  border-radius:16px;border:3px solid #334155;margin-top:8px;
+}
+.clock-input-wrap input{
+  width:64px !important;height:52px;text-align:center;font-size:24px !important;font-weight:900 !important;
+  font-family:monospace;background:#1e293b !important;color:#34d399 !important;border:2px solid #475569 !important;
+  border-radius:10px !important;padding:0 !important;
+}
+.clock-input-wrap input:focus{border-color:#34d399 !important;box-shadow:0 0 0 3px rgba(52,211,153,0.25) !important}
+.clock-colon{font-size:28px;font-weight:900;color:#34d399;font-family:monospace}
+
+/* Teacher Rubric & Grading */
+.teacher-rubric{
+  display:none;margin-top:12px;background:#eef2ff;border-left:5px solid var(--purple);
+  padding:10px 14px;border-radius:10px;font-size:13.5px;color:#312e81;
+}
+.teacher-rubric.show{display:block}
+.grading-row{
+  display:none;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;
+  background:#fffbeb;padding:12px 14px;border-radius:12px;border:2px dashed #f59e0b;
+}
+.grading-row.show{display:flex}
+.grading-row input[type="number"]{width:120px;text-align:center;font-weight:900;color:var(--green2);background:#fff}
+
+/* Score Card, TP Highlights & Bar Chart */
+.score-card-display{
+  display:none;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:3px solid var(--green);
+  border-radius:20px;padding:18px;text-align:center;margin-top:16px;
+}
+.score-card-display.remedial{background:linear-gradient(135deg,#fef2f2,#fee2e2);border-color:var(--red)}
+.score-big{font-size:48px;font-weight:900;color:var(--green2);line-height:1.1;margin:6px 0}
+.score-card-display.remedial .score-big{color:var(--red)}
+
+.tp-highlights{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.hl-card{border-radius:16px;padding:16px 18px;border:2px solid var(--line)}
+.hl-best{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#10b981}
+.hl-improve{background:linear-gradient(135deg,#fff7ed,#fee2e2);border-color:#f97316}
+.hl-label{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.6px;color:var(--slate)}
+.hl-value{font-size:20px;font-weight:900;margin:4px 0;color:var(--ink)}
+.hl-sub{font-size:13px;color:var(--slate);font-weight:600}
+
+.chart-panel{background:#fff;border:2px solid #cbd5e1;border-radius:16px;padding:18px;margin-top:16px}
+.chart-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.chart-legend{display:flex;gap:14px;font-size:12.5px;font-weight:800;color:var(--slate);flex-wrap:wrap}
+.chart-legend .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.tp-chart-list{display:flex;flex-direction:column;gap:14px}
+.tp-bar-row{display:grid;grid-template-columns:190px 1fr 56px;gap:12px;align-items:center}
+.tp-bar-name{font-weight:900;font-size:13.5px;color:var(--ink);line-height:1.3}
+.tp-bar-name small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
+.tp-bar-track{
+  position:relative;height:30px;background:#f1f5f9;border-radius:999px;overflow:visible;border:1px solid #e2e8f0;
+}
+.tp-bar-fill{
+  height:100%;border-radius:999px;display:flex;align-items:center;justify-content:flex-end;
+  padding-right:10px;color:#fff;font-weight:900;font-size:12px;transition:width .4s ease;
+}
+.tp-bar-fill.pass{background:linear-gradient(90deg,#10b981,#059669)}
+.tp-bar-fill.warn{background:linear-gradient(90deg,#f97316,#dc2626)}
+.kktp-line{
+  position:absolute;top:-6px;bottom:-6px;width:2px;background:#0f172a;z-index:3;pointer-events:none;
+}
+.kktp-line-tag{
+  position:absolute;top:-19px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;
+  font-size:10px;font-weight:900;padding:1px 6px;border-radius:6px;white-space:nowrap;
+}
+.tp-bar-pct{font-weight:900;font-size:14.5px;text-align:right}
+
+.recap-box{background:#fff;border:2px solid #cbd5e1;border-radius:16px;padding:16px;margin-top:18px}
+.recap-table{width:100%;border-collapse:collapse;margin-top:10px}
+.recap-table th,.recap-table td{border:1px solid #e2e8f0;padding:10px 12px;font-size:13.5px;text-align:left}
+.recap-table th{background:var(--mint);color:var(--green2);font-weight:900}
+.pill-tuntas{display:inline-block;background:#dcfce7;color:#15803d;font-weight:900;padding:3px 10px;border-radius:999px;font-size:12px}
+.pill-belum{display:inline-block;background:#fee2e2;color:#b91c1c;font-weight:900;padding:3px 10px;border-radius:999px;font-size:12px}
+
+.grade-panel{display:none}
+.grade-panel.show{display:block}
+.teacher-status{
+  background:#fef3c7;border-left:5px solid #f59e0b;padding:12px 16px;
+  border-radius:12px;margin-bottom:16px;font-size:14px;
+}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,0.55);display:none;place-items:center;z-index:100;padding:18px}
+.modal-card{width:min(500px,100%);background:#fff;border-radius:22px;padding:24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+.spinner{width:40px;height:40px;border:5px solid #d1fae5;border-top-color:var(--green);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:780px){
+  .hero,.idgrid,.tp-highlights,.mj-row{grid-template-columns:1fr}
+  .mini-grid-4{grid-template-columns:repeat(2,1fr)}
+  .tp-bar-row{grid-template-columns:1fr}
+  .tp-bar-pct{text-align:left}
+  .sheet{padding:18px}
+  .actions button{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="appbar">
+  <div class="brand">🇬🇧 ASESMEN SUMATIF • BAHASA INGGRIS KELAS IV</div>
+  <div class="top-actions" id="topActions">
+    <button type="button" class="btn-light" id="saveDraftBtn">💾 Simpan Draf</button>
+    <button type="button" class="btn-main" id="submitBtn">📤 Kirim Jawaban</button>
+  </div>
+  <div class="status-banner" id="statusBanner">✅ Jawaban Sumatif Tersimpan di LMS</div>
+</div>
+<div class="progress"><i id="progressBar"></i></div>
+
+<form id="sumatifForm" onsubmit="return false;">
+  <!-- 1. IDENTITAS SISWA (VERIFIKASI NISN OTOMATIS) -->
+  <section class="sheet">
+    <div class="hero">
+      <div class="hero-card">
+        <span class="badge">SUMATIF AKHIR SEMESTER (SAS) • BAB 1, 2, &amp; 4</span>
+        <h1 id="examTitleDisplay">Sumatif Akhir Semester (SAS) Bahasa Inggris</h1>
+        <p><b>Mata Pelajaran:</b> <span id="subjectDisplay">Bahasa Inggris</span> • <b>Kelas:</b> IV • <b>KKTP:</b> <span id="kktpDisplay">75</span></p>
+
+        <div class="tp-box">
+          <b>Tujuan Pembelajaran (Learning Objectives / TP):</b>
+          <ul>
+            <li><b>TP1 (Chapter 1 – My Morning Routine):</b> Mendeskripsikan rutinitas pagi, kata urutan (<i>after, then, lastly</i>), serta membaca dan menuliskan waktu jam (<i>o'clock, half past, quarter past, quarter to</i>).</li>
+            <li><b>TP2 (Chapter 2 – Meal Time 1):</b> Mendeskripsikan makanan untuk <i>breakfast, lunch,</i> dan <i>dinner</i> serta menggunakan kosakata dan ungkapan fungsional waktu makan.</li>
+            <li><b>TP3 (Chapter 2 – Meal Time 2):</b> Menjelaskan rasa (<i>taste</i>) dan tekstur (<i>texture</i>) makanan secara tepat.</li>
+            <li><b>TP4 (Chapter 4 – My Toys):</b> Bertanya untuk meminjam mainan dan meresponsnya secara santun, serta mendeskripsikan mainan berdasarkan bentuk dan warnanya.</li>
+          </ul>
+        </div>
+
+        <div class="score-card-display" id="scoreCardDisplay">
+          <div style="font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:1px">Nilai Akhir Sumatif</div>
+          <div class="score-big" id="finalScoreBig">0</div>
+          <div id="kktpBadgeText" style="font-weight:800;font-size:14px"></div>
+        </div>
+
+        <div class="idgrid">
+          <div class="field">
+            <label>NISN Siswa <span style="color:var(--red)">*</span></label>
+            <input type="text" id="inNisn" name="nisn" inputmode="numeric" placeholder="Ketik NISN lalu cocokkan..." required autocomplete="off">
+            <div class="nisn-feedback nisn-wait" id="nisnStatus">⏳ Memuat data siswa dari database sekolah...</div>
+          </div>
+
+          <div class="field">
+            <label>Hari / Tanggal <span style="color:var(--red)">*</span></label>
+            <input type="date" id="inTanggal" name="tanggal" required>
+            <div class="nisn-feedback" id="tanggalFormatted" style="color:var(--muted)"></div>
+          </div>
+
+          <div class="field">
+            <label>Nama Lengkap Siswa (Otomatis dari NISN)</label>
+            <input type="text" id="inNama" name="nama" placeholder="Terisi otomatis setelah NISN cocok" readonly required>
+          </div>
+
+          <div class="field">
+            <label>Kelas / Rombel (Otomatis dari NISN) &amp; No. Absen (Opsional)</label>
+            <div style="display:grid;grid-template-columns:1.3fr .7fr;gap:8px;">
+              <input type="text" id="inKelas" name="kelas" placeholder="Kelas / Rombel" readonly>
+              <input type="number" id="inAbsen" name="absen" placeholder="No. Absen">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mission">
+        <div class="mission-icon">⏰🍱🧸</div>
+        <b>🛡️ Mode Asesmen Aktif</b>
+        <p style="margin-top:8px;">Masukkan <b>NISN</b> yang terdaftar agar identitas terverifikasi otomatis. Baca petunjuk Bahasa Inggris &amp; Bahasa Indonesia dengan teliti, lalu kerjakan secara jujur dan mandiri!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PETUNJUK & KOMPOSISI PENILAIAN -->
+  <section class="sheet">
+    <div class="section-title"><div class="num">2</div><h2>📋 Petunjuk &amp; Komposisi Penilaian (40 Butir Soal)</h2></div>
+    <div class="tip">
+      <b>Kriteria Ketercapaian Tujuan Pembelajaran (KKTP):</b> Nilai minimal tuntas adalah <b><span id="kktpTip">75</span></b>.<br>
+      Total Skor Maksimal: <b>56 Poin</b> (14 poin per TP). Rumus: <code>(Skor Perolehan / 56) × 100</code>. Khusus <b>PG Kompleks (No. 9–16)</b> berlaku <b>skor parsial</b> (pilih tepat 2 jawaban).
+    </div>
+    <div style="overflow-x:auto">
+      <table class="recap-table">
+        <thead>
+          <tr><th>Bagian / Jenis Soal</th><th>Butir Soal</th><th>Bobot / Butir</th><th>Skor Maks.</th><th>Sistem Penilaian</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A. Pilihan Ganda (PG)</td><td>No. 1 – 8 (8 soal)</td><td>1 Poin</td><td>8 Poin</td><td>Otomatis sesuai kunci</td></tr>
+          <tr><td>B. Pilihan Ganda Kompleks (PGK)</td><td>No. 9 – 16 (8 soal)</td><td>2 Poin</td><td>16 Poin</td><td>Otomatis (<b>Skor Parsial</b>: benar 2 = 2, benar 1 = 1)</td></tr>
+          <tr><td>C. Benar / Salah (True / False)</td><td>No. 17 – 20 (4 soal)</td><td>1 Poin</td><td>4 Poin</td><td>Otomatis sesuai kunci</td></tr>
+          <tr><td>D. Read &amp; Circle (Lingkari Kata)</td><td>No. 21 – 24 (4 soal)</td><td>1 Poin</td><td>4 Poin</td><td>Otomatis (klik untuk melingkari kata tepat)</td></tr>
+          <tr><td>E. Menjodohkan (Matching)</td><td>No. 25 – 28 (4 soal)</td><td>2 Poin</td><td>8 Poin</td><td>Otomatis (3 pasangan benar semua = 2 poin)</td></tr>
+          <tr><td>F. Isian Singkat &amp; Digital Clock</td><td>No. 29 – 36 (8 soal)</td><td>1 Poin</td><td>8 Poin</td><td>Validasi Guru di LMS</td></tr>
+          <tr><td>G. Uraian (Writing)</td><td>No. 37 – 40 (4 soal)</td><td>2 Poin</td><td>8 Poin</td><td>Validasi Guru di LMS</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. LEMBAR SOAL (DIRENDER OTOMATIS & LENGKAP 1-40) -->
+  <section class="sheet">
+    <div class="section-title"><div class="num">3</div><h2>✍️ Butir Soal Asesmen Sumatif (No. 1 – 40)</h2></div>
+    <div id="questionsContainer"></div>
+
+    <div class="actions">
+      <button type="button" class="btn-light" id="saveDraftBtn2">💾 Simpan Draf</button>
+      <button type="button" class="btn-main" id="submitBtn2">📤 Kirim Jawaban Sumatif</button>
+    </div>
+  </section>
+</form>
+
+<!-- 4. PANEL REKAP, GRAFIK TP & PENILAIAN GURU DI LMS -->
+<section class="sheet grade-panel" id="gradePanel">
+  <div class="section-title"><div class="num" style="background:var(--purple)">★</div><h2>Rekapitulasi, Grafik TP &amp; Validasi Guru (LMS)</h2></div>
+  <div class="teacher-status" id="teacherStatus">⏳ Memuat status penilaian sumatif...</div>
+
+  <div class="tp-highlights">
+    <div class="hl-card hl-best">
+      <div class="hl-label">🏆 Capaian TP Terbaik</div>
+      <div class="hl-value" id="hlBestTitle">-</div>
+      <div class="hl-sub" id="hlBestSub">-</div>
+    </div>
+    <div class="hl-card hl-improve">
+      <div class="hl-label">🎯 Fokus Peningkatan TP</div>
+      <div class="hl-value" id="hlImproveTitle">-</div>
+      <div class="hl-sub" id="hlImproveSub">-</div>
+    </div>
+  </div>
+
+  <div class="chart-panel">
+    <div class="chart-header">
+      <h3 style="margin:0;color:var(--ink)">📈 Grafik Capaian Nilai per Tujuan Pembelajaran (TP)</h3>
+      <div class="chart-legend">
+        <span><i class="dot" style="background:#059669"></i>Tuntas (&ge; KKTP <span class="kktpLbl">75</span>%)</span>
+        <span><i class="dot" style="background:#ef4444"></i>Perlu Peningkatan (&lt; <span class="kktpLbl">75</span>%)</span>
+      </div>
+    </div>
+    <div class="tp-chart-list" id="tpChartList"></div>
+  </div>
+
+  <div class="recap-box" id="recapBox">
+    <h3 style="margin:0;font-size:16px;color:var(--green2)">📊 Data Ketercapaian Tujuan Pembelajaran (TP) &amp; KKTP</h3>
+    <div style="overflow-x:auto">
+      <table class="recap-table">
+        <thead>
+          <tr><th>Kode TP</th><th>Fokus Tujuan Pembelajaran</th><th>Skor Perolehan</th><th>Capaian (%)</th><th>Ketercapaian TP</th></tr>
+        </thead>
+        <tbody id="tpRecapBody"></tbody>
+        <tfoot>
+          <tr style="font-weight:900;background:#f8fafc">
+            <td colspan="2">Total Skor &amp; Nilai Akhir</td>
+            <td id="totalSkorCell">-</td>
+            <td id="nilaiAkhirCell" colspan="2">-</td>
+          </tr>
+          <tr style="font-weight:900;background:#f8fafc">
+            <td colspan="2">Status Ketuntasan KKTP (<span class="kktpLbl">75</span>)</td>
+            <td id="statusKktpCell" colspan="3">-</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="field" style="margin-top:16px;">
+    <label>Catatan / Umpan Balik Guru</label>
+    <textarea id="teacherNote" rows="3" placeholder="Tuliskan umpan balik, apresiasi, atau arahan penguatan TP untuk siswa..."></textarea>
+  </div>
+
+  <div class="actions" id="teacherActions">
+    <button type="button" class="btn-blue" id="btnRecalculate">🔄 Hitung Ulang Rekap &amp; Grafik</button>
+    <button type="button" class="btn-main" id="btnSaveGrade">🔒 Simpan &amp; Kunci Nilai Sumatif</button>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-card" id="modalBody"></div></div>
+
+<script>
+// =========================================================================
+// KONFIGURASI ASESMEN SUMATIF V4.3 (LMS SDN 1 SUKAHAJI)
+// =========================================================================
+const ENDPOINT   = 'https://script.google.com/macros/s/AKfycby5rj16xD-15Q1s0UxtK-h8AZEwbvAt5bsdGtsBuhkP-urB5SJzKlk8usPaNkdwcoqS/exec';
+const SUBJECT    = 'Bahasa Inggris';
+const SUMATIF_ID = 'SAS-BahasaInggris-kls4';
+const EXAM_TITLE = 'Sumatif Akhir Semester (SAS) Bahasa Inggris';
+const KKTP       = 75;
+const STORAGE    = 'sumatif_v43_' + SUMATIF_ID;
+const ASSET_BASE = 'https://iwansutiawan9-tech.github.io/lkpd-digital-kelas-4/asset/';
+
+const TP_META = {
+  TP1: { title: 'My Morning Routine & Telling Time', desc: 'Mendeskripsikan rutinitas pagi, kata urutan, dan waktu jam.' },
+  TP2: { title: 'Meal Time (Breakfast, Lunch, Dinner)', desc: 'Mendeskripsikan makanan waktu makan dan ungkapan fungsionalnya.' },
+  TP3: { title: 'Taste & Texture of Food', desc: 'Menjelaskan rasa dan tekstur makanan secara tepat.' },
+  TP4: { title: 'My Toys (Borrowing, Shape & Color)', desc: 'Meminjam mainan secara santun dan mendeskripsikan bentuk serta warnanya.' }
+};
+
+// ---------------- HELPER SVG GENERATOR MANDIRI ----------------
+function makeClockSVG(hour, minute, labelText) {
+  const hDeg = ((hour % 12) * 30) + (minute * 0.5);
+  const mDeg = minute * 6;
+  let nums = '';
+  for (let i = 1; i <= 12; i++) {
+    const rad = (i * 30 - 90) * Math.PI / 180;
+    const x = 90 + Math.cos(rad) * 58;
+    const y = 90 + Math.sin(rad) * 58 + 4;
+    nums += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b" font-family="sans-serif">${i}</text>`;
+  }
+  let ticks = '';
+  for (let t = 0; t < 60; t += 5) {
+    const rad = (t * 6 - 90) * Math.PI / 180;
+    const x1 = 90 + Math.cos(rad) * 70, y1 = 90 + Math.sin(rad) * 70;
+    const x2 = 90 + Math.cos(rad) * 76, y2 = 90 + Math.sin(rad) * 76;
+    ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#64748b" stroke-width="${t%15===0?3:1.5}"/>`;
+  }
+  const lbl = labelText ? `<text x="90" y="196" text-anchor="middle" font-size="13.5" font-weight="900" fill="#0369a1" font-family="sans-serif">${labelText}</text>` : '';
+  const hSvg = labelText ? 206 : 180;
+  return `<svg viewBox="0 0 180 ${hSvg}" width="168" role="img" aria-label="Analog Clock ${labelText || ''}">
+    <circle cx="90" cy="90" r="80" fill="#ffffff" stroke="#0f172a" stroke-width="5"/>
+    <circle cx="90" cy="90" r="76" fill="#f8fafc" stroke="#bae6fd" stroke-width="2"/>
+    ${ticks}${nums}
+    <g transform="rotate(${hDeg} 90 90)">
+      <line x1="90" y1="90" x2="90" y2="50" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(${mDeg} 90 90)">
+      <line x1="90" y1="90" x2="90" y2="30" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <circle cx="90" cy="90" r="6" fill="#dc2626"/>
+    ${lbl}
+  </svg>`;
+}
+
+function imgTag(file, alt, cls='stim-img') {
+  return `<img src="${ASSET_BASE}${file}" onerror="this.onerror=null;this.src='../../../asset/${file}';" class="${cls}" alt="${alt}">`;
+}
+
+// ---------------- BANK 40 BUTIR SOAL (MESIN V4.3) ----------------
+const QUESTIONS = [
+  // ================= A. PILIHAN GANDA (1-8) =================
+  {
+    banner: 'A. Pilihan Ganda / Multiple Choice (Nomor 1 – 8) • Pilihlah satu jawaban yang paling tepat!',
+    qnum: 1, tp: 'TP1', type: 'PG', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Reading Text — My Busy Morning:</b><br>
+      "Every morning, Rani is very busy. At 05:00, she gets up. After she gets up, she always takes a shower. Then, she has breakfast with her family. Lastly, she goes to school at 06:30."`,
+    question: 'What does Rani do right after she gets up? <i>(Apa yang dilakukan Rani tepat setelah bangun tidur?)</i>',
+    options: [
+      { v: 'A', t: 'A. She goes to school.' },
+      { v: 'B', t: 'B. She takes a shower.' },
+      { v: 'C', t: 'C. She has breakfast.' },
+      { v: 'D', t: 'D. She sleeps again.' }
+    ]
+  },
+  {
+    qnum: 2, tp: 'TP1', type: 'PG', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Look at the Analog Clock:</b><div class="svg-wrap">${makeClockSVG(7, 15, '')}</div>`,
+    question: 'Look at the analog clock above. What time is it? <i>(Lihat jam analog di atas. Pukul berapakah itu?)</i>',
+    options: [
+      { v: 'A', t: 'A. It is a quarter to seven.' },
+      { v: 'B', t: 'B. It is a quarter past seven.' },
+      { v: 'C', t: 'C. It is half past seven.' },
+      { v: 'D', t: 'D. It is seven o\'clock.' }
+    ]
+  },
+  {
+    qnum: 3, tp: 'TP2', type: 'PG', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Picture 2.1 — Lunch Time at School:</b>
+      ${imgTag('image18.png', 'Lunch Time at School')}
+      <div class="dialogue-box"><p><b>Mita</b> opens her green lunch box and says: <i>"Look! I have rice, corn, and fried chicken for lunch."</i></p></div>`,
+    question: 'Based on the picture and text, what is in Mita\'s lunch box? <i>(Berdasarkan gambar dan teks, apa isi kotak makan Mita?)</i>',
+    options: [
+      { v: 'A', t: 'A. Noodles, egg, and vegetables' },
+      { v: 'B', t: 'B. Rice, corn, and fried chicken' },
+      { v: 'C', t: 'C. Bread and an apple' },
+      { v: 'D', t: 'D. Porridge and jam' }
+    ]
+  },
+  {
+    qnum: 4, tp: 'TP2', type: 'PG', weight: 1, scoring: 'auto', key: 'C',
+    stimulus: `<b>Dialogue — Dinner Time:</b>
+      <div class="dialogue-box">
+        <p><b>Bara:</b> "Good evening, Mom. What's for dinner?"</p>
+        <p><b>Mom:</b> "We have warm rice, fried fish, and vegetable soup."</p>
+        <p><b>Bara:</b> "Yummy! ..."</p>
+        <p><b>Mom:</b> "Sure, here you go."</p>
+      </div>`,
+    question: 'What is the polite sentence to complete Bara\'s dialogue? <i>(Kalimat sopan apakah yang tepat untuk melengkapi dialog Bara?)</i>',
+    options: [
+      { v: 'A', t: 'A. Good morning, Mom!' },
+      { v: 'B', t: 'B. Give me the soup now!' },
+      { v: 'C', t: 'C. Can I have some soup, please?' },
+      { v: 'D', t: 'D. I go to school at seven.' }
+    ]
+  },
+  {
+    qnum: 5, tp: 'TP3', type: 'PG', weight: 1, scoring: 'auto', key: 'A',
+    stimulus: `<b>Look at the Food Picture — Fresh Lemon:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 320 155" width="300" role="img" aria-label="Fresh Lemon Slices">
+          <rect width="320" height="155" rx="14" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+          <ellipse cx="95" cy="82" rx="52" ry="38" fill="#facc15" stroke="#ca8a04" stroke-width="3"/>
+          <circle cx="43" cy="82" r="7" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+          <circle cx="147" cy="82" r="7" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+          <path d="M95 44 C105 24, 130 22, 136 36 C122 44, 108 46, 95 44 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+          <circle cx="222" cy="84" r="44" fill="#facc15" stroke="#ca8a04" stroke-width="3"/>
+          <circle cx="222" cy="84" r="37" fill="#fef9c3"/>
+          <circle cx="222" cy="84" r="32" fill="#fde047"/>
+          <line x1="222" y1="52" x2="222" y2="116" stroke="#fef9c3" stroke-width="3"/>
+          <line x1="190" y1="84" x2="254" y2="84" stroke="#fef9c3" stroke-width="3"/>
+          <line x1="199" y1="61" x2="245" y2="107" stroke="#fef9c3" stroke-width="3"/>
+          <line x1="245" y1="61" x2="199" y2="107" stroke="#fef9c3" stroke-width="3"/>
+          <circle cx="222" cy="84" r="5" fill="#fef9c3"/>
+        </svg>
+      </div>`,
+    question: 'Look at the lemon in the picture. What is the taste of a fresh lemon? <i>(Lihat buah lemon pada gambar. Bagaimanakah rasa lemon segar?)</i>',
+    options: [
+      { v: 'A', t: 'A. Sour' },
+      { v: 'B', t: 'B. Spicy' },
+      { v: 'C', t: 'C. Sweet' },
+      { v: 'D', t: 'D. Bitter' }
+    ]
+  },
+  {
+    qnum: 6, tp: 'TP3', type: 'PG', weight: 1, scoring: 'auto', key: 'C',
+    stimulus: `<b>Look at the Food Picture — Potato Chips:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 320 155" width="300" role="img" aria-label="Bowl of Potato Chips">
+          <rect width="320" height="155" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+          <!-- Chips pile -->
+          <ellipse cx="122" cy="70" rx="30" ry="18" transform="rotate(-18 122 70)" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+          <ellipse cx="165" cy="58" rx="32" ry="19" transform="rotate(10 165 58)" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+          <ellipse cx="204" cy="72" rx="28" ry="17" transform="rotate(24 204 72)" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+          <ellipse cx="145" cy="80" rx="30" ry="18" transform="rotate(-6 145 80)" fill="#fcd34d" stroke="#b45309" stroke-width="2"/>
+          <ellipse cx="184" cy="82" rx="30" ry="17" transform="rotate(14 184 82)" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+          <!-- Bowl -->
+          <path d="M84 84 L236 84 C232 126, 205 140, 160 140 C115 140, 88 126, 84 84 Z" fill="#ef4444" stroke="#991b1b" stroke-width="3"/>
+          <rect x="80" y="78" width="160" height="12" rx="6" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+          <path d="M108 106 Q160 116 212 106" stroke="#fecaca" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- Crispy sparkles -->
+          <path d="M72 48 L80 56 M248 48 L240 56 M160 22 L160 32" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>`,
+    question: 'Look at the potato chips above. What is the texture of potato chips? <i>(Lihat keripik kentang di atas. Bagaimanakah tekstur keripik kentang?)</i>',
+    options: [
+      { v: 'A', t: 'A. Creamy' },
+      { v: 'B', t: 'B. Soft' },
+      { v: 'C', t: 'C. Crunchy' },
+      { v: 'D', t: 'D. Sour' }
+    ]
+  },
+  {
+    qnum: 7, tp: 'TP4', type: 'PG', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Short Story — Borrowing a Toy:</b><br>
+      At the school field, Adi is playing with his new colorful kite. Beni wants to try flying Adi's kite politely.`,
+    question: 'What should Beni say to ask permission to borrow Adi\'s kite? <i>(Apa yang sebaiknya Beni ucapkan untuk meminta izin meminjam layang-layang Adi?)</i>',
+    options: [
+      { v: 'A', t: 'A. What is the color of your kite?' },
+      { v: 'B', t: 'B. May I borrow your kite?' },
+      { v: 'C', t: 'C. Sorry, you may not.' },
+      { v: 'D', t: 'D. Give me your kite now!' }
+    ]
+  },
+  {
+    qnum: 8, tp: 'TP4', type: 'PG', weight: 1, scoring: 'auto', key: 'D',
+    stimulus: `<b>Look at the Toy Robot:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 240 185" width="210" role="img" aria-label="Blue Toy Robot with Triangle Head">
+          <rect width="240" height="185" rx="14" fill="#f0f9ff" stroke="#bae6fd" stroke-width="2"/>
+          <!-- Antenna -->
+          <line x1="120" y1="22" x2="120" y2="10" stroke="#0369a1" stroke-width="3"/>
+          <circle cx="120" cy="9" r="5" fill="#f59e0b"/>
+          <!-- Triangle Head -->
+          <polygon points="120,22 82,78 158,78" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+          <circle cx="109" cy="58" r="5" fill="#fff"/><circle cx="109" cy="58" r="2.2" fill="#0f172a"/>
+          <circle cx="131" cy="58" r="5" fill="#fff"/><circle cx="131" cy="58" r="2.2" fill="#0f172a"/>
+          <path d="M112 69 Q120 74 128 69" stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Neck -->
+          <rect x="112" y="78" width="16" height="9" fill="#0284c7"/>
+          <!-- Square Body -->
+          <rect x="88" y="87" width="64" height="58" rx="6" fill="#0284c7" stroke="#0369a1" stroke-width="3"/>
+          <rect x="102" y="100" width="36" height="20" rx="4" fill="#e0f2fe"/>
+          <circle cx="111" cy="110" r="4" fill="#ef4444"/><circle cx="129" cy="110" r="4" fill="#22c55e"/>
+          <!-- Arms & Legs -->
+          <rect x="64" y="96" width="24" height="12" rx="6" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+          <rect x="152" y="96" width="24" height="12" rx="6" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+          <rect x="98" y="145" width="14" height="28" rx="4" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+          <rect x="128" y="145" width="14" height="28" rx="4" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+        </svg>
+      </div>`,
+    question: 'Look at the robot carefully. What is the shape of the robot\'s head? <i>(Perhatikan robot dengan teliti. Apakah bentuk kepala robot tersebut?)</i>',
+    options: [
+      { v: 'A', t: 'A. The robot\'s head is a circle.' },
+      { v: 'B', t: 'B. The robot\'s head is a square.' },
+      { v: 'C', t: 'C. The robot\'s head is a star.' },
+      { v: 'D', t: 'D. The robot\'s head is a triangle.' }
+    ]
+  },
+
+  // ================= B. PILIHAN GANDA KOMPLEKS (9-16) =================
+  {
+    banner: 'B. Pilihan Ganda Kompleks (Nomor 9 – 16) • Pilihlah DUA (2) jawaban yang benar! (Skor Parsial)',
+    qnum: 9, tp: 'TP1', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,C',
+    stimulus: `<b>Table — Dina's Morning Schedule:</b>
+      <table class="stim-table">
+        <thead><tr><th>Time (Waktu)</th><th>Morning Activity (Kegiatan Pagi)</th></tr></thead>
+        <tbody>
+          <tr><td><b>05:00</b></td><td>Get up</td></tr>
+          <tr><td><b>05:30</b></td><td>Take a shower</td></tr>
+          <tr><td><b>06:15</b></td><td>Have breakfast</td></tr>
+          <tr><td><b>06:45</b></td><td>Go to school</td></tr>
+        </tbody>
+      </table>`,
+    question: 'Based on the table, which <b>TWO</b> statements are TRUE? <i>(Berdasarkan tabel, manakah DUA pernyataan yang BENAR? Pilih 2 jawaban!)</i>',
+    options: [
+      { v: 'A', t: 'A. Dina gets up at five o\'clock.' },
+      { v: 'B', t: 'B. Dina goes to school at half past five.' },
+      { v: 'C', t: 'C. Dina has breakfast at a quarter past six.' },
+      { v: 'D', t: 'D. Dina takes a shower at a quarter to seven.' }
+    ]
+  },
+  {
+    qnum: 10, tp: 'TP1', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,B',
+    stimulus: `<b>Look at Clock A and Clock B:</b>
+      <div class="svg-wrap">${makeClockSVG(8, 30, 'Clock A')}${makeClockSVG(9, 45, 'Clock B')}</div>`,
+    question: 'Choose <b>TWO</b> correct sentences that match Clock A and Clock B! <i>(Pilihlah DUA kalimat yang tepat sesuai Jam A dan Jam B!)</i>',
+    options: [
+      { v: 'A', t: 'A. Clock A shows half past eight.' },
+      { v: 'B', t: 'B. Clock B shows a quarter to ten.' },
+      { v: 'C', t: 'C. Clock A shows eight o\'clock.' },
+      { v: 'D', t: 'D. Clock B shows a quarter past nine.' }
+    ]
+  },
+  {
+    qnum: 11, tp: 'TP2', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,C',
+    stimulus: `<div style="text-align:center"><div class="wood-tag">Pipit's Lunch Box</div></div>
+      <div class="lunchbox-shell">
+        <div class="lunch-comp left"><span style="font-size:32px">🍚</span>Rice</div>
+        <div class="lunch-comp"><span style="font-size:26px">🧈</span>Tofu</div>
+        <div class="lunch-comp"><span style="font-size:26px">🥦</span>Vegetables</div>
+      </div>`,
+    question: 'Which <b>TWO</b> foods can you find inside Pipit\'s lunch box? <i>(Manakah DUA makanan yang ada di dalam kotak makan Pipit? Pilih 2 jawaban!)</i>',
+    options: [
+      { v: 'A', t: 'A. Tofu' },
+      { v: 'B', t: 'B. Noodles' },
+      { v: 'C', t: 'C. Vegetables' },
+      { v: 'D', t: 'D. Bread' }
+    ]
+  },
+  {
+    qnum: 12, tp: 'TP2', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,B',
+    stimulus: `<b>Comic Strip 2.1 — Bara's Lunch Story:</b>
+      <div class="comic-wrapper">
+        ${imgTag('image24.png', 'Comic Strip 2.1 Part 1', '')}
+        ${imgTag('image25.png', 'Comic Strip 2.1 Part 2', '')}
+      </div>`,
+    question: 'Based on Comic Strip 2.1, which <b>TWO</b> statements are TRUE? <i>(Berdasarkan Komik Strip 2.1, manakah DUA pernyataan yang BENAR? Pilih 2 jawaban!)</i>',
+    options: [
+      { v: 'A', t: 'A. Bara eats rice and fried chicken for lunch.' },
+      { v: 'B', t: 'B. Bara helps his mother wash the dishes.' },
+      { v: 'C', t: 'C. Bara is angry because he does not like fried chicken.' },
+      { v: 'D', t: 'D. Bara eats porridge for breakfast in the story.' }
+    ]
+  },
+  {
+    qnum: 13, tp: 'TP3', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,B',
+    stimulus: `<b>Table — Food Taste Guide:</b>
+      <table class="stim-table">
+        <thead><tr><th>No</th><th>Food Name</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>🍰 Chocolate Cake</td><td>Kue cokelat</td></tr>
+          <tr><td>2</td><td>🌶️ Red Chili Sambal</td><td>Sambal cabai merah</td></tr>
+          <tr><td>3</td><td>🍈 Green Lime</td><td>Jeruk nipis</td></tr>
+          <tr><td>4</td><td>🥒 Bitter Melon</td><td>Sayur pare</td></tr>
+        </tbody>
+      </table>`,
+    question: 'Which <b>TWO</b> sentences correctly describe the TASTE of the foods above? <i>(Manakah DUA kalimat yang tepat menjelaskan RASA makanan di atas? Pilih 2 jawaban!)</i>',
+    options: [
+      { v: 'A', t: 'A. Chocolate cake tastes sweet.' },
+      { v: 'B', t: 'B. Red chili sambal tastes spicy.' },
+      { v: 'C', t: 'C. Green lime tastes sweet and creamy.' },
+      { v: 'D', t: 'D. Bitter melon tastes delicious and sugary.' }
+    ]
+  },
+  {
+    qnum: 14, tp: 'TP3', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,C',
+    stimulus: `<b>Food Texture Cards:</b>
+      <div class="mini-grid-4">
+        <div class="mini-card"><span class="em">🍦</span>Vanilla Ice Cream<small>Es Krim Vanila</small></div>
+        <div class="mini-card"><span class="em">🍞</span>Fresh Bread<small>Roti Segar</small></div>
+        <div class="mini-card"><span class="em">🥜</span>Raw Peanut<small>Kacang Mentah</small></div>
+        <div class="mini-card"><span class="em">🍘</span>Fried Crackers<small>Kerupuk Goreng</small></div>
+      </div>`,
+    question: 'Which <b>TWO</b> statements are TRUE about the TEXTURE of the foods above? <i>(Manakah DUA pernyataan yang BENAR mengenai TEKSTUR makanan di atas? Pilih 2 jawaban!)</i>',
+    options: [
+      { v: 'A', t: 'A. Vanilla ice cream has a creamy texture.' },
+      { v: 'B', t: 'B. Fresh bread has a hard texture.' },
+      { v: 'C', t: 'C. Fresh bread has a soft texture.' },
+      { v: 'D', t: 'D. Fried crackers have a creamy texture.' }
+    ]
+  },
+  {
+    qnum: 15, tp: 'TP4', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,B',
+    stimulus: `<b>Dialogue — Borrowing a Baby Doll:</b>
+      <div class="dialogue-box">
+        <p>🧸 Sinta sees Lani's baby doll and asks politely:</p>
+        <p><b>Sinta:</b> <i>"May I borrow your baby doll, Lani?"</i></p>
+      </div>`,
+    question: 'Which <b>TWO</b> polite responses can Lani use to answer Sinta\'s question? <i>(Manakah DUA jawaban sopan yang dapat diucapkan Lani untuk merespons pertanyaan Sinta? Pilih 2 jawaban!)</i>',
+    options: [
+      { v: 'A', t: 'A. Yes, you may.' },
+      { v: 'B', t: 'B. Sorry, you may not.' },
+      { v: 'C', t: 'C. My baby doll is pink.' },
+      { v: 'D', t: 'D. I eat rice for lunch.' }
+    ]
+  },
+  {
+    qnum: 16, tp: 'TP4', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,C',
+    stimulus: `<b>Look at the Colorful Toys Display:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 540 175" width="510" role="img" aria-label="Kite, Board Game, and Robot">
+          <rect width="540" height="175" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <!-- 1. Kite (Red & Yellow Diamond) -->
+          <polygon points="95,22 140,70 95,126 50,70" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>
+          <polygon points="95,22 140,70 95,70" fill="#facc15"/>
+          <polygon points="95,70 50,70 95,126" fill="#facc15"/>
+          <line x1="95" y1="22" x2="95" y2="126" stroke="#78350f" stroke-width="2"/>
+          <line x1="50" y1="70" x2="140" y2="70" stroke="#78350f" stroke-width="2"/>
+          <path d="M95 126 Q106 140 94 150 Q84 158 98 164" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+          <!-- 2. Board Game (Green Square) -->
+          <rect x="215" y="28" width="110" height="110" rx="6" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
+          <line x1="252" y1="28" x2="252" y2="138" stroke="#dcfce7" stroke-width="2"/>
+          <line x1="288" y1="28" x2="288" y2="138" stroke="#dcfce7" stroke-width="2"/>
+          <line x1="215" y1="65" x2="325" y2="65" stroke="#dcfce7" stroke-width="2"/>
+          <line x1="215" y1="101" x2="325" y2="101" stroke="#dcfce7" stroke-width="2"/>
+          <circle cx="234" cy="46" r="8" fill="#fef08a"/><circle cx="306" cy="120" r="8" fill="#ef4444"/>
+          <text x="270" y="158" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155" font-family="sans-serif">Board Game</text>
+          <!-- 3. Robot (Blue Cylinder Body) -->
+          <rect x="422" y="24" width="46" height="32" rx="8" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+          <circle cx="436" cy="40" r="4" fill="#fff"/><circle cx="454" cy="40" r="4" fill="#fff"/>
+          <ellipse cx="445" cy="64" rx="28" ry="8" fill="#60a5fa" stroke="#0369a1" stroke-width="2"/>
+          <rect x="417" y="64" width="56" height="62" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+          <ellipse cx="445" cy="126" rx="28" ry="8" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+          <rect x="427" y="132" width="12" height="24" rx="4" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+          <rect x="451" y="132" width="12" height="24" rx="4" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+        </svg>
+      </div>`,
+    question: 'Based on the picture, which <b>TWO</b> descriptions are TRUE? <i>(Berdasarkan gambar, manakah DUA deskripsi yang BENAR? Pilih 2 jawaban!)</i>',
+    options: [
+      { v: 'A', t: 'A. The kite is red and yellow.' },
+      { v: 'B', t: 'B. The board game is a circle.' },
+      { v: 'C', t: 'C. The board game is green and square.' },
+      { v: 'D', t: 'D. The robot is purple.' }
+    ]
+  },
+
+  // ================= C. BENAR / SALAH (17-20) =================
+  {
+    banner: 'C. Benar / Salah (True / False) (Nomor 17 – 20) • Tentukan pernyataan berikut Benar atau Salah!',
+    qnum: 17, tp: 'TP1', type: 'BS', weight: 1, scoring: 'auto', key: 'S',
+    stimulus: `<b>Look at the Analog Clock:</b><div class="svg-wrap">${makeClockSVG(5, 45, '')}</div>`,
+    question: '<b>Statement:</b> The analog clock shows "a quarter past five". <i>(Jam analog tersebut menunjukkan "a quarter past five".)</i>'
+  },
+  {
+    qnum: 18, tp: 'TP2', type: 'BS', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Song Lyrics — "Mama, What's For Lunch?":</b>
+      <div class="lyrics-box">
+        "Mama, what's for lunch?<br>
+        Let's have fried chicken for lunch.<br>
+        Mama, what's for lunch?<br>
+        Let's have vegetables for lunch."
+      </div>`,
+    question: '<b>Statement:</b> According to the song lyrics, the child asks to have fried chicken and vegetables for lunch. <i>(Menurut lirik lagu, anak tersebut meminta ayam goreng dan sayuran untuk makan siang.)</i>'
+  },
+  {
+    qnum: 19, tp: 'TP3', type: 'BS', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Look at the Food Picture — Strawberry Ice Cream:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 220 170" width="190" role="img" aria-label="Strawberry Ice Cream Cone">
+          <rect width="220" height="170" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+          <polygon points="82,86 138,86 110,158" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+          <line x1="92" y1="108" x2="128" y2="108" stroke="#b45309" stroke-width="1.5"/>
+          <line x1="100" y1="130" x2="120" y2="130" stroke="#b45309" stroke-width="1.5"/>
+          <circle cx="94" cy="76" r="22" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+          <circle cx="126" cy="76" r="22" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+          <circle cx="110" cy="54" r="26" fill="#f9a8d4" stroke="#db2777" stroke-width="2"/>
+          <circle cx="110" cy="24" r="8" fill="#dc2626"/>
+        </svg>
+      </div>`,
+    question: '<b>Statement:</b> Ice cream has a sweet taste and a creamy texture. <i>(Es krim memiliki rasa manis dan tekstur lembut berkrim.)</i>'
+  },
+  {
+    qnum: 20, tp: 'TP4', type: 'BS', weight: 1, scoring: 'auto', key: 'S',
+    stimulus: `<b>Look at the Toy Robot:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 220 165" width="195" role="img" aria-label="Bright Blue Toy Robot">
+          <rect width="220" height="165" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+          <rect x="82" y="22" width="56" height="42" rx="12" fill="#2563eb" stroke="#1e40af" stroke-width="3"/>
+          <circle cx="98" cy="40" r="5" fill="#fff"/><circle cx="122" cy="40" r="5" fill="#fff"/>
+          <path d="M98 53 Q110 61 122 53" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="74" y="68" width="72" height="58" rx="12" fill="#3b82f6" stroke="#1e40af" stroke-width="3"/>
+          <rect x="92" y="82" width="36" height="24" rx="6" fill="#dbeafe"/>
+          <rect x="52" y="76" width="22" height="12" rx="6" fill="#2563eb"/>
+          <rect x="146" y="76" width="22" height="12" rx="6" fill="#2563eb"/>
+          <rect x="86" y="126" width="16" height="24" rx="5" fill="#1d4ed8"/>
+          <rect x="118" y="126" width="16" height="24" rx="5" fill="#1d4ed8"/>
+        </svg>
+      </div>`,
+    question: '<b>Statement:</b> Based on the picture, the color of the robot is yellow. <i>(Berdasarkan gambar, warna robot tersebut adalah kuning.)</i>'
+  },
+
+  // ================= D. READ & CIRCLE (21-24) =================
+  {
+    banner: 'D. Read & Circle (Nomor 21 – 24) • Klik satu kata yang tepat untuk melingkarinya!',
+    qnum: 21, tp: 'TP1', type: 'RC', weight: 1, scoring: 'auto', key: 'Lastly',
+    instruction: 'Read the sentences and <b>click to circle</b> the correct word! <i>(Bacalah kalimat berikut dan klik untuk melingkari kata yang tepat!)</i>',
+    before: 'Every morning, I get up at five o\'clock. After that, I take a shower and have breakfast. ',
+    choices: ['Before', 'Lastly'],
+    after: ', I put on my shoes and go to school.'
+  },
+  {
+    qnum: 22, tp: 'TP2', type: 'RC', weight: 1, scoring: 'auto', key: 'breakfast',
+    instruction: 'Read the sentences and <b>click to circle</b> the correct word! <i>(Bacalah kalimat berikut dan klik untuk melingkari kata yang tepat!)</i>',
+    before: 'It is 06:30 in the morning. Before going to school, Siti eats bread and jam for ',
+    choices: ['breakfast', 'dinner'],
+    after: '.'
+  },
+  {
+    qnum: 23, tp: 'TP3', type: 'RC', weight: 1, scoring: 'auto', key: 'spicy',
+    stimulus: `<b>Look at the Red Chili Sambal:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 240 130" width="220" role="img" aria-label="Bowl of Red Chili Sambal">
+          <rect width="240" height="130" rx="14" fill="#fef2f2" stroke="#fecaca" stroke-width="2"/>
+          <path d="M56 72 L184 72 C180 108, 156 118, 120 118 C84 118, 60 108, 56 72 Z" fill="#475569" stroke="#1e293b" stroke-width="2.5"/>
+          <ellipse cx="120" cy="70" rx="60" ry="18" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+          <circle cx="96" cy="68" r="5" fill="#facc15"/><circle cx="132" cy="72" r="4" fill="#facc15"/><circle cx="115" cy="64" r="4" fill="#ef4444"/>
+          <!-- Chili peppers -->
+          <path d="M74 44 C92 32, 114 40, 118 52 C100 54, 82 54, 74 44 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+          <path d="M74 44 L66 36" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M168 42 C150 30, 128 38, 124 50 C142 52, 160 52, 168 42 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+          <path d="M168 42 L176 34" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>`,
+    instruction: 'Read the sentences and <b>click to circle</b> the correct word! <i>(Bacalah kalimat berikut dan klik untuk melingkari kata yang tepat!)</i>',
+    before: 'Dika tastes red chili sambal. His mouth feels hot because the sambal is ',
+    choices: ['spicy', 'sweet'],
+    after: '.'
+  },
+  {
+    qnum: 24, tp: 'TP4', type: 'RC', weight: 1, scoring: 'auto', key: 'Yes, you may',
+    instruction: 'Read the dialogue and <b>click to circle</b> the correct response! <i>(Baca dialog berikut dan klik untuk melingkari jawaban yang tepat!)</i>',
+    before: '<b>Bara:</b> "May I borrow your kite, Tigor?"<br><b>Tigor:</b> "Sure, here you go. ',
+    choices: ['Yes, you may', 'Sorry, you may not'],
+    after: '."'
+  },
+
+  // ================= E. MENJODOHKAN (25-28) =================
+  {
+    banner: 'E. Menjodohkan / Matching (Nomor 25 – 28) • Pasangkan setiap item di sebelah kiri dengan pasangan yang tepat!',
+    qnum: 25, tp: 'TP1', type: 'MJ', weight: 2, scoring: 'auto', key: 'B,C,A',
+    stimulus: '<b>Morning Routine Cards:</b> Match each morning activity with the correct English phrase! <i>(Jodohkan setiap aktivitas pagi berikut dengan frasa bahasa Inggris yang tepat!)</i>',
+    legend: '<b>A.</b> go to school &nbsp;|&nbsp; <b>B.</b> get up &nbsp;|&nbsp; <b>C.</b> take a shower',
+    premises: [
+      '1. 🛏️ Bangun tidur di pagi hari',
+      '2. 🚿 Mandi membersihkan badan',
+      '3. 🏫 Berangkat menuju sekolah'
+    ],
+    choices: [
+      { v: 'A', t: 'A. go to school' },
+      { v: 'B', t: 'B. get up' },
+      { v: 'C', t: 'C. take a shower' }
+    ]
+  },
+  {
+    qnum: 26, tp: 'TP2', type: 'MJ', weight: 2, scoring: 'auto', key: 'B,C,A',
+    stimulus: '<b>Food Pictures (Worksheet 2.2):</b> Match each food picture with its correct English name! <i>(Jodohkan setiap gambar makanan dengan nama bahasa Inggris yang tepat!)</i>',
+    legend: '<b>A.</b> Noodles &nbsp;|&nbsp; <b>B.</b> Bread &nbsp;|&nbsp; <b>C.</b> Cheese',
+    premises: [
+      `1. ${imgTag('image19.png', 'Food Picture 1', 'mj-thumb')} <span>Gambar 1</span>`,
+      `2. ${imgTag('image20.png', 'Food Picture 2', 'mj-thumb')} <span>Gambar 2</span>`,
+      `3. ${imgTag('image21.png', 'Food Picture 3', 'mj-thumb')} <span>Gambar 3</span>`
+    ],
+    choices: [
+      { v: 'A', t: 'A. Noodles' },
+      { v: 'B', t: 'B. Bread' },
+      { v: 'C', t: 'C. Cheese' }
+    ]
+  },
+  {
+    qnum: 27, tp: 'TP3', type: 'MJ', weight: 2, scoring: 'auto', key: 'B,C,A',
+    stimulus: '<b>Food Taste &amp; Texture:</b> Match each food with its correct taste or texture! <i>(Jodohkan setiap makanan berikut dengan rasa atau teksturnya yang tepat!)</i>',
+    legend: '<b>A.</b> hard &nbsp;|&nbsp; <b>B.</b> bitter &nbsp;|&nbsp; <b>C.</b> fresh',
+    premises: [
+      '1. ☕ Kopi hitam tanpa gula (Black coffee)',
+      '2. 🍉 Semangka dingin baru dipotong (Watermelon)',
+      '3. 🥜 Kacang mentah / permen batu (Hard candy)'
+    ],
+    choices: [
+      { v: 'A', t: 'A. hard' },
+      { v: 'B', t: 'B. bitter' },
+      { v: 'C', t: 'C. fresh' }
+    ]
+  },
+  {
+    qnum: 28, tp: 'TP4', type: 'MJ', weight: 2, scoring: 'auto', key: 'B,C,A',
+    stimulus: '<b>My Toys:</b> Match each toy picture with its correct English name! <i>(Jodohkan setiap gambar mainan dengan nama bahasa Inggris yang tepat!)</i>',
+    legend: '<b>A.</b> kite &nbsp;|&nbsp; <b>B.</b> board game &nbsp;|&nbsp; <b>C.</b> baby doll',
+    premises: [
+      `1. <svg viewBox="0 0 80 70" class="mj-thumb"><rect x="10" y="8" width="60" height="54" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/><line x1="30" y1="8" x2="30" y2="62" stroke="#d97706" stroke-width="1.5"/><line x1="50" y1="8" x2="50" y2="62" stroke="#d97706" stroke-width="1.5"/><line x1="10" y1="26" x2="70" y2="26" stroke="#d97706" stroke-width="1.5"/><line x1="10" y1="44" x2="70" y2="44" stroke="#d97706" stroke-width="1.5"/><circle cx="20" cy="17" r="5" fill="#ef4444"/><circle cx="60" cy="53" r="5" fill="#0284c7"/></svg> <span>Gambar 1</span>`,
+      `2. <svg viewBox="0 0 80 70" class="mj-thumb"><circle cx="40" cy="24" r="14" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/><circle cx="35" cy="22" r="2" fill="#0f172a"/><circle cx="45" cy="22" r="2" fill="#0f172a"/><path d="M36 29 Q40 32 44 29" stroke="#be123c" stroke-width="2" fill="none"/><path d="M24 62 L32 38 L48 38 L56 62 Z" fill="#f472b6" stroke="#be123c" stroke-width="2"/><circle cx="26" cy="16" r="5" fill="#fb7185"/><circle cx="54" cy="16" r="5" fill="#fb7185"/></svg> <span>Gambar 2</span>`,
+      `3. <svg viewBox="0 0 80 70" class="mj-thumb"><polygon points="40,6 64,28 40,56 16,28" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><polygon points="40,6 64,28 40,28" fill="#facc15"/><line x1="40" y1="6" x2="40" y2="56" stroke="#78350f" stroke-width="1.5"/><line x1="16" y1="28" x2="64" y2="28" stroke="#78350f" stroke-width="1.5"/><path d="M40 56 Q46 62 38 66" stroke="#ef4444" stroke-width="2" fill="none"/></svg> <span>Gambar 3</span>`
+    ],
+    choices: [
+      { v: 'A', t: 'A. kite' },
+      { v: 'B', t: 'B. board game' },
+      { v: 'C', t: 'C. baby doll' }
+    ]
+  },
+
+  // ================= F. ISIAN SINGKAT & DIGITAL CLOCK (29-36) =================
+  {
+    banner: 'F. Isian Singkat / Fill in the Blanks (Nomor 29 – 36) • Isilah jawaban dengan singkat dan tepat!',
+    qnum: 29, tp: 'TP1', type: 'Isian', weight: 1, scoring: 'manual', isDigitalClock: true,
+    stimulus: `<b>Short Story — Digital Clock Decoder:</b><br>
+      "Alya goes to school with her friends at <b>half past six</b>."`,
+    question: 'Write the time in digital clock numbers (HH : MM)! <i>(Tuliskan waktu tersebut dalam angka jam digital, contoh 07 : 00!)</i>',
+    rubric: '<b>Kunci Guru (Soal 29):</b> 06:30 (atau 6:30). Beri Skor 1 jika tepat.'
+  },
+  {
+    qnum: 30, tp: 'TP1', type: 'Isian', weight: 1, scoring: 'manual',
+    stimulus: `<b>Look at the Morning Activity Picture:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 280 140" width="260" role="img" aria-label="Tidying up the bed">
+          <rect width="280" height="140" rx="14" fill="#ecfdf5" stroke="#86efac" stroke-width="2"/>
+          <!-- Bed frame -->
+          <rect x="40" y="74" width="190" height="34" rx="6" fill="#0284c7" stroke="#0369a1" stroke-width="2.5"/>
+          <rect x="34" y="48" width="16" height="72" rx="4" fill="#92400e"/>
+          <rect x="224" y="68" width="14" height="52" rx="4" fill="#92400e"/>
+          <!-- Pillow -->
+          <rect x="54" y="56" width="44" height="18" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+          <!-- Neatly folded blanket -->
+          <rect x="112" y="64" width="108" height="22" rx="6" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+          <!-- Sparkles -->
+          <text x="152" y="42" font-size="22">✨</text>
+          <text x="200" y="48" font-size="18">🛏️</text>
+        </svg>
+      </div>`,
+    question: 'Every morning, after I get up, I always tidy up my pillow and blanket. In English, I always "...." <i>(Tuliskan frasa bahasa Inggrisnya!)</i>',
+    placeholder: 'Type English phrase here...',
+    rubric: '<b>Kunci Guru (Soal 30):</b> make the bed / make my bed (Skor 1 jika tepat).'
+  },
+  {
+    qnum: 31, tp: 'TP2', type: 'Isian', weight: 1, scoring: 'manual',
+    stimulus: `<b>Look at the Breakfast Picture:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 240 140" width="220" role="img" aria-label="Warm bowl of porridge">
+          <rect width="240" height="140" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-width="2"/>
+          <!-- Steam -->
+          <path d="M96 42 Q90 30 96 20 M120 38 Q114 26 120 16 M144 42 Q138 30 144 20" stroke="#94a3b8" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- Bowl -->
+          <path d="M52 68 L188 68 C184 114, 158 124, 120 124 C82 124, 56 114, 52 68 Z" fill="#0d9488" stroke="#0f766e" stroke-width="3"/>
+          <ellipse cx="120" cy="66" rx="66" ry="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <!-- Toppings -->
+          <circle cx="105" cy="64" r="5" fill="#22c55e"/><circle cx="132" cy="68" r="5" fill="#f59e0b"/><circle cx="118" cy="70" r="4" fill="#ef4444"/>
+          <!-- Spoon -->
+          <line x1="154" y1="62" x2="196" y2="34" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>`,
+    question: 'In the morning, Edo likes to eat a bowl of warm "...." (bubur) for breakfast. <i>(Tuliskan nama makanan tersebut dalam bahasa Inggris!)</i>',
+    placeholder: 'Type English word here...',
+    rubric: '<b>Kunci Guru (Soal 31):</b> porridge (Skor 1 jika tepat).'
+  },
+  {
+    qnum: 32, tp: 'TP2', type: 'Isian', weight: 1, scoring: 'manual',
+    stimulus: `<b>Look at the Kitchen Appliance:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 240 165" width="210" role="img" aria-label="Open Fridge with Food">
+          <rect width="240" height="165" rx="14" fill="#f0f9ff" stroke="#bae6fd" stroke-width="2"/>
+          <rect x="64" y="16" width="112" height="134" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+          <line x1="64" y1="54" x2="176" y2="54" stroke="#0284c7" stroke-width="3"/>
+          <line x1="64" y1="100" x2="176" y2="100" stroke="#0284c7" stroke-width="2"/>
+          <text x="120" y="42" text-anchor="middle" font-size="22">❄️🧊</text>
+          <text x="120" y="86" text-anchor="middle" font-size="24">🥛🍎</text>
+          <text x="120" y="132" text-anchor="middle" font-size="24">🥦🥕</text>
+          <rect x="162" y="28" width="6" height="16" rx="3" fill="#0369a1"/>
+          <rect x="162" y="66" width="6" height="24" rx="3" fill="#0369a1"/>
+        </svg>
+      </div>`,
+    question: 'Mother keeps cold milk, fruit, and vegetables inside the "...." (kulkas). <i>(Tuliskan nama benda tersebut dalam bahasa Inggris!)</i>',
+    placeholder: 'Type English word here...',
+    rubric: '<b>Kunci Guru (Soal 32):</b> fridge / refrigerator (Skor 1 jika tepat).'
+  },
+  {
+    qnum: 33, tp: 'TP3', type: 'Isian', weight: 1, scoring: 'manual',
+    stimulus: `<b>Look at the Food Picture — Salt &amp; Salted Fish:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 260 140" width="240" role="img" aria-label="Salt shaker and salted fish">
+          <rect width="260" height="140" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <!-- Salt shaker -->
+          <rect x="46" y="48" width="44" height="62" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+          <path d="M50 48 C50 32, 86 32, 86 48 Z" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+          <circle cx="60" cy="40" r="1.5" fill="#0f172a"/><circle cx="68" cy="38" r="1.5" fill="#0f172a"/><circle cx="76" cy="40" r="1.5" fill="#0f172a"/>
+          <rect x="52" y="74" width="32" height="30" rx="4" fill="#e2e8f0"/>
+          <!-- Salted fish on plate -->
+          <ellipse cx="174" cy="96" rx="56" ry="18" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+          <ellipse cx="166" cy="88" rx="32" ry="14" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+          <polygon points="196,88 214,76 214,100" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+          <circle cx="146" cy="85" r="2.5" fill="#0f172a"/>
+          <text x="68" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569" font-family="sans-serif">Garam</text>
+          <text x="174" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569" font-family="sans-serif">Ikan Asin</text>
+        </svg>
+      </div>`,
+    question: 'Salt and salted fish have a "...." (asin) taste. <i>(Tuliskan kata rasa yang tepat dalam bahasa Inggris!)</i>',
+    placeholder: 'Type English word here...',
+    rubric: '<b>Kunci Guru (Soal 33):</b> salty (Skor 1 jika tepat).'
+  },
+  {
+    qnum: 34, tp: 'TP3', type: 'Isian', weight: 1, scoring: 'manual',
+    stimulus: `<b>Look at the Food Picture — Mochi &amp; Gummy Candies:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 260 135" width="240" role="img" aria-label="Mochi and Gummy Candies">
+          <rect width="260" height="135" rx="14" fill="#fdf2f8" stroke="#fbcfe8" stroke-width="2"/>
+          <ellipse cx="130" cy="96" rx="92" ry="22" fill="#ffffff" stroke="#f472b6" stroke-width="2.5"/>
+          <ellipse cx="90" cy="84" rx="28" ry="20" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+          <ellipse cx="134" cy="78" rx="28" ry="20" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+          <ellipse cx="174" cy="86" rx="26" ry="18" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+          <text x="130" y="40" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9d174d" font-family="sans-serif">Mochi &amp; Gummy Candies</text>
+        </svg>
+      </div>`,
+    question: 'Mochi and gummy candies feel elastic when we bite them. Their texture is "...." (kenyal). <i>(Tuliskan kata tekstur yang tepat dalam bahasa Inggris!)</i>',
+    placeholder: 'Type English word here...',
+    rubric: '<b>Kunci Guru (Soal 34):</b> chewy (Skor 1 jika tepat).'
+  },
+  {
+    qnum: 35, tp: 'TP4', type: 'Isian', weight: 1, scoring: 'manual',
+    stimulus: `<b>Look at the Toy Picture:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 260 125" width="240" role="img" aria-label="Colorful Glass Marbles">
+          <rect width="260" height="125" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+          <circle cx="74" cy="66" r="28" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+          <path d="M58 58 Q74 82 90 58" stroke="#e0f2fe" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="64" cy="52" r="5" fill="#ffffff" opacity="0.8"/>
+          <circle cx="132" cy="60" r="28" fill="#4ade80" stroke="#15803d" stroke-width="2.5"/>
+          <path d="M116 52 Q132 76 148 52" stroke="#fef08a" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="122" cy="46" r="5" fill="#ffffff" opacity="0.8"/>
+          <circle cx="188" cy="70" r="28" fill="#f472b6" stroke="#be123c" stroke-width="2.5"/>
+          <path d="M172 62 Q188 86 204 62" stroke="#fce7f3" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="178" cy="56" r="5" fill="#ffffff" opacity="0.8"/>
+        </svg>
+      </div>`,
+    question: 'Tigor likes playing with his small round glass toy (kelereng). In English, this toy is called a "....". <i>(Tuliskan nama mainan tersebut dalam bahasa Inggris!)</i>',
+    placeholder: 'Type English word here...',
+    rubric: '<b>Kunci Guru (Soal 35):</b> marble / marbles (Skor 1 jika tepat).'
+  },
+  {
+    qnum: 36, tp: 'TP4', type: 'Isian', weight: 1, scoring: 'manual',
+    stimulus: `<b>Look at the Arrow on the Robot's Body:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 280 170" width="255" role="img" aria-label="White Robot with Cylinder Body">
+          <rect width="280" height="170" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <!-- Head -->
+          <rect x="86" y="18" width="48" height="32" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="100" cy="34" r="4" fill="#0f172a"/><circle cx="120" cy="34" r="4" fill="#0f172a"/>
+          <!-- Cylinder Body -->
+          <ellipse cx="110" cy="60" rx="32" ry="9" fill="#f1f5f9" stroke="#0284c7" stroke-width="2.5"/>
+          <rect x="78" y="60" width="64" height="68" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+          <ellipse cx="110" cy="128" rx="32" ry="9" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+          <ellipse cx="110" cy="60" rx="32" ry="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+          <!-- Legs -->
+          <rect x="90" y="136" width="12" height="22" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+          <rect x="118" y="136" width="12" height="22" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+          <!-- Arrow pointing to cylinder body -->
+          <line x1="215" y1="94" x2="152" y2="94" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="146,94 160,86 160,102" fill="#dc2626"/>
+          <text x="224" y="99" font-size="14" font-weight="900" fill="#dc2626" font-family="sans-serif">? ? ?</text>
+        </svg>
+      </div>`,
+    question: 'Look at the arrow on the robot\'s body. The shape is "...." (tabung). <i>(Tuliskan nama bentuk bangun tersebut dalam bahasa Inggris!)</i>',
+    placeholder: 'Type English word here...',
+    rubric: '<b>Kunci Guru (Soal 36):</b> cylinder (Skor 1 jika tepat).'
+  },
+
+  // ================= G. URAIAN / WRITING (37-40) =================
+  {
+    banner: 'G. Uraian / Writing (Nomor 37 – 40) • Tulislah jawabanmu dalam bahasa Inggris dengan jelas dan lengkap!',
+    qnum: 37, tp: 'TP1', type: 'Uraian', weight: 2, scoring: 'manual',
+    stimulus: `<b>Morning Routine Cards:</b>
+      <div class="mini-grid-4">
+        <div class="mini-card"><span class="em">⏰</span>05:00<small>Get up</small></div>
+        <div class="mini-card"><span class="em">🚿</span>05:30<small>Take a shower</small></div>
+        <div class="mini-card"><span class="em">🥞</span>06:00<small>Have breakfast</small></div>
+        <div class="mini-card"><span class="em">🏫</span>06:30<small>Go to school</small></div>
+      </div>`,
+    question: 'Write <b>3 (three)</b> simple sentences in English about your morning routine! Use sequence words (<i>After, Then,</i> or <i>Lastly</i>) and mention at least one time.<br><i>(Tulislah 3 kalimat sederhana dalam bahasa Inggris tentang rutinitas pagimu menggunakan kata urutan After, Then, atau Lastly serta minimal satu keterangan waktu!)</i>',
+    placeholder: '1. Every morning, I get up at ...\n2. After that, ...\n3. Lastly, ...',
+    rubric: `<b>Rambu Kunci Guru (Soal 37):</b> Contoh:<br>
+      1. Every morning, I get up at five o'clock.<br>
+      2. After that, I take a shower and have breakfast.<br>
+      3. Lastly, I go to school at half past six.<br>
+      <i>Rubrik: Skor 2 = minimal 3 kalimat bahasa Inggris jelas/runtut memuat kata urutan &amp; waktu; Skor 1 = kurang dari 3 kalimat atau belum memuat kata urutan/waktu; Skor 0 = kosong/tidak sesuai.</i>`
+  },
+  {
+    qnum: 38, tp: 'TP2', type: 'Uraian', weight: 2, scoring: 'manual',
+    stimulus: `<b>Family Dining Table:</b>
+      <div class="mini-grid-4">
+        <div class="mini-card"><span class="em">🍚</span>Rice<small>Nasi</small></div>
+        <div class="mini-card"><span class="em">🍗</span>Fried Chicken<small>Ayam Goreng</small></div>
+        <div class="mini-card"><span class="em">🥦</span>Vegetables<small>Sayuran</small></div>
+        <div class="mini-card"><span class="em">🍲</span>Soup<small>Sup</small></div>
+      </div>`,
+    question: 'Look at the food on the table, then write:<br>a. 1 sentence telling what you eat for lunch or dinner (<i>"I eat ... for ..."</i>).<br>b. 1 polite sentence asking for a food on the table (<i>"Can I have ..., please?"</i>).<br><i>(Tuliskan 1 kalimat makanan yang kamu makan saat makan siang/malam dan 1 kalimat sopan meminta makanan!)</i>',
+    placeholder: 'a. I eat ...\nb. Can I have ...',
+    rubric: `<b>Rambu Kunci Guru (Soal 38):</b> Contoh:<br>
+      a. I eat rice and fried chicken for lunch.<br>
+      b. Can I have some soup, please?<br>
+      <i>Rubrik: Skor 2 = kedua kalimat tepat pola &amp; kosakata makanan; Skor 1 = hanya satu kalimat tepat atau ada kekeliruan pola; Skor 0 = kosong/tidak sesuai.</i>`
+  },
+  {
+    qnum: 39, tp: 'TP3', type: 'Uraian', weight: 2, scoring: 'manual',
+    stimulus: `<b>Look at the Two Foods:</b>
+      <div class="svg-wrap">
+        <div class="mini-card" style="min-width:190px"><span class="em">🍨</span>1. Chocolate Ice Cream<small>Es Krim Cokelat</small></div>
+        <div class="mini-card" style="min-width:190px"><span class="em">🍌</span>2. Fried Banana Chips<small>Keripik Pisang</small></div>
+      </div>`,
+    question: 'Write <b>2 (two)</b> simple sentences in English describing <b>BOTH the taste and texture</b> of each food!<br><i>(Tulislah 2 kalimat sederhana dalam bahasa Inggris yang menjelaskan RASA dan TEKSTUR dari kedua makanan pada gambar!)</i>',
+    placeholder: '1. The chocolate ice cream is ...\n2. The fried banana chips are ...',
+    rubric: `<b>Rambu Kunci Guru (Soal 39):</b> Contoh:<br>
+      1. The chocolate ice cream is sweet and creamy.<br>
+      2. The fried banana chips are sweet/salty and crunchy.<br>
+      <i>Rubrik: Skor 2 = kedua kalimat menyebutkan rasa &amp; tekstur sesuai masing-masing makanan; Skor 1 = hanya 1 makanan tepat atau hanya menyebutkan rasa/tekstur saja; Skor 0 = kosong/tidak sesuai.</i>`
+  },
+  {
+    qnum: 40, tp: 'TP4', type: 'Uraian', weight: 2, scoring: 'manual',
+    stimulus: `<b>Look at Your Friend's Toys:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 380 155" width="360" role="img" aria-label="Blue and Yellow Kite and White Robot">
+          <rect width="380" height="155" rx="14" fill="#f0f9ff" stroke="#bae6fd" stroke-width="2"/>
+          <!-- Kite Blue & Yellow -->
+          <polygon points="105,18 148,62 105,116 62,62" fill="#0284c7" stroke="#0369a1" stroke-width="2.5"/>
+          <polygon points="105,18 148,62 105,62" fill="#facc15"/>
+          <polygon points="105,62 62,62 105,116" fill="#facc15"/>
+          <line x1="105" y1="18" x2="105" y2="116" stroke="#78350f" stroke-width="2"/>
+          <line x1="62" y1="62" x2="148" y2="62" stroke="#78350f" stroke-width="2"/>
+          <path d="M105 116 Q115 128 104 138" stroke="#0284c7" stroke-width="2.5" fill="none"/>
+          <text x="105" y="148" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1" font-family="sans-serif">Kite</text>
+          <!-- Small White Robot -->
+          <rect x="248" y="26" width="44" height="30" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+          <circle cx="261" cy="41" r="3.5" fill="#0f172a"/><circle cx="279" cy="41" r="3.5" fill="#0f172a"/>
+          <rect x="240" y="60" width="60" height="48" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+          <rect x="255" y="72" width="30" height="16" rx="4" fill="#e2e8f0"/>
+          <rect x="250" y="108" width="12" height="22" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+          <rect x="278" y="108" width="12" height="22" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+          <text x="270" y="148" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155" font-family="sans-serif">Robot</text>
+        </svg>
+      </div>`,
+    question: 'Look at the toy picture, then write:<br>a. 1 polite question to borrow your friend\'s toy (<i>"May I borrow ...?"</i>).<br>b. 1 sentence describing the color or shape of the toy (<i>"The ... is ..."</i>).<br><i>(Tuliskan 1 kalimat tanya sopan meminjam mainan teman dan 1 kalimat yang mendeskripsikan warna atau bentuk mainan tersebut!)</i>',
+    placeholder: 'a. May I borrow ...\nb. The ... is ...',
+    rubric: `<b>Rambu Kunci Guru (Soal 40):</b> Contoh:<br>
+      a. May I borrow your kite? (atau: May I borrow your robot?)<br>
+      b. The kite is blue and yellow. (atau: The robot is white.)<br>
+      <i>Rubrik: Skor 2 = kedua kalimat tepat, sopan, dan sesuai gambar; Skor 1 = hanya satu kalimat tepat atau deskripsi tidak sesuai; Skor 0 = kosong/tidak sesuai.</i>`
+  }
+];
+
+// ---------------- RENDER SEMUA 40 SOAL KE DOM ----------------
+function renderQuestions() {
+  const container = document.getElementById('questionsContainer');
+  let html = '';
+
+  const typeLabel = {
+    PG: 'Pilihan Ganda',
+    PGK: 'PG Kompleks',
+    BS: 'Benar / Salah',
+    RC: 'Read & Circle',
+    MJ: 'Menjodohkan',
+    Isian: 'Isian Singkat',
+    Uraian: 'Uraian'
+  };
+
+  QUESTIONS.forEach(q => {
+    if (q.banner) {
+      html += `<div class="sub-banner">${q.banner}</div>`;
+    }
+    const keyAttr = q.key ? ` data-key="${q.key}"` : '';
+    const wLabel = q.scoring === 'manual'
+      ? `Maks. Bobot: ${q.weight} Poin`
+      : (q.type === 'PGK' ? `Bobot: ${q.weight} Poin (Parsial)` : `Bobot: ${q.weight} Poin`);
+
+    html += `<div class="question-card" data-qnum="${q.qnum}" data-tp="${q.tp}" data-type="${q.type}" data-weight="${q.weight}" data-scoring="${q.scoring}"${keyAttr}>`;
+    html += `<div class="question-header">
+      <div class="q-meta"><span class="q-number">Soal ${q.qnum} • ${typeLabel[q.type]}</span><span class="q-tp">${q.tp}</span></div>
+      <span class="q-weight">${wLabel}</span>
+    </div>`;
+
+    if (q.stimulus) {
+      html += `<div class="stimulus-box">${q.stimulus}</div>`;
+    }
+
+    if (q.type === 'PG') {
+      html += `<p><b>Question:</b> ${q.question}</p><div class="options-list">`;
+      q.options.forEach(o => {
+        html += `<label class="option-item"><input type="radio" name="soal${q.qnum}" value="${o.v}"> <span>${o.t}</span></label>`;
+      });
+      html += `</div><div class="auto-fb" id="fb_soal${q.qnum}" style="display:none;margin-top:8px;font-weight:800"></div>`;
+    } else if (q.type === 'PGK') {
+      html += `<p><b>Question:</b> ${q.question}</p><div class="options-list">`;
+      q.options.forEach(o => {
+        html += `<label class="option-item"><input type="checkbox" name="soal${q.qnum}" value="${o.v}"> <span>${o.t}</span></label>`;
+      });
+      html += `</div><div class="pgk-hint" id="hint_soal${q.qnum}">ℹ️ Pilih tepat 2 jawaban.</div>`;
+      html += `<div class="auto-fb" id="fb_soal${q.qnum}" style="display:none;margin-top:8px;font-weight:800"></div>`;
+    } else if (q.type === 'BS') {
+      html += `<p>${q.question}</p><div class="options-list">
+        <label class="option-item"><input type="radio" name="soal${q.qnum}" value="B"> <span>True / Benar (✓)</span></label>
+        <label class="option-item"><input type="radio" name="soal${q.qnum}" value="S"> <span>False / Salah (✗)</span></label>
+      </div><div class="auto-fb" id="fb_soal${q.qnum}" style="display:none;margin-top:8px;font-weight:800"></div>`;
+    } else if (q.type === 'RC') {
+      html += `<p>${q.instruction}</p>`;
+      html += `<input type="hidden" name="soal${q.qnum}" id="rc_val_${q.qnum}" value="">`;
+      html += `<div class="rc-notebook">${q.before}<span class="choice-pair" data-rc-q="${q.qnum}">
+        <span class="circle-opt" data-val="${q.choices[0]}" onclick="pickCircle(${q.qnum}, '${q.choices[0].replace(/'/g, "\\'")}')">${q.choices[0]}</span>
+        <span class="choice-slash">/</span>
+        <span class="circle-opt" data-val="${q.choices[1]}" onclick="pickCircle(${q.qnum}, '${q.choices[1].replace(/'/g, "\\'")}')">${q.choices[1]}</span>
+      </span>${q.after}</div>`;
+      html += `<div class="auto-fb" id="fb_soal${q.qnum}" style="display:none;margin-top:8px;font-weight:800"></div>`;
+    } else if (q.type === 'MJ') {
+      html += `<div class="mj-legend"><b>Pilihan Pasangan:</b><div>${q.legend}</div></div><div class="mj-box">`;
+      q.premises.forEach(pr => {
+        let opts = '<option value="">-- Choose Match / Pilih Pasangan --</option>';
+        q.choices.forEach(c => { opts += `<option value="${c.v}">${c.t}</option>`; });
+        html += `<div class="mj-row"><div class="mj-premise">${pr}</div><select data-group="soal${q.qnum}">${opts}</select></div>`;
+      });
+      html += `</div><div class="auto-fb" id="fb_soal${q.qnum}" style="display:none;margin-top:8px;font-weight:800"></div>`;
+    } else if (q.type === 'Isian') {
+      html += `<p><b>Question:</b> ${q.question}</p>`;
+      if (q.isDigitalClock) {
+        html += `<input type="hidden" name="soal${q.qnum}" id="clock_val_${q.qnum}" value="">
+          <div class="clock-input-wrap">
+            <input type="tel" id="clock_h_${q.qnum}" maxlength="2" placeholder="00" aria-label="Hour" oninput="syncDigitalClock(${q.qnum})">
+            <span class="clock-colon">:</span>
+            <input type="tel" id="clock_m_${q.qnum}" maxlength="2" placeholder="00" aria-label="Minute" oninput="syncDigitalClock(${q.qnum})">
+          </div>`;
+      } else {
+        html += `<input type="text" name="soal${q.qnum}" placeholder="${q.placeholder || 'Ketik jawaban singkatmu...'}">`;
+      }
+      html += `<div class="teacher-rubric">${q.rubric}</div>`;
+    } else if (q.type === 'Uraian') {
+      html += `<p><b>Question:</b> ${q.question}</p>`;
+      html += `<textarea name="soal${q.qnum}" rows="4" placeholder="${q.placeholder || 'Write your answer here...'}"></textarea>`;
+      html += `<div class="teacher-rubric">${q.rubric}</div>`;
+    }
+
+    html += `</div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+// ---------------- INTERAKSI READ & CIRCLE + DIGITAL CLOCK ----------------
+function pickCircle(qnum, val) {
+  if (isReadOnly || formLocked) return;
+  const hidden = document.getElementById('rc_val_' + qnum);
+  if (hidden) hidden.value = val;
+  renderCirclePairUI(qnum, val);
+  updateProgress();
+}
+
+function renderCirclePairUI(qnum, val) {
+  const pair = document.querySelector(`.choice-pair[data-rc-q="${qnum}"]`);
+  if (!pair) return;
+  pair.querySelectorAll('.circle-opt').forEach(opt => {
+    opt.classList.remove('circled', 'dimmed');
+    if (val) {
+      if (opt.dataset.val === val) opt.classList.add('circled');
+      else opt.classList.add('dimmed');
+    }
+  });
+}
+
+function syncDigitalClock(qnum) {
+  const hEl = document.getElementById('clock_h_' + qnum);
+  const mEl = document.getElementById('clock_m_' + qnum);
+  const valEl = document.getElementById('clock_val_' + qnum);
+  if (!hEl || !mEl || !valEl) return;
+  hEl.value = hEl.value.replace(/[^0-9]/g, '').slice(0, 2);
+  mEl.value = mEl.value.replace(/[^0-9]/g, '').slice(0, 2);
+  valEl.value = (hEl.value || mEl.value) ? `${hEl.value}:${mEl.value}` : '';
+  updateProgress();
+}
+
+// ---------------- STATE & INISIALISASI ----------------
+const urlParams    = new URLSearchParams(window.location.search);
+const viewMode     = (urlParams.get('view') || '').toLowerCase();
+const submissionId = (urlParams.get('submissionId') || '').trim();
+const isReadOnly   = Boolean(submissionId);
+const SUBMISSION_ID = submissionId || ((window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('SUM-' + Date.now()));
+
+let studentDB = [];
+let matchedStudent = null;
+let loadedSubData = null;
+let violationCount = 0;
+let formLocked = false;
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !isReadOnly && !formLocked) violationCount++;
+});
+
+document.addEventListener('DOMContentLoaded', async () => {
+  renderQuestions();
+
+  document.getElementById('examTitleDisplay').textContent = EXAM_TITLE;
+  document.getElementById('subjectDisplay').textContent = SUBJECT;
+  document.getElementById('kktpDisplay').textContent = KKTP;
+  document.getElementById('kktpTip').textContent = KKTP;
+  document.querySelectorAll('.kktpLbl').forEach(el => el.textContent = KKTP);
+
+  const nisnInput = document.getElementById('inNisn');
+  const tglInput  = document.getElementById('inTanggal');
+
+  nisnInput.addEventListener('input', () => {
+    verifyNisnMatch(nisnInput.value.trim());
+    updateProgress();
+  });
+
+  tglInput.addEventListener('change', () => {
+    formatTanggalDisplay(tglInput.value);
+    updateProgress();
+  });
+
+  // Pembatasan maksimal 2 pilihan untuk soal PG Kompleks (PGK)
+  document.querySelectorAll('.question-card[data-type="PGK"]').forEach(card => {
+    const qnum = card.dataset.qnum;
+    const boxes = card.querySelectorAll('input[type="checkbox"][name="soal' + qnum + '"]');
+    const hint = document.getElementById('hint_soal' + qnum);
+    boxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        const checked = [...boxes].filter(b => b.checked);
+        if (checked.length > 2) {
+          cb.checked = false;
+          if (hint) {
+            hint.style.color = 'var(--red)';
+            hint.textContent = '⚠️ Maksimal hanya boleh memilih 2 jawaban! Hapus satu centang dulu jika ingin mengganti.';
+          }
+        } else if (hint) {
+          hint.style.color = checked.length === 2 ? 'var(--green2)' : 'var(--amber)';
+          hint.textContent = checked.length === 2
+            ? '✅ 2 jawaban sudah dipilih.'
+            : 'ℹ️ Terpilih ' + checked.length + ' dari 2 jawaban.';
+        }
+        updateProgress();
+      });
+    });
+  });
+
+  document.querySelectorAll('#sumatifForm input, #sumatifForm textarea, #sumatifForm select').forEach(el => {
+    el.addEventListener('input', updateProgress);
+    el.addEventListener('change', updateProgress);
+  });
+
+  document.getElementById('saveDraftBtn').onclick = saveDraft;
+  document.getElementById('saveDraftBtn2').onclick = saveDraft;
+  document.getElementById('submitBtn').onclick = confirmSubmitSumatif;
+  document.getElementById('submitBtn2').onclick = confirmSubmitSumatif;
+
+  if (isReadOnly) {
+    await loadLMSSubmissionView();
+  } else {
+    await loadStudentsFromSchoolDB();
+    loadDraft();
+    updateProgress();
+  }
+});
+
+function formatTanggalDisplay(isoDate) {
+  const el = document.getElementById('tanggalFormatted');
+  if (!isoDate) { el.textContent = ''; return; }
+  const parts = isoDate.split('-');
+  if (parts.length !== 3) { el.textContent = isoDate; return; }
+  const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  if (isNaN(d)) { el.textContent = isoDate; return; }
+  el.textContent = d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+// ---------------- 1. PENCOCOKAN NISN ----------------
+async function loadStudentsFromSchoolDB() {
+  const fb = document.getElementById('nisnStatus');
+  fb.className = 'nisn-feedback nisn-wait';
+  fb.textContent = '⏳ Menghubungkan ke database siswa...';
+  try {
+    const res = await fetch(ENDPOINT + '?action=getSumatifStudents');
+    const json = await res.json();
+    if (json.status === 'success' && Array.isArray(json.data)) {
+      studentDB = json.data;
+      fb.className = 'nisn-feedback nisn-wait';
+      fb.textContent = 'ℹ️ Masukkan NISN siswa untuk mencocokkan nama & kelas.';
+      if (document.getElementById('inNisn').value.trim()) {
+        verifyNisnMatch(document.getElementById('inNisn').value.trim());
+      }
+    } else {
+      fb.className = 'nisn-feedback nisn-err';
+      fb.textContent = '⚠️ Gagal memuat database siswa.';
+    }
+  } catch (e) {
+    fb.className = 'nisn-feedback nisn-err';
+    fb.textContent = '⚠️ Koneksi ke database siswa terputus.';
+  }
+}
+
+function verifyNisnMatch(nisnVal) {
+  const fb = document.getElementById('nisnStatus');
+  const namaEl = document.getElementById('inNama');
+  const kelasEl = document.getElementById('inKelas');
+
+  if (!nisnVal) {
+    matchedStudent = null; namaEl.value = ''; kelasEl.value = '';
+    fb.className = 'nisn-feedback nisn-wait';
+    fb.textContent = 'ℹ️ Masukkan NISN siswa untuk mencocokkan nama & kelas.';
+    return false;
+  }
+  if (studentDB.length === 0) {
+    matchedStudent = null; namaEl.value = ''; kelasEl.value = '';
+    fb.className = 'nisn-feedback nisn-err';
+    fb.textContent = '⏳ Data siswa belum siap, tunggu sebentar lalu coba lagi.';
+    return false;
+  }
+
+  const found = studentDB.find(s => String(s.nisn).trim() === nisnVal);
+  if (found) {
+    matchedStudent = found;
+    namaEl.value = found.nama || '';
+    kelasEl.value = found.kelas || found.rombel || '';
+    fb.className = 'nisn-feedback nisn-ok';
+    fb.textContent = '✅ NISN cocok: ' + found.nama + (kelasEl.value ? ' (' + kelasEl.value + ')' : '');
+    return true;
+  } else {
+    matchedStudent = null; namaEl.value = ''; kelasEl.value = '';
+    fb.className = 'nisn-feedback nisn-err';
+    fb.textContent = '❌ NISN tidak ditemukan di database siswa. Wajib cocok dengan NISN terdaftar.';
+    return false;
+  }
+}
+
+// ---------------- 2. PENGUMPULAN, PEMULIHAN & EVALUASI 7 TIPE SOAL ----------------
+function collectAnswers() {
+  const ans = {};
+  document.querySelectorAll('.question-card').forEach(card => {
+    const qnum = card.dataset.qnum;
+    const type = card.dataset.type;
+    if (type === 'PG' || type === 'BS') {
+      const checked = document.querySelector('input[name="soal' + qnum + '"]:checked');
+      ans['soal' + qnum] = checked ? checked.value : '';
+    } else if (type === 'PGK') {
+      const checked = [...document.querySelectorAll('input[name="soal' + qnum + '"]:checked')]
+        .map(el => el.value).sort();
+      ans['soal' + qnum] = checked.join(',');
+    } else if (type === 'RC') {
+      const hidden = document.getElementById('rc_val_' + qnum);
+      ans['soal' + qnum] = hidden ? hidden.value : '';
+    } else if (type === 'MJ') {
+      const sels = [...card.querySelectorAll('select[data-group="soal' + qnum + '"]')];
+      ans['soal' + qnum] = sels.map(s => s.value || '').join(',');
+    } else if (type === 'Isian') {
+      const inp = card.querySelector('input[name="soal' + qnum + '"]');
+      ans['soal' + qnum] = inp ? inp.value : '';
+    } else {
+      const ta = card.querySelector('textarea[name="soal' + qnum + '"]');
+      ans['soal' + qnum] = ta ? ta.value : '';
+    }
+  });
+  return ans;
+}
+
+function applyAnswersToForm(ansObj) {
+  if (!ansObj || typeof ansObj !== 'object') return;
+  document.querySelectorAll('.question-card').forEach(card => {
+    const qnum = card.dataset.qnum;
+    const type = card.dataset.type;
+    const val = ansObj['soal' + qnum];
+    if (val === undefined || val === null) return;
+
+    if (type === 'PG' || type === 'BS') {
+      const radio = document.querySelector('input[name="soal' + qnum + '"][value="' + val + '"]');
+      if (radio) radio.checked = true;
+    } else if (type === 'PGK') {
+      const arr = String(val).split(',').map(s => s.trim()).filter(Boolean);
+      document.querySelectorAll('input[name="soal' + qnum + '"]').forEach(cb => {
+        cb.checked = arr.includes(cb.value);
+      });
+      const hint = document.getElementById('hint_soal' + qnum);
+      if (hint && arr.length > 0) {
+        hint.style.color = arr.length === 2 ? 'var(--green2)' : 'var(--amber)';
+        hint.textContent = arr.length === 2 ? '✅ 2 jawaban dipilih.' : 'ℹ️ Terpilih ' + arr.length + ' dari 2 jawaban.';
+      }
+    } else if (type === 'RC') {
+      const hidden = document.getElementById('rc_val_' + qnum);
+      if (hidden) hidden.value = String(val);
+      renderCirclePairUI(qnum, String(val));
+    } else if (type === 'MJ') {
+      const parts = String(val).split(',');
+      const sels = [...card.querySelectorAll('select[data-group="soal' + qnum + '"]')];
+      sels.forEach((s, idx) => { if (parts[idx] !== undefined) s.value = parts[idx]; });
+    } else if (type === 'Isian') {
+      const inp = card.querySelector('input[name="soal' + qnum + '"]');
+      if (inp) inp.value = val;
+      const hEl = document.getElementById('clock_h_' + qnum);
+      const mEl = document.getElementById('clock_m_' + qnum);
+      if (hEl && mEl && String(val).includes(':')) {
+        const [hh, mm] = String(val).split(':');
+        hEl.value = hh || '';
+        mEl.value = mm || '';
+      }
+    } else {
+      const ta = card.querySelector('textarea[name="soal' + qnum + '"]');
+      if (ta) ta.value = val;
+    }
+  });
+}
+
+function evaluateSumatif(manualScoresMap = {}, showAutoFeedback = false) {
+  let autoScore = 0;
+  let manualScore = 0;
+  let maxScore = 0;
+  let hasManual = false;
+  const itemScores = [];
+  const tpMap = {};
+
+  document.querySelectorAll('.question-card').forEach(card => {
+    const qnum = Number(card.dataset.qnum);
+    const tp = card.dataset.tp || 'TP';
+    const type = card.dataset.type || 'PG';
+    const weight = Number(card.dataset.weight || 1);
+    const scoring = card.dataset.scoring || 'auto';
+
+    maxScore += weight;
+    if (!tpMap[tp]) {
+      tpMap[tp] = {
+        code: tp,
+        title: (TP_META[tp] && TP_META[tp].title) || tp,
+        earned: 0, max: 0, totalItems: 0, pct: 0, status: 'Perlu Peningkatan'
+      };
+    }
+    tpMap[tp].max += weight;
+    tpMap[tp].totalItems += 1;
+
+    if (scoring === 'auto') {
+      const key = String(card.dataset.key || '').trim();
+      let ansStr = '';
+      let earned = 0;
+      let fbHtml = '';
+
+      if (type === 'PG' || type === 'BS') {
+        const checked = document.querySelector('input[name="soal' + qnum + '"]:checked');
+        ansStr = checked ? String(checked.value) : '';
+        const isRight = (ansStr !== '' && ansStr === key);
+        earned = isRight ? weight : 0;
+        fbHtml = isRight
+          ? '<span style="color:var(--green2)">✅ Benar (+' + earned + '/' + weight + ' Poin)</span>'
+          : '<span style="color:var(--red)">❌ Kurang tepat (+0/' + weight + ' Poin • Kunci: ' + key + ')</span>';
+      } else if (type === 'RC') {
+        const hidden = document.getElementById('rc_val_' + qnum);
+        ansStr = hidden ? hidden.value.trim() : '';
+        const isRight = (ansStr !== '' && ansStr === key);
+        earned = isRight ? weight : 0;
+        fbHtml = isRight
+          ? '<span style="color:var(--green2)">✅ Benar (+' + earned + '/' + weight + ' Poin)</span>'
+          : '<span style="color:var(--red)">❌ Kurang tepat (+0/' + weight + ' Poin • Kunci: ' + key + ')</span>';
+      } else if (type === 'PGK') {
+        const keyArr = key.split(',').map(s => s.trim()).filter(Boolean).sort();
+        const selArr = [...document.querySelectorAll('input[name="soal' + qnum + '"]:checked')]
+          .map(el => el.value.trim()).sort();
+        ansStr = selArr.join(',');
+        const hits = selArr.filter(v => keyArr.includes(v)).length;
+        const extraPenalty = Math.max(0, selArr.length - keyArr.length);
+        earned = Math.max(0, Math.min(weight, hits - extraPenalty));
+
+        if (earned === weight) {
+          fbHtml = '<span style="color:var(--green2)">✅ Benar Penuh (+' + earned + '/' + weight + ' Poin)</span>';
+        } else if (earned > 0) {
+          fbHtml = '<span style="color:var(--amber)">🟡 Benar Sebagian / Parsial (+' + earned + '/' + weight + ' Poin • Kunci: ' + keyArr.join(', ') + ')</span>';
+        } else {
+          fbHtml = '<span style="color:var(--red)">❌ Kurang tepat (+0/' + weight + ' Poin • Kunci: ' + keyArr.join(', ') + ')</span>';
+        }
+      } else if (type === 'MJ') {
+        const keyArr = key.split(',').map(s => s.trim());
+        const sels = [...card.querySelectorAll('select[data-group="soal' + qnum + '"]')];
+        const selArr = sels.map(s => s.value.trim());
+        ansStr = selArr.join(',');
+        const exactMatch = keyArr.length > 0 && keyArr.every((k, i) => selArr[i] === k);
+        earned = exactMatch ? weight : 0;
+        const keyLabel = keyArr.map((k, i) => (i + 1) + '-' + k).join(', ');
+        fbHtml = exactMatch
+          ? '<span style="color:var(--green2)">✅ Semua Pasangan Benar (+' + earned + '/' + weight + ' Poin)</span>'
+          : '<span style="color:var(--red)">❌ Belum tepat semua (+0/' + weight + ' Poin • Kunci: ' + keyLabel + ')</span>';
+      }
+
+      autoScore += earned;
+      tpMap[tp].earned += earned;
+      const statusItem = earned === weight ? 'Benar' : (earned > 0 ? 'Parsial' : 'Salah');
+      itemScores.push({
+        qnum, tp, type, scoring: 'auto',
+        answer: ansStr, key, earned, max: weight,
+        ratio: weight > 0 ? Number((earned / weight).toFixed(4)) : 0,
+        status: statusItem
+      });
+
+      const fb = document.getElementById('fb_soal' + qnum);
+      if (fb) {
+        fb.style.display = showAutoFeedback ? 'block' : 'none';
+        if (showAutoFeedback) fb.innerHTML = fbHtml;
+      }
+    } else {
+      hasManual = true;
+      let ansText = '';
+      if (type === 'Isian') {
+        const inpAns = card.querySelector('input[name="soal' + qnum + '"]');
+        ansText = inpAns ? inpAns.value.trim() : '';
+      } else {
+        const taAns = card.querySelector('textarea[name="soal' + qnum + '"]');
+        ansText = taAns ? taAns.value.trim() : '';
+      }
+
+      let mVal = manualScoresMap[qnum];
+      const inp = document.getElementById('manual_s' + qnum);
+      let isScored = false;
+
+      if (mVal !== undefined && mVal !== null && mVal !== '') {
+        isScored = true;
+      } else if (inp && inp.value !== '') {
+        mVal = Number(inp.value);
+        isScored = true;
+      }
+
+      const earned = isScored && !isNaN(Number(mVal))
+        ? Math.max(0, Math.min(weight, Number(mVal)))
+        : 0;
+
+      if (inp && isScored) inp.value = earned;
+
+      manualScore += earned;
+      tpMap[tp].earned += earned;
+      const statusItem = !isScored
+        ? 'Belum Dinilai'
+        : (earned === weight ? 'Benar' : (earned > 0 ? 'Parsial' : 'Salah'));
+
+      itemScores.push({
+        qnum, tp, type, scoring: 'manual',
+        answer: ansText, key: 'Rubrik Guru', earned, max: weight,
+        ratio: weight > 0 ? Number((earned / weight).toFixed(4)) : 0,
+        status: statusItem
+      });
+    }
+  });
+
+  Object.keys(tpMap).forEach(tpCode => {
+    const st = tpMap[tpCode];
+    st.pct = st.max > 0 ? Math.round((st.earned / st.max) * 100) : 0;
+    st.status = st.pct >= KKTP ? 'Tuntas' : 'Perlu Peningkatan';
+  });
+
+  const totalEarned = autoScore + manualScore;
+  const finalScore = maxScore > 0 ? Math.round((totalEarned / maxScore) * 100) : 0;
+  const statusKktp = finalScore >= KKTP ? 'Tuntas' : 'Perlu Bimbingan';
+
+  return {
+    autoScore, manualScore, totalEarned, maxScore,
+    finalScore, statusKktp, hasManual, itemScores, tpSummary: tpMap
+  };
+}
+
+// ---------------- 3. RENDER GRAFIK TP, SOROTAN & TABEL KETERCAPAIAN TP ----------------
+function renderTpRecap(evalRes) {
+  const tbody = document.getElementById('tpRecapBody');
+  const chartList = document.getElementById('tpChartList');
+  if (!tbody || !chartList) return;
+
+  tbody.innerHTML = '';
+  chartList.innerHTML = '';
+
+  const tpList = Object.keys(evalRes.tpSummary).map(code => evalRes.tpSummary[code]);
+
+  tpList.forEach((st, idx) => {
+    const isPass = st.pct >= KKTP;
+    const row = document.createElement('div');
+    row.className = 'tp-bar-row';
+    row.innerHTML =
+      '<div class="tp-bar-name">' + st.code + '<small>' + st.title + '</small></div>' +
+      '<div class="tp-bar-track">' +
+        '<div class="kktp-line" style="left:' + KKTP + '%">' +
+          (idx === 0 ? '<span class="kktp-line-tag">KKTP ' + KKTP + '%</span>' : '') +
+        '</div>' +
+        '<div class="tp-bar-fill ' + (isPass ? 'pass' : 'warn') + '" style="width:' + Math.max(st.pct, 4) + '%">' +
+          (st.pct >= 18 ? st.earned + '/' + st.max : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="tp-bar-pct" style="color:' + (isPass ? 'var(--green2)' : 'var(--red)') + '">' + st.pct + '%</div>';
+    chartList.appendChild(row);
+
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><b>' + st.code + '</b></td>' +
+      '<td>' + st.title + '</td>' +
+      '<td>' + st.earned + ' / ' + st.max + ' Poin</td>' +
+      '<td><b>' + st.pct + '%</b></td>' +
+      '<td>' + (isPass
+        ? '<span class="pill-tuntas">✅ Tuntas</span>'
+        : '<span class="pill-belum">⚠️ Perlu Peningkatan</span>') + '</td>';
+    tbody.appendChild(tr);
+  });
+
+  if (tpList.length > 0) {
+    const maxPct = Math.max(...tpList.map(t => t.pct));
+    const minPct = Math.min(...tpList.map(t => t.pct));
+    const bestTps = tpList.filter(t => t.pct === maxPct);
+    const lowTps  = tpList.filter(t => t.pct === minPct);
+    const belowKktp = tpList.filter(t => t.pct < KKTP);
+
+    document.getElementById('hlBestTitle').textContent = bestTps.map(t => t.code).join(', ') + ' (' + maxPct + '%)';
+    document.getElementById('hlBestSub').textContent = bestTps.map(t => t.title).join(' • ');
+
+    if (belowKktp.length > 0) {
+      document.getElementById('hlImproveTitle').textContent = lowTps.map(t => t.code).join(', ') + ' (' + minPct + '%)';
+      document.getElementById('hlImproveSub').textContent =
+        'Belum mencapai KKTP ' + KKTP + '%: ' + belowKktp.map(t => t.code + ' (' + t.pct + '%)').join(', ');
+    } else {
+      document.getElementById('hlImproveTitle').textContent = 'Semua TP Tuntas! 🎉';
+      document.getElementById('hlImproveSub').textContent =
+        'Pengayaan dapat difokuskan pada ' + lowTps.map(t => t.code + ' (' + t.pct + '%)').join(', ');
+    }
+  }
+
+  document.getElementById('totalSkorCell').textContent =
+    evalRes.totalEarned + ' / ' + evalRes.maxScore + ' Poin (Otomatis: ' + evalRes.autoScore + ', Guru: ' + evalRes.manualScore + ')';
+  document.getElementById('nilaiAkhirCell').textContent = 'Nilai Akhir: ' + evalRes.finalScore;
+
+  const tuntas = evalRes.finalScore >= KKTP;
+  document.getElementById('statusKktpCell').innerHTML = tuntas
+    ? '<span style="color:var(--green2)">✅ Tuntas (Memenuhi KKTP ' + KKTP + ')</span>'
+    : '<span style="color:var(--red)">⚠️ Perlu Bimbingan (Di bawah KKTP ' + KKTP + ')</span>';
+
+  const card = document.getElementById('scoreCardDisplay');
+  const big = document.getElementById('finalScoreBig');
+  const badge = document.getElementById('kktpBadgeText');
+  if (card && big && badge) {
+    card.style.display = 'block';
+    big.textContent = evalRes.finalScore;
+    if (tuntas) {
+      card.classList.remove('remedial');
+      badge.innerHTML = '<span style="color:var(--green2)">🎉 Tuntas (Memenuhi KKTP ' + KKTP + ')</span>';
+    } else {
+      card.classList.add('remedial');
+      badge.innerHTML = '<span style="color:var(--red)">📌 Belum Mencapai KKTP (' + KKTP + ')</span>';
+    }
+  }
+}
+
+// ---------------- 4. DRAF, PROGRES & PENGIRIMAN SUMATIF ----------------
+function updateProgress() {
+  const cards = [...document.querySelectorAll('.question-card')];
+  let done = 0;
+  if (matchedStudent) done++;
+  if (document.getElementById('inTanggal').value) done++;
+
+  cards.forEach(card => {
+    const qnum = card.dataset.qnum;
+    const type = card.dataset.type;
+    if (type === 'PG' || type === 'BS') {
+      if (document.querySelector('input[name="soal' + qnum + '"]:checked')) done++;
+    } else if (type === 'PGK') {
+      if (document.querySelectorAll('input[name="soal' + qnum + '"]:checked').length > 0) done++;
+    } else if (type === 'RC') {
+      const hidden = document.getElementById('rc_val_' + qnum);
+      if (hidden && hidden.value.trim()) done++;
+    } else if (type === 'MJ') {
+      const sels = [...card.querySelectorAll('select[data-group="soal' + qnum + '"]')];
+      if (sels.length > 0 && sels.every(s => s.value !== '')) done++;
+    } else if (type === 'Isian') {
+      const inp = card.querySelector('input[name="soal' + qnum + '"]');
+      if (inp && inp.value.trim()) done++;
+    } else {
+      const ta = card.querySelector('textarea[name="soal' + qnum + '"]');
+      if (ta && ta.value.trim()) done++;
+    }
+  });
+  const total = cards.length + 2;
+  document.getElementById('progressBar').style.width = Math.round((done / total) * 100) + '%';
+}
+
+function saveDraft() {
+  const payload = {
+    nisn: document.getElementById('inNisn').value.trim(),
+    tanggal: document.getElementById('inTanggal').value,
+    absen: document.getElementById('inAbsen').value.trim(),
+    answers: collectAnswers()
+  };
+  localStorage.setItem(STORAGE, JSON.stringify(payload));
+  showModal('<div style="font-size:44px">💾</div><h3>Draf Tersimpan</h3><p>Jawaban sementara tersimpan di peramban ini.</p><button class="btn-main" onclick="closeModal()">Lanjutkan</button>');
+}
+
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(STORAGE);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d.nisn) {
+      document.getElementById('inNisn').value = d.nisn;
+      verifyNisnMatch(d.nisn);
+    }
+    if (d.tanggal) {
+      document.getElementById('inTanggal').value = d.tanggal;
+      formatTanggalDisplay(d.tanggal);
+    }
+    if (d.absen) document.getElementById('inAbsen').value = d.absen;
+    if (d.answers) applyAnswersToForm(d.answers);
+  } catch (e) {}
+}
+
+function confirmSubmitSumatif() {
+  const nisnVal = document.getElementById('inNisn').value.trim();
+  const tglVal = document.getElementById('inTanggal').value;
+
+  if (!nisnVal || !verifyNisnMatch(nisnVal)) {
+    return showModal('<div style="font-size:44px">🆔</div><h3>NISN Belum Valid</h3><p>Masukkan NISN yang terdaftar dan cocok dengan database siswa.</p><button class="btn-main" onclick="closeModal()">Periksa NISN</button>');
+  }
+  if (!tglVal) {
+    return showModal('<div style="font-size:44px">📅</div><h3>Tanggal Wajib Diisi</h3><p>Pilih Hari / Tanggal pada form kalender terlebih dahulu.</p><button class="btn-main" onclick="closeModal()">Pilih Tanggal</button>');
+  }
+
+  showModal('<div style="font-size:44px">📤</div><h3>Kirim Jawaban SAS?</h3><p>Pastikan seluruh 40 soal telah diperiksa. Setelah dikirim, jawaban akan disimpan ke database LMS dan dikunci.</p><button class="btn-light" onclick="closeModal()">Batal</button> <button class="btn-main" id="btnConfirmSend">Ya, Kirim</button>');
+
+  document.getElementById('btnConfirmSend').onclick = async () => {
+    closeModal();
+    showModal('<div class="spinner"></div><h3>Mengirim Jawaban...</h3><p>Menyimpan ke database sumatif mata pelajaran ' + SUBJECT + '.</p>');
+
+    const evalRes = evaluateSumatif({}, false);
+    const payload = {
+      action: 'submitSumatif',
+      submissionId: SUBMISSION_ID,
+      sumatifId: SUMATIF_ID,
+      examTitle: EXAM_TITLE,
+      subject: SUBJECT,
+      kktp: KKTP,
+      nisn: matchedStudent.nisn,
+      nama: matchedStudent.nama,
+      kelas: matchedStudent.kelas || matchedStudent.rombel || '',
+      absen: document.getElementById('inAbsen').value.trim(),
+      tanggal: tglVal,
+      answersJson: JSON.stringify(collectAnswers()),
+      itemScoresJson: JSON.stringify(evalRes.itemScores),
+      tpSummaryJson: JSON.stringify(evalRes.tpSummary),
+      autoScore: evalRes.autoScore,
+      manualScore: 0,
+      maxScore: evalRes.maxScore,
+      hasManual: evalRes.hasManual,
+      violations: violationCount
+    };
+
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json();
+      if (result.status === 'success') {
+        localStorage.removeItem(STORAGE);
+        lockStudentForm();
+        document.getElementById('topActions').style.display = 'none';
+        document.getElementById('statusBanner').style.display = 'block';
+        showModal('<div style="font-size:48px">✅</div><h3>Berhasil Dikirim!</h3><p>Jawaban SAS Bahasa Inggris sudah masuk ke database LMS.</p><button class="btn-main" onclick="closeModal()">Selesai</button>');
+      } else {
+        showModal('<div style="font-size:44px">⚠️</div><h3>Gagal Mengirim</h3><p>' + (result.message || 'Terjadi kesalahan pada server.') + '</p><button class="btn-light" onclick="closeModal()">Tutup</button>');
+      }
+    } catch (e) {
+      showModal('<div style="font-size:44px">⚠️</div><h3>Koneksi Terputus</h3><p>Silakan coba kirim kembali.</p><button class="btn-light" onclick="closeModal()">Tutup</button>');
+    }
+  };
+}
+
+function lockStudentForm() {
+  formLocked = true;
+  document.querySelectorAll('#sumatifForm input, #sumatifForm textarea, #sumatifForm select').forEach(el => {
+    el.disabled = true;
+  });
+  document.querySelectorAll('.circle-opt').forEach(el => el.classList.add('disabled-opt'));
+}
+
+// ---------------- 5. MODE BACA & PENILAIAN GURU VIA LMS ----------------
+function injectManualScoreInputs(allowEdit) {
+  document.querySelectorAll('.question-card[data-scoring="manual"]').forEach(card => {
+    const qnum = card.dataset.qnum;
+    const maxW = Number(card.dataset.weight || 1);
+    const tp = card.dataset.tp || 'TP';
+    const type = card.dataset.type || 'Uraian';
+    if (document.getElementById('manualBox_' + qnum)) return;
+
+    const row = document.createElement('div');
+    row.className = 'grading-row show';
+    row.id = 'manualBox_' + qnum;
+    row.innerHTML =
+      '<span style="font-size:13px;font-weight:900;color:#92400e">Skor Guru (Soal ' + qnum + ' • ' + type + ' • ' + tp + '):</span>' +
+      '<input type="number" id="manual_s' + qnum + '" min="0" max="' + maxW + '" step="1" placeholder="0-' + maxW + '"' + (allowEdit ? '' : ' disabled') + '>' +
+      '<span style="font-size:12px;color:var(--muted);font-weight:700">Maks: ' + maxW + ' Poin</span>';
+
+    card.appendChild(row);
+    const inp = document.getElementById('manual_s' + qnum);
+    if (inp && allowEdit) {
+      inp.addEventListener('input', () => {
+        const res = evaluateSumatif({}, true);
+        renderTpRecap(res);
+      });
+    }
+  });
+}
+
+async function loadLMSSubmissionView() {
+  document.getElementById('topActions').style.display = 'none';
+  document.getElementById('statusBanner').style.display = 'block';
+  showModal('<div class="spinner"></div><h3>Memuat Data Sumatif dari LMS...</h3>');
+
+  try {
+    const url = ENDPOINT + '?action=getSumatifSubmission&submissionId=' + encodeURIComponent(submissionId) + '&subject=' + encodeURIComponent(SUBJECT);
+    const res = await fetch(url);
+    const json = await res.json();
+
+    if (json.status !== 'success' || !json.data) {
+      return showModal('<div style="font-size:44px">❌</div><h3>Data Tidak Ditemukan</h3><p>' + (json.message || 'Submisi tidak ditemukan.') + '</p><button class="btn-light" onclick="closeModal()">Tutup</button>');
+    }
+
+    loadedSubData = json.data;
+    document.getElementById('inNisn').value = loadedSubData.nisn || '';
+    document.getElementById('inNama').value = loadedSubData.nama || '';
+    document.getElementById('inKelas').value = loadedSubData.kelas || '';
+    document.getElementById('inAbsen').value = loadedSubData.absen || '';
+    document.getElementById('inTanggal').value = loadedSubData.tanggal || '';
+    formatTanggalDisplay(loadedSubData.tanggal || '');
+
+    const nisnFb = document.getElementById('nisnStatus');
+    nisnFb.className = 'nisn-feedback nisn-ok';
+    nisnFb.textContent = '✅ Terverifikasi: ' + (loadedSubData.nama || loadedSubData.nisn);
+
+    try {
+      applyAnswersToForm(JSON.parse(loadedSubData.answersJson || '{}'));
+    } catch (e) {}
+
+    lockStudentForm();
+    closeModal();
+
+    const panel = document.getElementById('gradePanel');
+    panel.classList.add('show');
+
+    if (viewMode === 'guru') {
+      document.querySelectorAll('.teacher-rubric').forEach(el => el.classList.add('show'));
+    }
+
+    const manualMap = {};
+    try {
+      const items = JSON.parse(loadedSubData.itemScoresJson || '[]');
+      items.forEach(it => {
+        if (it.scoring === 'manual' && it.status !== 'Belum Dinilai') {
+          manualMap[it.qnum] = it.earned;
+        }
+      });
+    } catch (e) {}
+
+    const canTeacherEdit = (viewMode === 'guru') && (loadedSubData.gradeStatus !== 'Sudah Dinilai');
+    injectManualScoreInputs(canTeacherEdit);
+
+    Object.keys(manualMap).forEach(qnum => {
+      const inp = document.getElementById('manual_s' + qnum);
+      if (inp) inp.value = manualMap[qnum];
+    });
+
+    const noteEl = document.getElementById('teacherNote');
+    noteEl.value = loadedSubData.feedback || '';
+
+    const evalRes = evaluateSumatif(manualMap, true);
+    renderTpRecap(evalRes);
+
+    const stEl = document.getElementById('teacherStatus');
+    const actEl = document.getElementById('teacherActions');
+
+    if (viewMode === 'guru') {
+      if (loadedSubData.gradeStatus === 'Sudah Dinilai') {
+        noteEl.disabled = true;
+        actEl.style.display = 'none';
+        stEl.innerHTML = '🔒 <b>Penilaian Sudah Dikunci.</b> Nilai akhir: <b>' + loadedSubData.finalScore + '</b> (' + loadedSubData.statusKktp + ').';
+      } else {
+        noteEl.disabled = false;
+        actEl.style.display = 'flex';
+        stEl.innerHTML = '📝 <b>Mode Penilaian Guru Aktif.</b> Soal No. 1–28 sudah dikoreksi otomatis; silakan beri skor soal Isian Singkat (No. 29–36) &amp; Uraian (No. 37–40) berpedoman kotak rambu kunci, lalu klik <b>Simpan &amp; Kunci Nilai Sumatif</b>.';
+        document.getElementById('btnRecalculate').onclick = () => {
+          renderTpRecap(evaluateSumatif({}, true));
+        };
+        document.getElementById('btnSaveGrade').onclick = saveFinalTeacherGrade;
+      }
+    } else {
+      noteEl.disabled = true;
+      actEl.style.display = 'none';
+      if (loadedSubData.gradeStatus === 'Sudah Dinilai') {
+        stEl.innerHTML = '🏆 <b>Hasil Penilaian Guru Telah Ditetapkan.</b> Status: <b>' + loadedSubData.statusKktp + '</b>. Perhatikan grafik capaian per TP di bawah untuk mengetahui kekuatan dan bagian yang perlu ditingkatkan.';
+      } else {
+        stEl.innerHTML = '⏳ <b>Menunggu Validasi Isian &amp; Uraian dari Guru.</b> Skor objektif (No. 1–28) sudah tampil sementara pada grafik &amp; tabel di bawah.';
+      }
+    }
+  } catch (e) {
+    showModal('<div style="font-size:44px">⚠️</div><h3>Gagal Memuat Data</h3><p>Periksa koneksi ke server LMS.</p><button class="btn-light" onclick="closeModal()">Tutup</button>');
+  }
+}
+
+async function saveFinalTeacherGrade() {
+  const emptyInputs = [...document.querySelectorAll('.grading-row input[type="number"]')]
+    .filter(inp => inp.value.trim() === '');
+  if (emptyInputs.length > 0) {
+    if (!confirm('Masih ada ' + emptyInputs.length + ' butir soal Isian/Uraian yang skornya kosong (akan dihitung 0). Lanjutkan simpan & kunci nilai?')) {
+      emptyInputs[0].focus();
+      return;
+    }
+    emptyInputs.forEach(inp => { inp.value = '0'; });
+  }
+
+  const evalRes = evaluateSumatif({}, true);
+  renderTpRecap(evalRes);
+  const noteVal = document.getElementById('teacherNote').value;
+  const btn = document.getElementById('btnSaveGrade');
+
+  btn.disabled = true;
+  btn.textContent = '⏳ Menyimpan ke Database...';
+
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'saveSumatifGrade',
+        submissionId: SUBMISSION_ID,
+        subject: SUBJECT,
+        kktp: KKTP,
+        autoScore: evalRes.autoScore,
+        manualScore: evalRes.manualScore,
+        maxScore: evalRes.maxScore,
+        finalScore: evalRes.finalScore,
+        itemScoresJson: JSON.stringify(evalRes.itemScores),
+        tpSummaryJson: JSON.stringify(evalRes.tpSummary),
+        feedback: noteVal
+      })
+    });
+    const json = await res.json();
+    if (json.status === 'success') {
+      document.querySelectorAll('.grading-row input').forEach(i => i.disabled = true);
+      document.getElementById('teacherNote').disabled = true;
+      document.getElementById('teacherActions').style.display = 'none';
+      document.getElementById('teacherStatus').innerHTML = '🔒 <b>Penilaian Berhasil Disimpan &amp; Dikunci.</b> Nilai Akhir: <b>' + evalRes.finalScore + '</b> (' + evalRes.statusKktp + ').';
+      showModal('<div style="font-size:48px">🔒</div><h3>Nilai Tersimpan</h3><p>Hasil penilaian sumatif, grafik TP, dan data butir soal sudah diperbarui di database LMS.</p><button class="btn-main" onclick="closeModal()">Selesai</button>');
+    } else {
+      alert('Gagal menyimpan: ' + (json.message || 'Kesalahan server'));
+      btn.disabled = false;
+      btn.textContent = '🔒 Simpan & Kunci Nilai Sumatif';
+    }
+  } catch (e) {
+    alert('Koneksi gagal saat menyimpan nilai.');
+    btn.disabled = false;
+    btn.textContent = '🔒 Simpan & Kunci Nilai Sumatif';
+  }
+}
+
+function showModal(html) {
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modal').style.display = 'grid';
+}
+function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+</script>
+</body>
+</html>
