@@ -1,1 +1,1911 @@
+<!doctype html>
+<!-- MESIN ASESMEN SUMATIF V4.3 (LMS INTEGRATED — NISN, KKTP, GRAFIK TP, ANALISIS BUTIR & KONTROL UKURAN HURUF) -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sumatif Akhir Semester (SAS) Matematika - Kelas IV</title>
+<style>
+:root{
+  --fs-scale:1;
+  --green:#059669;--green2:#047857;--mint:#d1fae5;--mint-soft:#ecfdf5;
+  --ink:#0f172a;--slate:#334155;--muted:#64748b;--line:#e2e8f0;
+  --white:#ffffff;--blue:#0284c7;--blue-soft:#e0f2fe;--blue-dark:#0369a1;
+  --amber:#d97706;--amber-soft:#fef3c7;--red:#dc2626;--red-soft:#fee2e2;
+  --purple:#7c3aed;--purple-soft:#ede9fe;--teal:#0d9488;--teal-soft:#ccfbf1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:linear-gradient(135deg,#ecfdf5,#f0f9ff 55%,#fffbeb);
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);
+  font-size:calc(18.5px * var(--fs-scale));
+  line-height:1.7;overflow-x:hidden;padding-bottom:60px;
+}
+.appbar{
+  position:sticky;top:0;z-index:50;display:flex;gap:10px;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;padding:12px 18px;background:rgba(255,255,255,0.97);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+}
+.brand{font-weight:900;color:var(--green2);font-size:16px}
+.appbar-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.status-banner{
+  display:none;font-size:13.5px;font-weight:800;color:var(--blue-dark);
+  background:var(--blue-soft);padding:8px 14px;border-radius:999px;
+}
 
+/* KONTROL UKURAN HURUF RAMAH ANAK SD */
+.font-ctrl{
+  display:inline-flex;align-items:center;gap:4px;background:#f1f5f9;
+  border:1.5px solid #cbd5e1;border-radius:12px;padding:4px 6px;
+}
+.btn-font{
+  background:#fff;color:var(--ink);border:1px solid #cbd5e1;border-radius:8px;
+  padding:5px 11px;font-size:14px;font-weight:900;line-height:1.1;cursor:pointer;
+}
+.btn-font:hover{background:var(--blue-soft);color:var(--blue-dark);border-color:var(--blue);transform:none;box-shadow:none}
+.font-size-label{
+  font-size:12.5px;font-weight:900;color:var(--slate);min-width:44px;text-align:center;
+  user-select:none;
+}
+
+button{
+  border:0;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;
+  transition:.2s transform,.2s box-shadow;font-family:inherit;font-size:14.5px;
+}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,0.09)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-light{background:#f1f5f9;color:#334155}
+.btn-main{background:var(--green);color:#fff}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-amber{background:var(--amber);color:#fff}
+
+.progress{height:6px;background:var(--mint);position:sticky;top:63px;z-index:49}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--blue));transition:.25s}
+
+.sheet{
+  width:min(1060px,calc(100% - 24px));margin:20px auto;background:var(--white);
+  border-radius:24px;box-shadow:0 12px 35px rgba(15,23,42,0.06);padding:28px;border:1px solid var(--line);
+}
+.hero{display:grid;grid-template-columns:1.7fr .8fr;gap:20px;align-items:stretch}
+.hero-card{background:linear-gradient(135deg,#ecfdf5,#e0f2fe);border-radius:22px;padding:26px;border:1px solid #a7f3d0}
+.badge{display:inline-block;background:var(--blue);color:#fff;padding:6px 14px;border-radius:999px;font-weight:900;font-size:calc(13.5px * var(--fs-scale));margin-bottom:10px}
+h1{font-size:clamp(24px,3.8vw,35px);line-height:1.18;margin:6px 0 10px;font-weight:900}
+h2{margin:0;font-size:calc(21px * var(--fs-scale));font-weight:900}
+p{line-height:1.72;font-size:calc(18.5px * var(--fs-scale));color:var(--slate);margin:0 0 12px}
+
+.mission{
+  background:#fffbeb;border-radius:20px;padding:22px;display:flex;flex-direction:column;
+  justify-content:center;text-align:center;font-size:calc(16.5px * var(--fs-scale));border:2px dashed #f59e0b;
+}
+.mission-icon{font-size:52px;margin-bottom:8px}
+
+.tp-box{
+  background:#fff;border-radius:14px;padding:14px 18px;margin:12px 0;font-size:calc(16px * var(--fs-scale));
+  border:1px solid #cbd5e1;
+}
+.tp-box ul{margin:6px 0 0;padding-left:20px}
+.tp-box li{margin-bottom:5px}
+
+.idgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.field label{display:block;font-size:calc(15px * var(--fs-scale));font-weight:800;color:#334155;margin-bottom:6px}
+input:not([type="radio"]):not([type="checkbox"]),textarea,select{
+  width:100%;font:inherit;border:2px solid #cbd5e1;border-radius:12px;
+  padding:12px 15px;outline:none;background:#fff;font-size:calc(17.5px * var(--fs-scale));font-weight:600;
+}
+input:not([type="radio"]):not([type="checkbox"]):focus,textarea:focus,select:focus{
+  border-color:var(--green);box-shadow:0 0 0 3px rgba(5,150,105,0.15);
+}
+input[readonly]{background:#f1f5f9;color:#1e293b}
+.nisn-feedback{font-size:calc(14px * var(--fs-scale));font-weight:800;margin-top:6px;min-height:20px}
+.nisn-ok{color:var(--green2)}
+.nisn-err{color:var(--red)}
+.nisn-wait{color:var(--blue-dark)}
+
+.section-title{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--mint);padding-bottom:12px;margin-bottom:18px}
+.num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-weight:900;flex:0 0 auto;font-size:19px}
+.tip{background:#fff9d6;border-left:5px solid #f2d73a;padding:14px 18px;border-radius:12px;margin:16px 0;font-size:calc(17px * var(--fs-scale))}
+
+.sub-banner{
+  background:linear-gradient(90deg,#047857,#0284c7);color:#fff;padding:13px 18px;
+  border-radius:14px;font-weight:900;font-size:calc(18px * var(--fs-scale));margin:28px 0 18px;
+}
+.sub-banner:first-of-type{margin-top:8px}
+
+.question-card{background:#f8fafc;border:2px solid #e2e8f0;border-radius:18px;padding:22px;margin-bottom:20px}
+.question-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.q-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.q-number{font-weight:900;color:var(--green2);background:var(--mint);padding:5px 13px;border-radius:8px;font-size:calc(15px * var(--fs-scale))}
+.q-tp{font-weight:800;color:var(--blue-dark);background:var(--blue-soft);padding:5px 11px;border-radius:8px;font-size:calc(14px * var(--fs-scale))}
+.q-weight{font-size:calc(14px * var(--fs-scale));font-weight:800;color:var(--muted);background:#e2e8f0;padding:5px 11px;border-radius:8px}
+
+.stimulus-box{
+  background:#fff;border:2px solid #e2e8f0;border-left:5px solid var(--green);
+  border-radius:12px;padding:16px 18px;margin:10px 0 16px;font-size:calc(18px * var(--fs-scale));
+}
+.svg-wrap{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin:12px 0}
+.svg-wrap svg{max-width:100%;height:auto}
+.stim-caption{font-size:calc(14.5px * var(--fs-scale));color:var(--muted);text-align:center;margin-top:6px;font-style:italic}
+.stim-img{
+  max-width:100%;max-height:380px;object-fit:contain;border-radius:14px;
+  border:2px solid #cbd5e1;display:block;margin:10px auto;background:#fff;
+}
+.stim-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:calc(17px * var(--fs-scale))}
+.stim-table th,.stim-table td{border:1px solid #cbd5e1;padding:10px 14px;text-align:left}
+.stim-table th{background:#ecfdf5;color:var(--green2);font-weight:800}
+
+/* Pecahan Matematika Rapi (Stacked Fraction) */
+.frac{
+  display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;
+  margin:0 3px;line-height:1.05;font-weight:800;font-size:.9em;
+}
+.frac > span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}
+.frac > span:last-child{padding:1px 4px 0}
+
+/* Video Embed Google Drive */
+.video-wrap{
+  position:relative;width:min(640px,100%);margin:10px auto;border-radius:14px;
+  overflow:hidden;border:2px solid #cbd5e1;background:#0f172a;aspect-ratio:16 / 9;
+}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-fallback{
+  margin-top:8px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px;
+  padding:9px 14px;font-size:calc(15.5px * var(--fs-scale));color:var(--slate);
+}
+.video-fallback summary{cursor:pointer;font-weight:800;color:var(--blue-dark)}
+
+/* Options */
+.options-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.option-item{
+  display:flex;align-items:flex-start;gap:12px;background:#fff;border:2px solid #e2e8f0;
+  padding:13px 16px;border-radius:14px;cursor:pointer;font-size:calc(18px * var(--fs-scale));font-weight:600;
+}
+.option-item:hover{border-color:var(--green);background:#f0fdf4}
+.option-item input{width:20px;height:20px;margin-top:5px;flex-shrink:0;accent-color:var(--green)}
+.pgk-hint{font-size:calc(15px * var(--fs-scale));font-weight:800;color:var(--amber);margin-top:10px}
+.auto-fb{font-size:calc(16px * var(--fs-scale))}
+
+/* Matching (MJ) */
+.mj-legend{
+  background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:12px;padding:12px 16px;
+  margin:10px 0;font-size:calc(16.5px * var(--fs-scale));
+}
+.mj-box{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.mj-row{
+  display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:center;
+  background:#fff;border:2px solid #e2e8f0;padding:12px 16px;border-radius:14px;
+}
+.mj-premise{font-weight:700;font-size:calc(18px * var(--fs-scale));color:#1e293b}
+
+/* Teacher Rubric & Grading */
+.teacher-rubric{
+  display:none;margin-top:12px;background:#eef2ff;border-left:5px solid var(--purple);
+  padding:12px 16px;border-radius:10px;font-size:calc(16px * var(--fs-scale));color:#312e81;
+}
+.teacher-rubric.show{display:block}
+.grading-row{
+  display:none;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;
+  background:#fffbeb;padding:12px 16px;border-radius:12px;border:2px dashed #f59e0b;
+}
+.grading-row.show{display:flex}
+.grading-row input[type="number"]{width:125px;text-align:center;font-weight:900;color:var(--green2);background:#fff}
+
+/* Score Card, TP Highlights & Bar Chart */
+.score-card-display{
+  display:none;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:3px solid var(--green);
+  border-radius:20px;padding:18px;text-align:center;margin-top:16px;
+}
+.score-card-display.remedial{background:linear-gradient(135deg,#fef2f2,#fee2e2);border-color:var(--red)}
+.score-big{font-size:50px;font-weight:900;color:var(--green2);line-height:1.1;margin:6px 0}
+.score-card-display.remedial .score-big{color:var(--red)}
+
+.tp-highlights{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.hl-card{border-radius:16px;padding:16px 18px;border:2px solid var(--line)}
+.hl-best{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#10b981}
+.hl-improve{background:linear-gradient(135deg,#fff7ed,#fee2e2);border-color:#f97316}
+.hl-label{font-size:calc(13.5px * var(--fs-scale));font-weight:900;text-transform:uppercase;letter-spacing:.6px;color:var(--slate)}
+.hl-value{font-size:calc(21px * var(--fs-scale));font-weight:900;margin:4px 0;color:var(--ink)}
+.hl-sub{font-size:calc(15px * var(--fs-scale));color:var(--slate);font-weight:600}
+
+.chart-panel{background:#fff;border:2px solid #cbd5e1;border-radius:16px;padding:18px;margin-top:16px}
+.chart-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.chart-legend{display:flex;gap:14px;font-size:calc(14.5px * var(--fs-scale));font-weight:800;color:var(--slate);flex-wrap:wrap}
+.chart-legend .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.tp-chart-list{display:flex;flex-direction:column;gap:16px}
+.tp-bar-row{display:grid;grid-template-columns:210px 1fr 62px;gap:12px;align-items:center}
+.tp-bar-name{font-weight:900;font-size:calc(15.5px * var(--fs-scale));color:var(--ink);line-height:1.3}
+.tp-bar-name small{display:block;font-weight:600;color:var(--muted);font-size:calc(13px * var(--fs-scale))}
+.tp-bar-track{
+  position:relative;height:32px;background:#f1f5f9;border-radius:999px;overflow:visible;border:1px solid #e2e8f0;
+}
+.tp-bar-fill{
+  height:100%;border-radius:999px;display:flex;align-items:center;justify-content:flex-end;
+  padding-right:10px;color:#fff;font-weight:900;font-size:13px;transition:width .4s ease;
+}
+.tp-bar-fill.pass{background:linear-gradient(90deg,#10b981,#059669)}
+.tp-bar-fill.warn{background:linear-gradient(90deg,#f97316,#dc2626)}
+.kktp-line{
+  position:absolute;top:-6px;bottom:-6px;width:2px;background:#0f172a;z-index:3;pointer-events:none;
+}
+.kktp-line-tag{
+  position:absolute;top:-20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;
+  font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px;white-space:nowrap;
+}
+.tp-bar-pct{font-weight:900;font-size:calc(16px * var(--fs-scale));text-align:right}
+
+.recap-box{background:#fff;border:2px solid #cbd5e1;border-radius:16px;padding:16px;margin-top:18px}
+.recap-table{width:100%;border-collapse:collapse;margin-top:10px}
+.recap-table th,.recap-table td{border:1px solid #e2e8f0;padding:10px 12px;font-size:calc(16px * var(--fs-scale));text-align:left}
+.recap-table th{background:var(--mint);color:var(--green2);font-weight:900}
+.pill-tuntas{display:inline-block;background:#dcfce7;color:#15803d;font-weight:900;padding:4px 12px;border-radius:999px;font-size:calc(14px * var(--fs-scale))}
+.pill-belum{display:inline-block;background:#fee2e2;color:#b91c1c;font-weight:900;padding:4px 12px;border-radius:999px;font-size:calc(14px * var(--fs-scale))}
+
+.grade-panel{display:none}
+.grade-panel.show{display:block}
+.teacher-status{
+  background:#fef3c7;border-left:5px solid #f59e0b;padding:12px 16px;
+  border-radius:12px;margin-bottom:16px;font-size:calc(16px * var(--fs-scale));
+}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,0.55);display:none;place-items:center;z-index:100;padding:18px}
+.modal-card{width:min(520px,100%);background:#fff;border-radius:22px;padding:26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+.spinner{width:40px;height:40px;border:5px solid #d1fae5;border-top-color:var(--green);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:780px){
+  .appbar{padding:10px 14px}
+  .hero,.idgrid,.tp-highlights,.mj-row{grid-template-columns:1fr}
+  .tp-bar-row{grid-template-columns:1fr}
+  .tp-bar-pct{text-align:left}
+  .sheet{padding:18px}
+  .actions button{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="appbar">
+  <div class="brand">📐 ASESMEN SUMATIF • MATEMATIKA KELAS IV</div>
+  <div class="appbar-right">
+    <div class="font-ctrl" role="group" aria-label="Pengaturan Ukuran Huruf">
+      <button type="button" class="btn-font" id="fontDecBtn" title="Perkecil Huruf">A−</button>
+      <span class="font-size-label" id="fontSizeLabel">14 pt</span>
+      <button type="button" class="btn-font" id="fontIncBtn" title="Perbesar Huruf">A+</button>
+    </div>
+    <div class="top-actions" id="topActions">
+      <button type="button" class="btn-light" id="saveDraftBtn">💾 Simpan Draf</button>
+      <button type="button" class="btn-main" id="submitBtn">📤 Kirim Jawaban</button>
+    </div>
+    <div class="status-banner" id="statusBanner">✅ Jawaban Sumatif Tersimpan di LMS</div>
+  </div>
+</div>
+<div class="progress"><i id="progressBar"></i></div>
+
+<form id="sumatifForm" onsubmit="return false;">
+  <!-- 1. IDENTITAS SISWA (VERIFIKASI NISN OTOMATIS) -->
+  <section class="sheet">
+    <div class="hero">
+      <div class="hero-card">
+        <span class="badge">SUMATIF AKHIR SEMESTER (SAS) • BAB 1 – 3</span>
+        <h1 id="examTitleDisplay">Sumatif Akhir Semester (SAS) Matematika</h1>
+        <p><b>Mata Pelajaran:</b> <span id="subjectDisplay">Matematika</span> • <b>Kelas:</b> IV • <b>KKTP:</b> <span id="kktpDisplay">70</span></p>
+
+        <div class="tp-box">
+          <b>Tujuan Pembelajaran (TP):</b>
+          <ul>
+            <li><b>TP1 (Bab 1 – Bilangan Cacah sampai 10.000):</b> Membaca, menuliskan, menentukan nilai tempat, membandingkan, mengurutkan, menyusun, dan menguraikan bilangan cacah sampai 10.000.</li>
+            <li><b>TP2 (Bab 1 – Operasi Hitung, Kelipatan &amp; Faktor):</b> Menentukan hasil penjumlahan &amp; pengurangan sampai 1.000, perkalian &amp; pembagian sampai 100, serta menyelesaikan masalah kelipatan dan faktor.</li>
+            <li><b>TP3 (Bab 2 – Pecahan):</b> Mengenal lambang pecahan serta membandingkan dan mengurutkan dua pecahan (pembilang satu maupun penyebut sama) dalam kehidupan sehari-hari.</li>
+            <li><b>TP4 (Bab 3 – Pola Gambar &amp; Pola Bilangan):</b> Menemukan dan membuat pola gambar membesar dan mengecil serta pola bilangan membesar dan mengecil.</li>
+          </ul>
+        </div>
+
+        <div class="score-card-display" id="scoreCardDisplay">
+          <div style="font-size:13.5px;font-weight:900;text-transform:uppercase;letter-spacing:1px">Nilai Akhir Sumatif</div>
+          <div class="score-big" id="finalScoreBig">0</div>
+          <div id="kktpBadgeText" style="font-weight:800;font-size:16px"></div>
+        </div>
+
+        <div class="idgrid">
+          <div class="field">
+            <label>NISN Siswa <span style="color:var(--red)">*</span></label>
+            <input type="text" id="inNisn" name="nisn" inputmode="numeric" placeholder="Ketik NISN lalu cocokkan..." required autocomplete="off">
+            <div class="nisn-feedback nisn-wait" id="nisnStatus">⏳ Memuat data siswa dari database sekolah...</div>
+          </div>
+
+          <div class="field">
+            <label>Hari / Tanggal <span style="color:var(--red)">*</span></label>
+            <input type="date" id="inTanggal" name="tanggal" required>
+            <div class="nisn-feedback" id="tanggalFormatted" style="color:var(--muted)"></div>
+          </div>
+
+          <div class="field">
+            <label>Nama Lengkap Siswa (Otomatis dari NISN)</label>
+            <input type="text" id="inNama" name="nama" placeholder="Terisi otomatis setelah NISN cocok" readonly required>
+          </div>
+
+          <div class="field">
+            <label>Kelas / Rombel (Otomatis dari NISN) &amp; No. Absen (Opsional)</label>
+            <div style="display:grid;grid-template-columns:1.3fr .7fr;gap:8px;">
+              <input type="text" id="inKelas" name="kelas" placeholder="Kelas / Rombel" readonly>
+              <input type="number" id="inAbsen" name="absen" placeholder="No. Absen">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mission">
+        <div class="mission-icon">🧮🍕📊</div>
+        <b>🛡️ Mode Asesmen Aktif</b>
+        <p style="margin-top:8px;">Masukkan <b>NISN</b> yang terdaftar agar identitas terverifikasi otomatis. Kamu bisa menekan tombol <b>A−</b> atau <b>A+</b> di atas untuk menyesuaikan ukuran huruf agar nyaman dibaca!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PETUNJUK & KOMPOSISI PENILAIAN -->
+  <section class="sheet">
+    <div class="section-title"><div class="num">2</div><h2>📋 Petunjuk &amp; Komposisi Penilaian (40 Butir Soal)</h2></div>
+    <div class="tip">
+      <b>Kriteria Ketercapaian Tujuan Pembelajaran (KKTP):</b> Nilai minimal tuntas adalah <b><span id="kktpTip">70</span></b>.<br>
+      Total Skor Maksimal: <b>56 Poin</b> (10 soal &amp; 14 poin per TP). Rumus: <code>(Skor Perolehan / 56) × 100</code>. Khusus <b>PG Kompleks (No. 9–16)</b> berlaku <b>skor parsial</b> (pilih tepat 2 jawaban).
+    </div>
+    <div style="overflow-x:auto">
+      <table class="recap-table">
+        <thead>
+          <tr><th>Bagian / Jenis Soal</th><th>Butir Soal</th><th>Bobot / Butir</th><th>Skor Maks.</th><th>Sistem Penilaian</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A. Pilihan Ganda (PG)</td><td>No. 1 – 8 (8 soal)</td><td>1 Poin</td><td>8 Poin</td><td>Otomatis sesuai kunci</td></tr>
+          <tr><td>B. Pilihan Ganda Kompleks (PGK)</td><td>No. 9 – 16 (8 soal)</td><td>2 Poin</td><td>16 Poin</td><td>Otomatis (<b>Skor Parsial</b>: benar 2 = 2, benar 1 = 1)</td></tr>
+          <tr><td>C. Benar / Salah (B / S)</td><td>No. 17 – 24 (8 soal)</td><td>1 Poin</td><td>8 Poin</td><td>Otomatis sesuai kunci</td></tr>
+          <tr><td>D. Menjodohkan (MJ)</td><td>No. 25 – 28 (4 soal)</td><td>2 Poin</td><td>8 Poin</td><td>Otomatis (3 pasangan benar semua = 2 poin)</td></tr>
+          <tr><td>E. Isian Singkat</td><td>No. 29 – 36 (8 soal)</td><td>1 Poin</td><td>8 Poin</td><td>Validasi Guru di LMS</td></tr>
+          <tr><td>F. Uraian</td><td>No. 37 – 40 (4 soal)</td><td>2 Poin</td><td>8 Poin</td><td>Validasi Guru di LMS</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. LEMBAR SOAL (40 BUTIR DIRENDER LENGKAP KE DOM) -->
+  <section class="sheet">
+    <div class="section-title"><div class="num">3</div><h2>✍️ Butir Soal Asesmen Sumatif (No. 1 – 40)</h2></div>
+    <div id="questionsContainer"></div>
+
+    <div class="actions">
+      <button type="button" class="btn-light" id="saveDraftBtn2">💾 Simpan Draf</button>
+      <button type="button" class="btn-main" id="submitBtn2">📤 Kirim Jawaban Sumatif</button>
+    </div>
+  </section>
+</form>
+
+<!-- 4. PANEL REKAP, GRAFIK TP & PENILAIAN GURU DI LMS -->
+<section class="sheet grade-panel" id="gradePanel">
+  <div class="section-title"><div class="num" style="background:var(--purple)">★</div><h2>Rekapitulasi, Grafik TP &amp; Validasi Guru (LMS)</h2></div>
+  <div class="teacher-status" id="teacherStatus">⏳ Memuat status penilaian sumatif...</div>
+
+  <div class="tp-highlights">
+    <div class="hl-card hl-best">
+      <div class="hl-label">🏆 Capaian TP Terbaik</div>
+      <div class="hl-value" id="hlBestTitle">-</div>
+      <div class="hl-sub" id="hlBestSub">-</div>
+    </div>
+    <div class="hl-card hl-improve">
+      <div class="hl-label">🎯 Fokus Peningkatan TP</div>
+      <div class="hl-value" id="hlImproveTitle">-</div>
+      <div class="hl-sub" id="hlImproveSub">-</div>
+    </div>
+  </div>
+
+  <div class="chart-panel">
+    <div class="chart-header">
+      <h3 style="margin:0;color:var(--ink)">📈 Grafik Capaian Nilai per Tujuan Pembelajaran (TP1 – TP4)</h3>
+      <div class="chart-legend">
+        <span><i class="dot" style="background:#059669"></i>Tuntas (&ge; KKTP <span class="kktpLbl">70</span>%)</span>
+        <span><i class="dot" style="background:#ef4444"></i>Perlu Peningkatan (&lt; <span class="kktpLbl">70</span>%)</span>
+      </div>
+    </div>
+    <div class="tp-chart-list" id="tpChartList"></div>
+  </div>
+
+  <div class="recap-box" id="recapBox">
+    <h3 style="margin:0;font-size:calc(18px * var(--fs-scale));color:var(--green2)">📊 Data Ketercapaian Tujuan Pembelajaran (TP) &amp; KKTP</h3>
+    <div style="overflow-x:auto">
+      <table class="recap-table">
+        <thead>
+          <tr><th>Kode TP</th><th>Fokus Tujuan Pembelajaran</th><th>Skor Perolehan</th><th>Capaian (%)</th><th>Ketercapaian TP</th></tr>
+        </thead>
+        <tbody id="tpRecapBody"></tbody>
+        <tfoot>
+          <tr style="font-weight:900;background:#f8fafc">
+            <td colspan="2">Total Skor &amp; Nilai Akhir</td>
+            <td id="totalSkorCell">-</td>
+            <td id="nilaiAkhirCell" colspan="2">-</td>
+          </tr>
+          <tr style="font-weight:900;background:#f8fafc">
+            <td colspan="2">Status Ketuntasan KKTP (<span class="kktpLbl">70</span>)</td>
+            <td id="statusKktpCell" colspan="3">-</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="field" style="margin-top:16px;">
+    <label>Catatan / Umpan Balik Guru</label>
+    <textarea id="teacherNote" rows="3" placeholder="Tuliskan umpan balik, apresiasi, atau arahan penguatan TP untuk siswa..."></textarea>
+  </div>
+
+  <div class="actions" id="teacherActions">
+    <button type="button" class="btn-blue" id="btnRecalculate">🔄 Hitung Ulang Rekap &amp; Grafik</button>
+    <button type="button" class="btn-main" id="btnSaveGrade">🔒 Simpan &amp; Kunci Nilai Sumatif</button>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-card" id="modalBody"></div></div>
+
+<script>
+// =========================================================================
+// KONFIGURASI ASESMEN SUMATIF V4.3 (LMS SDN 1 SUKAHAJI)
+// =========================================================================
+const ENDPOINT   = 'https://script.google.com/macros/s/AKfycby5rj16xD-15Q1s0UxtK-h8AZEwbvAt5bsdGtsBuhkP-urB5SJzKlk8usPaNkdwcoqS/exec';
+const SUBJECT    = 'Matematika';
+const SUMATIF_ID = 'SAS-Matematika-kls4';
+const EXAM_TITLE = 'Sumatif Akhir Semester (SAS) Matematika';
+const KKTP       = 70;
+const STORAGE    = 'sumatif_v43_' + SUMATIF_ID;
+const ASSET_BASE = 'https://iwansutiawan9-tech.github.io/lkpd-digital-kelas-4/asset/';
+
+const TP_META = {
+  TP1: { title: 'Bilangan Cacah sampai 10.000', desc: 'Membaca, menuliskan, nilai tempat, membandingkan, mengurutkan & menguraikan.' },
+  TP2: { title: 'Operasi Hitung, Kelipatan & Faktor', desc: 'Penjumlahan, pengurangan, perkalian, pembagian, kelipatan & faktor bilangan.' },
+  TP3: { title: 'Pecahan', desc: 'Mengenal lambang pecahan, membandingkan & mengurutkan pecahan.' },
+  TP4: { title: 'Pola Gambar & Pola Bilangan', desc: 'Menemukan dan membuat pola gambar serta pola bilangan membesar dan mengecil.' }
+};
+
+// ---------------- FITUR PENGATURAN UKURAN HURUF (DEFAULT 14 PT) ----------------
+const FONT_LEVELS = [
+  { label: '12 pt', scale: 0.86 },
+  { label: '14 pt', scale: 1.00 },
+  { label: '16 pt', scale: 1.14 },
+  { label: '18 pt', scale: 1.28 },
+  { label: '20 pt', scale: 1.42 }
+];
+let currentFontIdx = 1; // Default 14 pt (nyaman untuk anak SD)
+
+function applyFontLevel(idx) {
+  currentFontIdx = Math.max(0, Math.min(FONT_LEVELS.length - 1, idx));
+  const cfg = FONT_LEVELS[currentFontIdx];
+  document.documentElement.style.setProperty('--fs-scale', cfg.scale);
+  const lbl = document.getElementById('fontSizeLabel');
+  if (lbl) lbl.textContent = cfg.label;
+  const dec = document.getElementById('fontDecBtn');
+  const inc = document.getElementById('fontIncBtn');
+  if (dec) dec.disabled = (currentFontIdx === 0);
+  if (inc) inc.disabled = (currentFontIdx === FONT_LEVELS.length - 1);
+  try { localStorage.setItem('sumatif_font_level', String(currentFontIdx)); } catch (e) {}
+}
+
+// ---------------- HELPER PECAHAN, GAMBAR, VIDEO & SVG MATEMATIKA ----------------
+function fr(a, b) {
+  return `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+}
+
+function imgTag(file, alt) {
+  return `<img src="${ASSET_BASE}${file}" onerror="this.onerror=null;this.src='../../../asset/${file}';" class="stim-img" alt="${alt}">`;
+}
+
+function driveVideo(fileId, title, fallbackText) {
+  return `<div class="video-wrap">
+      <iframe src="https://drive.google.com/file/d/${fileId}/preview" allow="autoplay; fullscreen" allowfullscreen title="${title}"></iframe>
+    </div>
+    <details class="video-fallback">
+      <summary>📄 Video lambat dimuat? Klik untuk membaca ringkasan isi video</summary>
+      <div style="margin-top:6px">${fallbackText}</div>
+    </details>`;
+}
+
+// SVG Soal 7: Susunan Pot Tanaman (2, 4, 6, 8 pot)
+function svgPotTanaman() {
+  const rows = [2, 4, 6, 8];
+  let out = `<svg viewBox="0 0 560 220" width="530" role="img" aria-label="Pola Susunan Pot Tanaman 2, 4, 6, 8">
+    <rect width="560" height="220" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>`;
+  rows.forEach((cnt, rIdx) => {
+    const y = 34 + rIdx * 46;
+    out += `<text x="18" y="${y + 16}" font-size="13.5" font-weight="800" fill="#065f46" font-family="sans-serif">Baris ke-${rIdx + 1} (${cnt} pot)</text>`;
+    for (let i = 0; i < cnt; i++) {
+      const x = 165 + i * 46;
+      out += `<g transform="translate(${x},${y})">
+        <path d="M14 2 C8 -6, 2 -2, 8 4 C4 -4, 16 -8, 16 2 C20 -6, 28 -2, 20 4 Z" fill="#16a34a"/>
+        <polygon points="4,8 28,8 24,26 8,26" fill="#d97706" stroke="#92400e" stroke-width="1.8"/>
+        <rect x="2" y="5" width="28" height="5" rx="2" fill="#b45309"/>
+      </g>`;
+    }
+  });
+  out += `</svg>`;
+  return out;
+}
+
+// SVG Soal 14: 4 Persegi Panjang Arsiran Pecahan (P: 2/6, Q: 5/6, R: 1/6, S: 4/6)
+function svgArsiranPecahan() {
+  const items = [
+    { label: 'Gambar P', shaded: 2, color: '#0284c7' },
+    { label: 'Gambar Q', shaded: 5, color: '#059669' },
+    { label: 'Gambar R', shaded: 1, color: '#d97706' },
+    { label: 'Gambar S', shaded: 4, color: '#7c3aed' }
+  ];
+  let out = `<svg viewBox="0 0 540 210" width="520" role="img" aria-label="Empat Persegi Panjang Arsiran Pecahan">
+    <rect width="540" height="210" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>`;
+  items.forEach((it, r) => {
+    const y = 20 + r * 46;
+    out += `<text x="20" y="${y + 22}" font-size="14" font-weight="800" fill="#1e293b" font-family="sans-serif">${it.label}</text>`;
+    for (let c = 0; c < 6; c++) {
+      const x = 122 + c * 64;
+      const fill = c < it.shaded ? it.color : '#ffffff';
+      out += `<rect x="${x}" y="${y}" width="64" height="32" fill="${fill}" stroke="#334155" stroke-width="2"/>`;
+    }
+  });
+  out += `</svg>`;
+  return out;
+}
+
+// SVG Soal 15: Menara Kartu Segitiga (3, 6, 9, 12 kartu -> 1, 2, 3, 4 segitiga)
+function svgMenaraKartu() {
+  const groups = [
+    { label: 'Susunan 1 (3 kartu)', n: 1, gx: 48 },
+    { label: 'Susunan 2 (6 kartu)', n: 2, gx: 158 },
+    { label: 'Susunan 3 (9 kartu)', n: 3, gx: 288 },
+    { label: 'Susunan 4 (12 kartu)', n: 4, gx: 446 }
+  ];
+  const colors = ['#ef4444', '#0284c7', '#059669', '#d97706'];
+  let out = `<svg viewBox="0 0 600 150" width="570" role="img" aria-label="Pola Susunan Kartu Segitiga 3, 6, 9, 12">
+    <rect width="600" height="150" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-width="2"/>`;
+  groups.forEach((g, idx) => {
+    const tw = 26, th = 34;
+    const totalW = g.n * tw;
+    const startX = g.gx - totalW / 2;
+    const baseY = 98;
+    for (let k = 0; k < g.n; k++) {
+      const x0 = startX + k * tw;
+      out += `<polygon points="${x0},${baseY} ${x0 + tw/2},${baseY - th} ${x0 + tw},${baseY}" fill="none" stroke="${colors[idx]}" stroke-width="4" stroke-linejoin="round"/>`;
+    }
+    out += `<text x="${g.gx}" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155" font-family="sans-serif">${g.label}</text>`;
+  });
+  out += `</svg>`;
+  return out;
+}
+
+// SVG Soal 36: Tumpukan Balok Kayu Pola Mengecil (16, 13, 10, 7 balok)
+function svgBalokKayu() {
+  const counts = [16, 13, 10, 7];
+  let out = `<svg viewBox="0 0 560 195" width="530" role="img" aria-label="Tumpukan Balok Kayu Pola Mengecil 16, 13, 10, 7">
+    <rect width="560" height="195" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>`;
+  counts.forEach((cnt, idx) => {
+    const baseX = 35 + idx * 130;
+    const baseY = 148;
+    const bw = 24, bh = 16;
+    for (let i = 0; i < cnt; i++) {
+      const col = i % 4;
+      const row = Math.floor(i / 4);
+      const x = baseX + col * (bw + 2);
+      const y = baseY - (row + 1) * (bh + 2);
+      out += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1.6"/>`;
+    }
+    out += `<text x="${baseX + 51}" y="168" text-anchor="middle" font-size="12.5" font-weight="900" fill="#92400e" font-family="sans-serif">Susunan ${idx + 1}</text>`;
+    out += `<text x="${baseX + 51}" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#475569" font-family="sans-serif">(${cnt} balok)</text>`;
+  });
+  out += `</svg>`;
+  return out;
+}
+
+// ---------------- BANK 40 BUTIR SOAL MATEMATIKA KELAS IV ----------------
+const QUESTIONS = [
+  // ================= BAGIAN A: PILIHAN GANDA (1-8) =================
+  {
+    banner: 'A. Pilihan Ganda (Nomor 1 – 8) • Pilihlah satu jawaban yang paling tepat!',
+    qnum: 1, tp: 'TP1', type: 'PG', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Stimulus Gambar — Daftar Harga Minimarket (Literasi Finansial):</b>${imgTag('mtk1.PNG', 'Daftar Harga Minimarket')}`,
+    question: 'Cara membaca lambang bilangan harga Roti Isi Cokelat (<b>8.750</b>) yang benar adalah ....',
+    options: [
+      { v: 'A', t: 'A. Delapan ribu tujuh puluh lima' },
+      { v: 'B', t: 'B. Delapan ribu tujuh ratus lima puluh' },
+      { v: 'C', t: 'C. Delapan ratus tujuh puluh lima' },
+      { v: 'D', t: 'D. Delapan ribu lima ratus tujuh puluh' }
+    ]
+  },
+  {
+    qnum: 2, tp: 'TP1', type: 'PG', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Stimulus — Pengumpulan Donasi Bibit Pohon Sekolah:</b><br>Pada papan pencatatan program "Sekolah Hijau", total donasi bibit tanaman hias yang terkumpul tercatat sebanyak <b>6.192</b> bibit.`,
+    question: 'Pada bilangan <b>6.192</b>, angka yang menempati nilai tempat <b>ratusan</b> beserta nilainya adalah ....',
+    options: [
+      { v: 'A', t: 'A. Angka 6, bernilai 6.000' },
+      { v: 'B', t: 'B. Angka 1, bernilai 100' },
+      { v: 'C', t: 'C. Angka 9, bernilai 90' },
+      { v: 'D', t: 'D. Angka 2, bernilai 2' }
+    ]
+  },
+  {
+    qnum: 3, tp: 'TP2', type: 'PG', weight: 1, scoring: 'auto', key: 'A',
+    stimulus: `<b>Stimulus Cerita — Hasil Panen Mangga:</b><br>Kebun mangga Pak Joyo mengalami dampak cuaca ekstrem. Dari hasil panen sebanyak <b>765</b> buah mangga, tercatat <b>179</b> buah mangga busuk dan tidak layak jual.`,
+    question: 'Banyak buah mangga milik Pak Joyo yang masih baik dan tersisa adalah ... buah.',
+    options: [
+      { v: 'A', t: 'A. 586' },
+      { v: 'B', t: 'B. 596' },
+      { v: 'C', t: 'C. 614' },
+      { v: 'D', t: 'D. 686' }
+    ]
+  },
+  {
+    qnum: 4, tp: 'TP2', type: 'PG', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Stimulus Cerita — Berbagi Hadiah Lomba Kebersihan:</b><br>Pak Guru membeli <b>3 pak</b> permen untuk mengapresiasi kelompok piket kelas terbaik. Setiap pak berisi <b>30 permen</b>. Seluruh permen tersebut dibagikan sama rata kepada <b>5 siswa</b>.`,
+    question: 'Banyak permen yang diterima oleh masing-masing siswa adalah ... permen.',
+    options: [
+      { v: 'A', t: 'A. 15' },
+      { v: 'B', t: 'B. 18' },
+      { v: 'C', t: 'C. 20' },
+      { v: 'D', t: 'D. 25' }
+    ]
+  },
+  {
+    qnum: 5, tp: 'TP3', type: 'PG', weight: 1, scoring: 'auto', key: 'C',
+    stimulus: `<b>Stimulus Gambar — Potongan Pizza Keluarga:</b>${imgTag('mtk5.PNG', 'Potongan Pizza A dan Pizza B')}<div class="stim-caption">Ibu memotong pizza A menjadi 8 bagian sama besar (Siti mengambil ${fr(1,8)} bagian) dan pizza B berukuran sama menjadi 4 bagian sama besar (kakak mengambil ${fr(1,4)} bagian).</div>`,
+    question: `Perbandingan dua pecahan berpembilang satu yang tepat antara bagian Siti (${fr(1,8)}) dan bagian kakak (${fr(1,4)}) adalah ....`,
+    options: [
+      { v: 'A', t: `A. ${fr(1,8)} &gt; ${fr(1,4)}` },
+      { v: 'B', t: `B. ${fr(1,8)} = ${fr(1,4)}` },
+      { v: 'C', t: `C. ${fr(1,8)} &lt; ${fr(1,4)}` },
+      { v: 'D', t: `D. ${fr(1,4)} &lt; ${fr(1,8)}` }
+    ]
+  },
+  {
+    qnum: 6, tp: 'TP3', type: 'PG', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Stimulus Tabel — Takaran Minuman Sehat:</b>
+      <table class="stim-table">
+        <thead><tr><th>Bahan Jus Jeruk Alami</th><th>Takaran (Liter)</th></tr></thead>
+        <tbody>
+          <tr><td>Sirup gula</td><td>${fr(2,6)} liter</td></tr>
+          <tr><td>Sari jeruk</td><td>${fr(5,6)} liter</td></tr>
+          <tr><td>Air dingin</td><td>${fr(4,6)} liter</td></tr>
+        </tbody>
+      </table>`,
+    question: 'Urutan bahan dari takaran yang <b>paling sedikit hingga paling banyak</b> adalah ....',
+    options: [
+      { v: 'A', t: `A. ${fr(5,6)}, ${fr(4,6)}, ${fr(2,6)}` },
+      { v: 'B', t: `B. ${fr(2,6)}, ${fr(4,6)}, ${fr(5,6)}` },
+      { v: 'C', t: `C. ${fr(4,6)}, ${fr(2,6)}, ${fr(5,6)}` },
+      { v: 'D', t: `D. ${fr(2,6)}, ${fr(5,6)}, ${fr(4,6)}` }
+    ]
+  },
+  {
+    qnum: 7, tp: 'TP4', type: 'PG', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Stimulus Gambar — Susunan Pot Tanaman Sekolah:</b><div class="svg-wrap">${svgPotTanaman()}</div>`,
+    question: 'Jika pola susunan pot tanaman tersebut dilanjutkan, banyak pot pada <b>baris ke-5</b> adalah ... pot.',
+    options: [
+      { v: 'A', t: 'A. 9' },
+      { v: 'B', t: 'B. 10' },
+      { v: 'C', t: 'C. 12' },
+      { v: 'D', t: 'D. 14' }
+    ]
+  },
+  {
+    qnum: 8, tp: 'TP4', type: 'PG', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Stimulus Video Edukatif — Daur Ulang Ecobrick:</b>
+      ${driveVideo('1yJjbpLvXc8_3XLYDOV12fQoHfmV9rhWs', 'Video Pola Bilangan Daur Ulang Ecobrick', 'Animasi menunjukkan tumpukan botol plastik bekas yang diolah menjadi ecobrick setiap hari: Hari ke-1 tersisa 25 botol, Hari ke-2 tersisa 21 botol, Hari ke-3 tersisa 17 botol, dan Hari ke-4 tersisa 13 botol.')}`,
+    question: 'Pola bilangan pada sisa botol plastik tersebut merupakan pola bilangan mengecil dengan aturan ....',
+    options: [
+      { v: 'A', t: 'A. Dikurangi 3 setiap hari' },
+      { v: 'B', t: 'B. Dikurangi 4 setiap hari' },
+      { v: 'C', t: 'C. Ditambah 4 setiap hari' },
+      { v: 'D', t: 'D. Dikurangi 5 setiap hari' }
+    ]
+  },
+
+  // ================= BAGIAN B: PILIHAN GANDA KOMPLEKS (9-16) =================
+  {
+    banner: 'B. Pilihan Ganda Kompleks (Nomor 9 – 16) • Pilihlah DUA (2) jawaban yang benar! (Skor Parsial)',
+    qnum: 9, tp: 'TP1', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,C',
+    stimulus: `<b>Stimulus Tabel — Harga Buah di Pasar Tradisional:</b>
+      <table class="stim-table">
+        <thead><tr><th>Nama Buah</th><th>Harga</th></tr></thead>
+        <tbody>
+          <tr><td>Manggis (${fr(1,2)} kg)</td><td>Rp7.500</td></tr>
+          <tr><td>Apel (${fr(1,4)} kg)</td><td>Rp6.750</td></tr>
+          <tr><td>Jeruk (${fr(1,2)} kg)</td><td>Rp8.250</td></tr>
+          <tr><td>Pisang (1 sisir)</td><td>Rp5.500</td></tr>
+        </tbody>
+      </table>`,
+    question: 'Manakah <b>dua</b> pernyataan perbandingan harga yang BENAR berdasarkan tabel tersebut? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options: [
+      { v: 'A', t: 'A. Harga apel lebih murah daripada harga manggis (6.750 < 7.500).' },
+      { v: 'B', t: 'B. Harga pisang lebih mahal daripada harga jeruk (5.500 > 8.250).' },
+      { v: 'C', t: 'C. Harga jeruk paling mahal di antara keempat buah tersebut (8.250 > 7.500 > 6.750 > 5.500).' },
+      { v: 'D', t: 'D. Harga manggis lebih murah daripada harga pisang (7.500 < 5.500).' }
+    ]
+  },
+  {
+    qnum: 10, tp: 'TP1', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,B',
+    stimulus: `<b>Stimulus Bacaan — Gerakan Literasi Perpustakaan:</b><br>Perpustakaan sekolah baru saja mendata seluruh koleksi buku cerita dan ensiklopedia anak yang jumlahnya mencapai <b>4.352</b> eksemplar.`,
+    question: 'Manakah <b>dua</b> pernyataan yang BENAR mengenai penguraian bilangan <b>4.352</b>? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options: [
+      { v: 'A', t: 'A. 4.352 = 4.000 + 300 + 50 + 2' },
+      { v: 'B', t: 'B. 4.352 terdiri atas 4 ribuan, 3 ratusan, 5 puluhan, dan 2 satuan' },
+      { v: 'C', t: 'C. 4.352 = 4.000 + 30 + 500 + 2' },
+      { v: 'D', t: 'D. Angka 5 pada bilangan 4.352 menempati nilai tempat ratusan' }
+    ]
+  },
+  {
+    qnum: 11, tp: 'TP2', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,B',
+    stimulus: `<b>Stimulus Grafik Batang — Peserta Lomba Numerasi Tingkat Kecamatan:</b>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 520 220" width="495" role="img" aria-label="Grafik Peserta Lomba Numerasi">
+          <rect width="520" height="220" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="260" y="24" text-anchor="middle" font-size="13.5" font-weight="900" fill="#0f172a" font-family="sans-serif">Jumlah Peserta Lomba Numerasi Tingkat Kecamatan</text>
+          <line x1="65" y1="176" x2="480" y2="176" stroke="#475569" stroke-width="2"/>
+          <line x1="65" y1="142" x2="480" y2="142" stroke="#e2e8f0" stroke-dasharray="4"/>
+          <line x1="65" y1="108" x2="480" y2="108" stroke="#e2e8f0" stroke-dasharray="4"/>
+          <line x1="65" y1="74" x2="480" y2="74" stroke="#e2e8f0" stroke-dasharray="4"/>
+          <line x1="65" y1="40" x2="480" y2="40" stroke="#e2e8f0" stroke-dasharray="4"/>
+          <text x="55" y="180" text-anchor="end" font-size="11.5" fill="#64748b" font-family="sans-serif">0</text>
+          <text x="55" y="146" text-anchor="end" font-size="11.5" fill="#64748b" font-family="sans-serif">100</text>
+          <text x="55" y="112" text-anchor="end" font-size="11.5" fill="#64748b" font-family="sans-serif">200</text>
+          <text x="55" y="78" text-anchor="end" font-size="11.5" fill="#64748b" font-family="sans-serif">300</text>
+          <text x="55" y="44" text-anchor="end" font-size="11.5" fill="#64748b" font-family="sans-serif">400</text>
+          <!-- 0.34px per siswa -->
+          <rect x="105" y="92.7" width="76" height="83.3" rx="7" fill="#0284c7"/>
+          <text x="143" y="85" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1" font-family="sans-serif">245</text>
+          <text x="143" y="196" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155" font-family="sans-serif">SD Maju</text>
+
+          <rect x="232" y="67.9" width="76" height="108.1" rx="7" fill="#059669"/>
+          <text x="270" y="60" text-anchor="middle" font-size="13" font-weight="900" fill="#047857" font-family="sans-serif">318</text>
+          <text x="270" y="196" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155" font-family="sans-serif">SD Harapan</text>
+
+          <rect x="359" y="110.7" width="76" height="65.3" rx="7" fill="#d97706"/>
+          <text x="397" y="103" text-anchor="middle" font-size="13" font-weight="900" fill="#b45309" font-family="sans-serif">192</text>
+          <text x="397" y="196" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155" font-family="sans-serif">SD Bangkit</text>
+        </svg>
+      </div>`,
+    question: 'Berdasarkan data grafik di atas, manakah <b>dua</b> hasil perhitungan yang BENAR? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options: [
+      { v: 'A', t: 'A. Jumlah peserta dari SD Maju dan SD Harapan adalah 563 siswa.' },
+      { v: 'B', t: 'B. Selisih peserta antara SD Harapan dan SD Bangkit adalah 126 siswa.' },
+      { v: 'C', t: 'C. Jumlah peserta dari SD Maju dan SD Bangkit adalah 457 siswa.' },
+      { v: 'D', t: 'D. Selisih peserta antara SD Maju dan SD Bangkit adalah 63 siswa.' }
+    ]
+  },
+  {
+    qnum: 12, tp: 'TP2', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,B',
+    stimulus: `<b>Stimulus Kasus — Penanaman Pohon &amp; Jadwal Perawatan:</b><br>Dalam aksi peduli lingkungan, siswa kelas IV menyiapkan <b>24 bibit pohon</b> yang akan ditanam dalam beberapa baris sama banyak, serta menjadwalkan penyiraman setiap <b>kelipatan 4 hari</b>.`,
+    question: 'Manakah <b>dua</b> pernyataan yang BENAR mengenai faktor dan kelipatan bilangan pada kegiatan tersebut? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options: [
+      { v: 'A', t: 'A. Bilangan 1, 2, 3, 4, 6, 8, 12, dan 24 merupakan seluruh faktor dari 24.' },
+      { v: 'B', t: 'B. Bilangan kelipatan 4 yang lebih dari 7 dan kurang dari 25 adalah 8, 12, 16, 20, dan 24.' },
+      { v: 'C', t: 'C. Bilangan 5 dan 7 merupakan faktor dari 24.' },
+      { v: 'D', t: 'D. Bilangan 14 dan 18 merupakan kelipatan dari 4.' }
+    ]
+  },
+  {
+    qnum: 13, tp: 'TP3', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,B',
+    stimulus: `<b>Stimulus Tabel — Berat Bahan Dapur:</b>
+      <table class="stim-table">
+        <thead><tr><th>Bahan Masakan</th><th>Berat</th></tr></thead>
+        <tbody>
+          <tr><td>Bawang putih</td><td>${fr(1,2)} kg</td></tr>
+          <tr><td>Gula</td><td>${fr(1,4)} kg</td></tr>
+          <tr><td>Garam</td><td>${fr(1,8)} kg</td></tr>
+          <tr><td>Lada</td><td>${fr(1,5)} kg</td></tr>
+        </tbody>
+      </table>`,
+    question: 'Manakah <b>dua</b> pernyataan perbandingan pecahan berpembilang satu yang BENAR berdasarkan data tersebut? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options: [
+      { v: 'A', t: `A. Bawang putih (${fr(1,2)} kg) lebih berat daripada gula (${fr(1,4)} kg).` },
+      { v: 'B', t: `B. Garam (${fr(1,8)} kg) lebih ringan daripada lada (${fr(1,5)} kg).` },
+      { v: 'C', t: `C. Gula (${fr(1,4)} kg) lebih ringan daripada garam (${fr(1,8)} kg).` },
+      { v: 'D', t: `D. Lada (${fr(1,5)} kg) lebih berat daripada bawang putih (${fr(1,2)} kg).` }
+    ]
+  },
+  {
+    qnum: 14, tp: 'TP3', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,B',
+    stimulus: `<b>Stimulus Gambar — Daerah Arsiran Pecahan:</b><div class="svg-wrap">${svgArsiranPecahan()}</div><div class="stim-caption">Empat persegi panjang berukuran sama masing-masing dibagi menjadi 6 bagian sama besar.</div>`,
+    question: 'Manakah <b>dua</b> perbandingan pecahan berpenyebut sama yang TEPAT sesuai ilustrasi tersebut? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options: [
+      { v: 'A', t: `A. ${fr(2,6)} &lt; ${fr(4,6)}` },
+      { v: 'B', t: `B. ${fr(5,6)} &gt; ${fr(1,6)}` },
+      { v: 'C', t: `C. ${fr(1,6)} &gt; ${fr(2,6)}` },
+      { v: 'D', t: `D. ${fr(4,6)} &gt; ${fr(5,6)}` }
+    ]
+  },
+  {
+    qnum: 15, tp: 'TP4', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,B',
+    stimulus: `<b>Stimulus Gambar — Susunan Kartu Segitiga:</b><div class="svg-wrap">${svgMenaraKartu()}</div>`,
+    question: 'Manakah <b>dua</b> pernyataan yang BENAR mengenai pola gambar susunan kartu tersebut? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options: [
+      { v: 'A', t: 'A. Pola tersebut merupakan pola gambar membesar dengan penambahan 3 kartu setiap susunan.' },
+      { v: 'B', t: 'B. Banyak kartu yang dibutuhkan pada Susunan ke-5 adalah 15 kartu.' },
+      { v: 'C', t: 'C. Pola tersebut merupakan pola gambar mengecil karena jumlah kartunya berkurang.' },
+      { v: 'D', t: 'D. Banyak kartu yang dibutuhkan pada Susunan ke-5 adalah 14 kartu.' }
+    ]
+  },
+  {
+    qnum: 16, tp: 'TP4', type: 'PGK', weight: 2, scoring: 'auto', key: 'A,B',
+    stimulus: `<b>Stimulus Tabel — Program Daur Ulang Kertas Sekolah (Sisa Rim Kertas Bekas):</b>
+      <table class="stim-table">
+        <thead><tr><th>Waktu</th><th>Sisa Kertas Belum Didaur Ulang</th></tr></thead>
+        <tbody>
+          <tr><td>Minggu 1</td><td>40 rim</td></tr>
+          <tr><td>Minggu 2</td><td>35 rim</td></tr>
+          <tr><td>Minggu 3</td><td>30 rim</td></tr>
+          <tr><td>Minggu 4</td><td>25 rim</td></tr>
+        </tbody>
+      </table>`,
+    question: 'Manakah <b>dua</b> pernyataan yang BENAR berdasarkan pola bilangan pada tabel tersebut? <i>(Pilihlah dua jawaban yang benar!)</i>',
+    options: [
+      { v: 'A', t: 'A. Barisan bilangan 40, 35, 30, 25 merupakan pola bilangan mengecil dengan pengurangan 5 setiap minggu.' },
+      { v: 'B', t: 'B. Jika pola berlanjut tetap, sisa kertas pada Minggu ke-6 adalah 15 rim.' },
+      { v: 'C', t: 'C. Barisan bilangan tersebut merupakan pola bilangan membesar.' },
+      { v: 'D', t: 'D. Sisa kertas pada Minggu ke-5 adalah 10 rim.' }
+    ]
+  },
+
+  // ================= BAGIAN C: BENAR / SALAH (17-24) =================
+  {
+    banner: 'C. Benar / Salah (Nomor 17 – 24) • Tentukan apakah pernyataan berikut Benar atau Salah!',
+    qnum: 17, tp: 'TP1', type: 'BS', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Stimulus Bacaan — Bank Sampah Desa:</b><br>Pada papan informasi kegiatan bank sampah desa, tertulis jumlah botol plastik yang berhasil dikumpulkan selama satu bulan sebanyak <b>"enam ribu dua"</b> buah.`,
+    question: '<b>Pernyataan:</b> Lambang bilangan yang tepat untuk "enam ribu dua" adalah <b>6.002</b>.'
+  },
+  {
+    qnum: 18, tp: 'TP1', type: 'BS', weight: 1, scoring: 'auto', key: 'S',
+    stimulus: `<b>Stimulus Tabel — Penjualan Koperasi Sekolah:</b>
+      <table class="stim-table">
+        <thead><tr><th>Hari</th><th>Hasil Penjualan</th></tr></thead>
+        <tbody>
+          <tr><td>Senin</td><td>Rp8.450</td></tr>
+          <tr><td>Selasa</td><td>Rp8.540</td></tr>
+        </tbody>
+      </table>`,
+    question: '<b>Pernyataan:</b> Hasil penjualan koperasi pada hari Senin lebih besar daripada hari Selasa (<b>8.450 &gt; 8.540</b>).'
+  },
+  {
+    qnum: 19, tp: 'TP2', type: 'BS', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Stimulus Cerita — Logistik Kerja Bakti:</b><br>Panitia kerja bakti warga menyiapkan <b>8 karton</b> air mineral. Setiap karton berisi <b>24 botol</b> air mineral.`,
+    question: '<b>Pernyataan:</b> Total seluruh air mineral yang disiapkan panitia adalah <b>192 botol</b>.'
+  },
+  {
+    qnum: 20, tp: 'TP2', type: 'BS', weight: 1, scoring: 'auto', key: 'S',
+    stimulus: `<b>Stimulus Cerita — Berbagi Buku Tulis:</b><br>Seorang guru membagikan <b>72 buku tulis</b> secara merata kepada <b>3 kelompok belajar</b> siswa kelas IV.`,
+    question: '<b>Pernyataan:</b> Setiap kelompok belajar menerima <b>26 buku tulis</b>.'
+  },
+  {
+    qnum: 21, tp: 'TP3', type: 'BS', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Stimulus Gambar — Daerah Arsiran Lingkaran:</b>${imgTag('mtk21.PNG', 'Dua Lingkaran Arsiran 1/3 dan 2/3')}`,
+    question: `<b>Pernyataan:</b> Daerah arsiran ${fr(1,3)} lebih kecil daripada daerah arsiran ${fr(2,3)}, sehingga dapat ditulis ${fr(1,3)} &lt; ${fr(2,3)}.`
+  },
+  {
+    qnum: 22, tp: 'TP3', type: 'BS', weight: 1, scoring: 'auto', key: 'S',
+    stimulus: `<b>Stimulus Kasus — Menimbang Bahan Kue:</b><br>Di dapur, ibu memiliki ${fr(1,5)} kg tepung terigu dan ${fr(1,3)} kg tepung beras untuk membuat jajanan tradisional.`,
+    question: `<b>Pernyataan:</b> Tepung terigu (${fr(1,5)} kg) lebih berat dibandingkan tepung beras (${fr(1,3)} kg) karena angka 5 lebih besar daripada angka 3.`
+  },
+  {
+    qnum: 23, tp: 'TP4', type: 'BS', weight: 1, scoring: 'auto', key: 'B',
+    stimulus: `<b>Stimulus Gambar — Susunan Kursi Aula Sekolah:</b>${imgTag('mtk23.PNG', 'Susunan Kursi Aula Sekolah 6, 8, 10, 12')}`,
+    question: '<b>Pernyataan:</b> Susunan kursi di aula sekolah tersebut membentuk pola bilangan membesar dengan penambahan 2 kursi pada setiap baris berikutnya.'
+  },
+  {
+    qnum: 24, tp: 'TP4', type: 'BS', weight: 1, scoring: 'auto', key: 'S',
+    stimulus: `<b>Stimulus Bacaan — Permainan Kartu Angka:</b><br>Dalam permainan matematika di kelas, Rudi menyusun kartu bilangan secara berurutan: <b>50, 44, 38, 32, ....</b>`,
+    question: '<b>Pernyataan:</b> Bilangan selanjutnya setelah angka 32 pada pola bilangan tersebut adalah <b>28</b>.'
+  },
+
+  // ================= BAGIAN D: MENJODOHKAN (25-28) =================
+  {
+    banner: 'D. Menjodohkan (Nomor 25 – 28) • Pasangkan setiap item di sebelah kiri dengan pasangan yang tepat!',
+    qnum: 25, tp: 'TP1', type: 'MJ', weight: 2, scoring: 'auto', key: 'C,A,B',
+    stimulus: '<b>Stimulus — Nama dan Lambang Bilangan:</b> Di toko alat tulis, setiap barang memiliki label harga dalam bentuk lambang bilangan cacah sampai 10.000.',
+    question: 'Jodohkan lambang bilangan berikut dengan nama bilangannya yang tepat!',
+    legend: '<b>A.</b> Sembilan ribu empat puluh lima<br><b>B.</b> Dua ribu seratus empat puluh lima<br><b>C.</b> Dua ribu sembilan ratus tiga',
+    premises: ['1. 2.903', '2. 9.045', '3. 2.145'],
+    choices: [
+      { v: 'A', t: 'A. Sembilan ribu empat puluh lima' },
+      { v: 'B', t: 'B. Dua ribu seratus empat puluh lima' },
+      { v: 'C', t: 'C. Dua ribu sembilan ratus tiga' }
+    ]
+  },
+  {
+    qnum: 26, tp: 'TP2', type: 'MJ', weight: 2, scoring: 'auto', key: 'B,C,A',
+    stimulus: '<b>Stimulus — Tantangan Operasi Hitung:</b> Siswa kelas IV berlatih menghitung pengurangan, perkalian, dan pembagian bilangan cacah.',
+    question: 'Jodohkan operasi hitung berikut dengan hasil perhitungan yang tepat!',
+    legend: '<b>A.</b> 14 &nbsp;|&nbsp; <b>B.</b> 631 &nbsp;|&nbsp; <b>C.</b> 96',
+    premises: ['1. 720 &minus; 89', '2. 32 &times; 3', '3. 70 : 5'],
+    choices: [
+      { v: 'A', t: 'A. 14' },
+      { v: 'B', t: 'B. 631' },
+      { v: 'C', t: 'C. 96' }
+    ]
+  },
+  {
+    qnum: 27, tp: 'TP3', type: 'MJ', weight: 2, scoring: 'auto', key: 'C,A,B',
+    stimulus: '<b>Stimulus — Perbandingan Pecahan:</b> Membandingkan dua pecahan dapat menggunakan tanda lebih besar dari (&gt;), lebih kecil dari (&lt;), atau sama dengan (=).',
+    question: 'Jodohkan pasangan pecahan berikut dengan tanda perbandingan yang tepat!',
+    legend: '<b>A.</b> Lebih kecil dari (&lt;) &nbsp;|&nbsp; <b>B.</b> Sama dengan (=) &nbsp;|&nbsp; <b>C.</b> Lebih besar dari (&gt;)',
+    premises: [
+      `1. ${fr(1,4)} &nbsp;...&nbsp; ${fr(1,5)}`,
+      `2. ${fr(1,10)} &nbsp;...&nbsp; ${fr(1,5)}`,
+      `3. ${fr(3,8)} &nbsp;...&nbsp; ${fr(3,8)}`
+    ],
+    choices: [
+      { v: 'A', t: 'A. Lebih kecil dari (<)' },
+      { v: 'B', t: 'B. Sama dengan (=)' },
+      { v: 'C', t: 'C. Lebih besar dari (>)' }
+    ]
+  },
+  {
+    qnum: 28, tp: 'TP4', type: 'MJ', weight: 2, scoring: 'auto', key: 'B,C,A',
+    stimulus: '<b>Stimulus — Barisan Pola Bilangan:</b> Pola bilangan dapat bersifat membesar (bertambah secara teratur) maupun mengecil (berkurang secara teratur).',
+    question: 'Jodohkan barisan bilangan berikut dengan aturan polanya yang tepat!',
+    legend: '<b>A.</b> Pola bilangan membesar (+5)<br><b>B.</b> Pola bilangan membesar (+3)<br><b>C.</b> Pola bilangan mengecil (&minus;4)',
+    premises: [
+      '1. 4, 7, 10, 13, 16',
+      '2. 30, 26, 22, 18, 14',
+      '3. 5, 10, 15, 20, 25'
+    ],
+    choices: [
+      { v: 'A', t: 'A. Pola bilangan membesar (+5)' },
+      { v: 'B', t: 'B. Pola bilangan membesar (+3)' },
+      { v: 'C', t: 'C. Pola bilangan mengecil (-4)' }
+    ]
+  },
+
+  // ================= BAGIAN E: ISIAN SINGKAT (29-36) =================
+  {
+    banner: 'E. Isian Singkat (Nomor 29 – 36) • Isilah titik-titik di bawah ini dengan jawaban yang singkat dan tepat!',
+    qnum: 29, tp: 'TP1', type: 'Isian', weight: 1, scoring: 'manual',
+    stimulus: `<b>Stimulus — Nilai Tempat Bilangan:</b><br>Pada bilangan <b>9.217</b>, angka 9 menempati nilai tempat ribuan.`,
+    question: 'Nilai tempat angka <b>2</b> pada bilangan <b>9.217</b> adalah ....',
+    rubric: '<b>Kunci Guru (Soal 29):</b> ratusan (Skor 1 jika tepat).'
+  },
+  {
+    qnum: 30, tp: 'TP1', type: 'Isian', weight: 1, scoring: 'manual',
+    stimulus: `<b>Stimulus Bacaan — Bakti Sosial Buku Bacaan:</b><br>Dalam kegiatan bakti sosial literasi, terkumpul buku cerita sebanyak <b>3 ribuan, 5 ratusan, 0 puluhan, dan 4 satuan</b> eksemplar.`,
+    question: 'Lambang bilangan yang terbentuk dari uraian nilai tempat tersebut adalah ....',
+    rubric: '<b>Kunci Guru (Soal 30):</b> 3.504 (atau 3504). Skor 1 jika tepat.'
+  },
+  {
+    qnum: 31, tp: 'TP2', type: 'Isian', weight: 1, scoring: 'manual',
+    stimulus: `<b>Stimulus Cerita — Pedagang Buah Pasar Tradisional:</b><br>Seorang penjual buah mempunyai <b>333</b> buah apel. Seorang pembeli datang membeli <b>129</b> buah apel untuk acara keluarga.`,
+    question: 'Sisa buah apel milik penjual sekarang adalah ... buah.',
+    rubric: '<b>Kunci Guru (Soal 31):</b> 204 (Skor 1 jika tepat).'
+  },
+  {
+    qnum: 32, tp: 'TP2', type: 'Isian', weight: 1, scoring: 'manual',
+    stimulus: `<b>Stimulus Cerita — Lampu Hias Alun-Alun Kota:</b><br>Di alun-alun kota terdapat lampu hias warna merah yang berkedip secara teratur setiap <b>3 menit</b> sekali.`,
+    question: 'Tiga bilangan pertama <b>kelipatan 3</b> yang kurang dari 10 adalah ....',
+    rubric: '<b>Kunci Guru (Soal 32):</b> 3, 6, dan 9 (Skor 1 jika tepat ketiganya).'
+  },
+  {
+    qnum: 33, tp: 'TP3', type: 'Isian', weight: 1, scoring: 'manual',
+    stimulus: `<b>Stimulus Gambar — Potongan Semangka:</b>${imgTag('mtk33.PNG', 'Potongan Semangka 6 Bagian')}<div class="stim-caption">Satu buah semangka utuh dipotong menjadi 6 bagian sama besar. Beni memakan 2 potong semangka tersebut.</div>`,
+    question: 'Bagian semangka yang dimakan Beni jika dinyatakan dalam bentuk lambang pecahan adalah .... <i>(contoh penulisan: 1/2)</i>',
+    rubric: '<b>Kunci Guru (Soal 33):</b> 2/6 (atau pecahan senilai 1/3). Skor 1 jika tepat.'
+  },
+  {
+    qnum: 34, tp: 'TP3', type: 'Isian', weight: 1, scoring: 'manual',
+    stimulus: `<b>Stimulus Bacaan — Minum Susu Sehat:</b><br>Rina meminum ${fr(1,3)} gelas susu, sedangkan adiknya meminum ${fr(1,6)} gelas susu dari gelas yang berukuran sama.`,
+    question: `Tanda perbandingan ("<b>&gt;</b>" atau "<b>&lt;</b>") yang tepat untuk mengisi titik-titik pada ${fr(1,3)} ... ${fr(1,6)} adalah ....`,
+    rubric: '<b>Kunci Guru (Soal 34):</b> > (atau "lebih besar dari"). Skor 1 jika tepat.'
+  },
+  {
+    qnum: 35, tp: 'TP4', type: 'Isian', weight: 1, scoring: 'manual',
+    stimulus: `<b>Stimulus Bacaan — Taman Bunga Sekolah:</b><br>Di taman sekolah, siswa menanam bibit bunga dengan pola jumlah tiap petak: <b>3, 7, 11, 15, ....</b>`,
+    question: 'Bilangan yang tepat untuk mengisi titik-titik pada pola bilangan membesar tersebut adalah ....',
+    rubric: '<b>Kunci Guru (Soal 35):</b> 19 (pola +4). Skor 1 jika tepat.'
+  },
+  {
+    qnum: 36, tp: 'TP4', type: 'Isian', weight: 1, scoring: 'manual',
+    stimulus: `<b>Stimulus Gambar — Tumpukan Balok Kayu:</b><div class="svg-wrap">${svgBalokKayu()}</div>`,
+    question: 'Banyak balok pada susunan berikutnya (<b>susunan ke-5</b>) adalah ... balok.',
+    rubric: '<b>Kunci Guru (Soal 36):</b> 4 (pola mengecil −3). Skor 1 jika tepat.'
+  },
+
+  // ================= BAGIAN F: URAIAN (37-40) =================
+  {
+    banner: 'F. Uraian (Nomor 37 – 40) • Jawablah pertanyaan berikut beserta cara atau alasannya dengan jelas!',
+    qnum: 37, tp: 'TP1', type: 'Uraian', weight: 2, scoring: 'manual',
+    stimulus: `<b>Stimulus Tabel — Harga Makanan Sehat Koperasi Sekolah:</b>
+      <table class="stim-table">
+        <thead><tr><th>Makanan / Minuman Sehat</th><th>Harga</th></tr></thead>
+        <tbody>
+          <tr><td>Susu Kotak</td><td>Rp5.250</td></tr>
+          <tr><td>Roti Gandum</td><td>Rp4.750</td></tr>
+          <tr><td>Salad Buah</td><td>Rp7.500</td></tr>
+          <tr><td>Jus Alpukat</td><td>Rp6.500</td></tr>
+        </tbody>
+      </table>`,
+    question: 'Urutkan harga keempat makanan sehat tersebut dari yang <b>paling murah hingga paling mahal</b>, lalu uraikan bilangan harga <b>Salad Buah (7.500)</b> berdasarkan nilai tempatnya (ribuan, ratusan, puluhan, dan satuan)!',
+    placeholder: 'Urutan harga termurah ke termahal:\n...\nUraian nilai tempat 7.500:\n...',
+    rubric: `<b>Rambu Kunci Guru (Soal 37):</b><br>
+      • Urutan termurah ke termahal: Rp4.750 (Roti Gandum), Rp5.250 (Susu Kotak), Rp6.500 (Jus Alpukat), Rp7.500 (Salad Buah).<br>
+      • Uraian nilai tempat 7.500: 7 ribuan + 5 ratusan + 0 puluhan + 0 satuan (atau 7.000 + 500 + 0 + 0).<br>
+      <i>Rubrik: Skor 2 = urutan tepat &amp; penguraian nilai tempat benar; Skor 1 = hanya satu bagian benar; Skor 0 = kosong/salah.</i>`
+  },
+  {
+    qnum: 38, tp: 'TP2', type: 'Uraian', weight: 2, scoring: 'manual',
+    stimulus: `<b>Stimulus Cerita — Berbagi Mainan dengan Teman:</b><br>Slamet awalnya memiliki <b>111 kelereng</b>. Ia mendapat hadiah <b>36 kelereng</b> dari kakaknya, lalu memberikan <b>54 kelereng</b> kepada Asep agar mereka bisa bermain bersama.`,
+    question: 'Berapakah sisa kelereng Slamet sekarang? Tuliskan langkah pengerjaannya dengan jelas!',
+    placeholder: 'Langkah 1: ...\nLangkah 2: ...\nJadi, sisa kelereng Slamet adalah ...',
+    rubric: `<b>Rambu Kunci Guru (Soal 38):</b><br>
+      • Jumlah setelah mendapat hadiah: 111 + 36 = 147 kelereng.<br>
+      • Sisa setelah diberikan ke Asep: 147 &minus; 54 = 93 kelereng.<br>
+      • Jadi, sisa kelereng Slamet sekarang adalah <b>93 kelereng</b>.<br>
+      <i>Rubrik: Skor 2 = langkah operasi hitung benar &amp; hasil akhir tepat 93; Skor 1 = langkah benar tapi salah hitung akhir, atau hanya menulis hasil tanpa langkah; Skor 0 = kosong/salah.</i>`
+  },
+  {
+    qnum: 39, tp: 'TP3', type: 'Uraian', weight: 2, scoring: 'manual',
+    stimulus: `<b>Stimulus Kasus — Berbagi Kue di Rumah:</b><br>Ibu memotong sebuah bolu kukus menjadi 8 potong sama besar. Ayah memakan ${fr(3,8)} bagian, Ibu memakan ${fr(2,8)} bagian, dan Adik memakan ${fr(1,8)} bagian.`,
+    question: 'Siapakah yang memakan bolu <b>paling banyak</b> dan <b>paling sedikit</b>? Urutkan bagian yang dimakan ketiganya dari yang <b>terbesar hingga terkecil</b>, lalu jelaskan alasanmu!',
+    placeholder: 'Paling banyak: ... | Paling sedikit: ...\nUrutan terbesar ke terkecil: ...\nAlasan: ...',
+    rubric: `<b>Rambu Kunci Guru (Soal 39):</b><br>
+      • Paling banyak: Ayah (3/8); paling sedikit: Adik (1/8).<br>
+      • Urutan terbesar ke terkecil: 3/8, 2/8, 1/8.<br>
+      • Alasan: Karena penyebut ketiga pecahan sama (8), semakin besar pembilangnya maka semakin besar nilai pecahannya (3 &gt; 2 &gt; 1).<br>
+      <i>Rubrik: Skor 2 = jawaban, urutan, dan alasan semuanya tepat; Skor 1 = jawaban/urutan benar tetapi alasan belum tepat/belum ditulis; Skor 0 = kosong/salah.</i>`
+  },
+  {
+    qnum: 40, tp: 'TP4', type: 'Uraian', weight: 2, scoring: 'manual',
+    stimulus: `<b>Stimulus Kasus — Aksi Tanam Pohon Sekolah Hijau:</b><br>Dalam program penghijauan, siswa kelas IV menanam bibit pohon selama 4 hari berturut-turut dengan pola bilangan membesar. Hari ke-1 menanam <b>5 bibit</b>, hari ke-2 menanam <b>9 bibit</b>, hari ke-3 menanam <b>13 bibit</b>, dan hari ke-4 menanam <b>17 bibit</b>.`,
+    question: 'Tentukan <b>aturan pola bilangan</b> tersebut, lalu hitung banyak bibit pohon yang akan ditanam pada <b>hari ke-5</b> dan <b>hari ke-6</b> jika pola terus berlanjut!',
+    placeholder: 'Aturan pola: ...\nHari ke-5: ...\nHari ke-6: ...',
+    rubric: `<b>Rambu Kunci Guru (Soal 40):</b><br>
+      • Aturan pola: Pola bilangan membesar dengan penambahan 4 setiap hari (+4).<br>
+      • Hari ke-5: 17 + 4 = <b>21 bibit pohon</b>.<br>
+      • Hari ke-6: 21 + 4 = <b>25 bibit pohon</b>.<br>
+      <i>Rubrik: Skor 2 = aturan pola benar serta hasil hari ke-5 dan ke-6 tepat; Skor 1 = hanya sebagian benar; Skor 0 = kosong/salah.</i>`
+  }
+];
+
+// ---------------- RENDER SEMUA 40 SOAL KE DOM ----------------
+function renderQuestions() {
+  const container = document.getElementById('questionsContainer');
+  let html = '';
+
+  const typeLabel = {
+    PG: 'Pilihan Ganda',
+    PGK: 'PG Kompleks',
+    BS: 'Benar / Salah',
+    MJ: 'Menjodohkan',
+    Isian: 'Isian Singkat',
+    Uraian: 'Uraian'
+  };
+
+  QUESTIONS.forEach(q => {
+    if (q.banner) {
+      html += `<div class="sub-banner">${q.banner}</div>`;
+    }
+    const keyAttr = q.key ? ` data-key="${q.key}"` : '';
+    const wLabel = q.scoring === 'manual'
+      ? `Maks. Bobot: ${q.weight} Poin`
+      : (q.type === 'PGK' ? `Bobot: ${q.weight} Poin (Parsial)` : `Bobot: ${q.weight} Poin`);
+
+    html += `<div class="question-card" data-qnum="${q.qnum}" data-tp="${q.tp}" data-type="${q.type}" data-weight="${q.weight}" data-scoring="${q.scoring}"${keyAttr}>`;
+    html += `<div class="question-header">
+      <div class="q-meta"><span class="q-number">Soal ${q.qnum} • ${typeLabel[q.type]}</span><span class="q-tp">${q.tp}</span></div>
+      <span class="q-weight">${wLabel}</span>
+    </div>`;
+
+    if (q.stimulus) {
+      html += `<div class="stimulus-box">${q.stimulus}</div>`;
+    }
+
+    if (q.type === 'PG') {
+      html += `<p><b>Pertanyaan:</b> ${q.question}</p><div class="options-list">`;
+      q.options.forEach(o => {
+        html += `<label class="option-item"><input type="radio" name="soal${q.qnum}" value="${o.v}"> <span>${o.t}</span></label>`;
+      });
+      html += `</div><div class="auto-fb" id="fb_soal${q.qnum}" style="display:none;margin-top:8px;font-weight:800"></div>`;
+    } else if (q.type === 'PGK') {
+      html += `<p><b>Pertanyaan:</b> ${q.question}</p><div class="options-list">`;
+      q.options.forEach(o => {
+        html += `<label class="option-item"><input type="checkbox" name="soal${q.qnum}" value="${o.v}"> <span>${o.t}</span></label>`;
+      });
+      html += `</div><div class="pgk-hint" id="hint_soal${q.qnum}">ℹ️ Pilih tepat 2 jawaban.</div>`;
+      html += `<div class="auto-fb" id="fb_soal${q.qnum}" style="display:none;margin-top:8px;font-weight:800"></div>`;
+    } else if (q.type === 'BS') {
+      html += `<p>${q.question}</p><div class="options-list">
+        <label class="option-item"><input type="radio" name="soal${q.qnum}" value="B"> <span>Benar (✓)</span></label>
+        <label class="option-item"><input type="radio" name="soal${q.qnum}" value="S"> <span>Salah (✗)</span></label>
+      </div><div class="auto-fb" id="fb_soal${q.qnum}" style="display:none;margin-top:8px;font-weight:800"></div>`;
+    } else if (q.type === 'MJ') {
+      html += `<p><b>Pertanyaan:</b> ${q.question}</p>`;
+      html += `<div class="mj-legend"><b>Pilihan Pasangan:</b><div>${q.legend}</div></div><div class="mj-box">`;
+      q.premises.forEach(pr => {
+        let opts = '<option value="">-- Pilih Pasangan --</option>';
+        q.choices.forEach(c => { opts += `<option value="${c.v}">${c.t}</option>`; });
+        html += `<div class="mj-row"><div class="mj-premise">${pr}</div><select data-group="soal${q.qnum}">${opts}</select></div>`;
+      });
+      html += `</div><div class="auto-fb" id="fb_soal${q.qnum}" style="display:none;margin-top:8px;font-weight:800"></div>`;
+    } else if (q.type === 'Isian') {
+      html += `<p><b>Pertanyaan:</b> ${q.question}</p>`;
+      html += `<input type="text" name="soal${q.qnum}" placeholder="Ketik jawaban singkatmu di sini...">`;
+      html += `<div class="teacher-rubric">${q.rubric}</div>`;
+    } else if (q.type === 'Uraian') {
+      html += `<p><b>Pertanyaan:</b> ${q.question}</p>`;
+      html += `<textarea name="soal${q.qnum}" rows="4" placeholder="${q.placeholder || 'Tuliskan jawaban lengkapmu di sini...'}"></textarea>`;
+      html += `<div class="teacher-rubric">${q.rubric}</div>`;
+    }
+
+    html += `</div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+// ---------------- STATE & INISIALISASI ----------------
+const urlParams    = new URLSearchParams(window.location.search);
+const viewMode     = (urlParams.get('view') || '').toLowerCase();
+const submissionId = (urlParams.get('submissionId') || '').trim();
+const isReadOnly   = Boolean(submissionId);
+const SUBMISSION_ID = submissionId || ((window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('SUM-' + Date.now()));
+
+let studentDB = [];
+let matchedStudent = null;
+let loadedSubData = null;
+let violationCount = 0;
+let formLocked = false;
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !isReadOnly && !formLocked) violationCount++;
+});
+
+document.addEventListener('DOMContentLoaded', async () => {
+  // Inisialisasi Kontrol Ukuran Huruf (default 14 pt)
+  let savedFont = 1;
+  try {
+    const rawF = localStorage.getItem('sumatif_font_level');
+    if (rawF !== null && !isNaN(Number(rawF))) savedFont = Number(rawF);
+  } catch (e) {}
+  applyFontLevel(savedFont);
+  document.getElementById('fontDecBtn').onclick = () => applyFontLevel(currentFontIdx - 1);
+  document.getElementById('fontIncBtn').onclick = () => applyFontLevel(currentFontIdx + 1);
+
+  renderQuestions();
+
+  document.getElementById('examTitleDisplay').textContent = EXAM_TITLE;
+  document.getElementById('subjectDisplay').textContent = SUBJECT;
+  document.getElementById('kktpDisplay').textContent = KKTP;
+  document.getElementById('kktpTip').textContent = KKTP;
+  document.querySelectorAll('.kktpLbl').forEach(el => el.textContent = KKTP);
+
+  const nisnInput = document.getElementById('inNisn');
+  const tglInput  = document.getElementById('inTanggal');
+
+  nisnInput.addEventListener('input', () => {
+    verifyNisnMatch(nisnInput.value.trim());
+    updateProgress();
+  });
+
+  tglInput.addEventListener('change', () => {
+    formatTanggalDisplay(tglInput.value);
+    updateProgress();
+  });
+
+  // Pembatasan maksimal 2 pilihan untuk soal PG Kompleks (PGK)
+  document.querySelectorAll('.question-card[data-type="PGK"]').forEach(card => {
+    const qnum = card.dataset.qnum;
+    const boxes = card.querySelectorAll('input[type="checkbox"][name="soal' + qnum + '"]');
+    const hint = document.getElementById('hint_soal' + qnum);
+    boxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        const checked = [...boxes].filter(b => b.checked);
+        if (checked.length > 2) {
+          cb.checked = false;
+          if (hint) {
+            hint.style.color = 'var(--red)';
+            hint.textContent = '⚠️ Maksimal hanya boleh memilih 2 jawaban! Hapus satu centang dulu jika ingin mengganti.';
+          }
+        } else if (hint) {
+          hint.style.color = checked.length === 2 ? 'var(--green2)' : 'var(--amber)';
+          hint.textContent = checked.length === 2
+            ? '✅ 2 jawaban sudah dipilih.'
+            : 'ℹ️ Terpilih ' + checked.length + ' dari 2 jawaban.';
+        }
+        updateProgress();
+      });
+    });
+  });
+
+  document.querySelectorAll('#sumatifForm input, #sumatifForm textarea, #sumatifForm select').forEach(el => {
+    el.addEventListener('input', updateProgress);
+    el.addEventListener('change', updateProgress);
+  });
+
+  document.getElementById('saveDraftBtn').onclick = saveDraft;
+  document.getElementById('saveDraftBtn2').onclick = saveDraft;
+  document.getElementById('submitBtn').onclick = confirmSubmitSumatif;
+  document.getElementById('submitBtn2').onclick = confirmSubmitSumatif;
+
+  if (isReadOnly) {
+    await loadLMSSubmissionView();
+  } else {
+    await loadStudentsFromSchoolDB();
+    loadDraft();
+    updateProgress();
+  }
+});
+
+function formatTanggalDisplay(isoDate) {
+  const el = document.getElementById('tanggalFormatted');
+  if (!isoDate) { el.textContent = ''; return; }
+  const parts = isoDate.split('-');
+  if (parts.length !== 3) { el.textContent = isoDate; return; }
+  const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  if (isNaN(d)) { el.textContent = isoDate; return; }
+  el.textContent = d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+// ---------------- 1. PENCOCOKAN NISN ----------------
+async function loadStudentsFromSchoolDB() {
+  const fb = document.getElementById('nisnStatus');
+  fb.className = 'nisn-feedback nisn-wait';
+  fb.textContent = '⏳ Menghubungkan ke database siswa...';
+  try {
+    const res = await fetch(ENDPOINT + '?action=getSumatifStudents');
+    const json = await res.json();
+    if (json.status === 'success' && Array.isArray(json.data)) {
+      studentDB = json.data;
+      fb.className = 'nisn-feedback nisn-wait';
+      fb.textContent = 'ℹ️ Masukkan NISN siswa untuk mencocokkan nama & kelas.';
+      if (document.getElementById('inNisn').value.trim()) {
+        verifyNisnMatch(document.getElementById('inNisn').value.trim());
+      }
+    } else {
+      fb.className = 'nisn-feedback nisn-err';
+      fb.textContent = '⚠️ Gagal memuat database siswa.';
+    }
+  } catch (e) {
+    fb.className = 'nisn-feedback nisn-err';
+    fb.textContent = '⚠️ Koneksi ke database siswa terputus.';
+  }
+}
+
+function verifyNisnMatch(nisnVal) {
+  const fb = document.getElementById('nisnStatus');
+  const namaEl = document.getElementById('inNama');
+  const kelasEl = document.getElementById('inKelas');
+
+  if (!nisnVal) {
+    matchedStudent = null; namaEl.value = ''; kelasEl.value = '';
+    fb.className = 'nisn-feedback nisn-wait';
+    fb.textContent = 'ℹ️ Masukkan NISN siswa untuk mencocokkan nama & kelas.';
+    return false;
+  }
+  if (studentDB.length === 0) {
+    matchedStudent = null; namaEl.value = ''; kelasEl.value = '';
+    fb.className = 'nisn-feedback nisn-err';
+    fb.textContent = '⏳ Data siswa belum siap, tunggu sebentar lalu coba lagi.';
+    return false;
+  }
+
+  const found = studentDB.find(s => String(s.nisn).trim() === nisnVal);
+  if (found) {
+    matchedStudent = found;
+    namaEl.value = found.nama || '';
+    kelasEl.value = found.kelas || found.rombel || '';
+    fb.className = 'nisn-feedback nisn-ok';
+    fb.textContent = '✅ NISN cocok: ' + found.nama + (kelasEl.value ? ' (' + kelasEl.value + ')' : '');
+    return true;
+  } else {
+    matchedStudent = null; namaEl.value = ''; kelasEl.value = '';
+    fb.className = 'nisn-feedback nisn-err';
+    fb.textContent = '❌ NISN tidak ditemukan di database siswa. Wajib cocok dengan NISN terdaftar.';
+    return false;
+  }
+}
+
+// ---------------- 2. PENGUMPULAN, PEMULIHAN & EVALUASI 6 TIPE SOAL ----------------
+function collectAnswers() {
+  const ans = {};
+  document.querySelectorAll('.question-card').forEach(card => {
+    const qnum = card.dataset.qnum;
+    const type = card.dataset.type;
+    if (type === 'PG' || type === 'BS') {
+      const checked = document.querySelector('input[name="soal' + qnum + '"]:checked');
+      ans['soal' + qnum] = checked ? checked.value : '';
+    } else if (type === 'PGK') {
+      const checked = [...document.querySelectorAll('input[name="soal' + qnum + '"]:checked')]
+        .map(el => el.value).sort();
+      ans['soal' + qnum] = checked.join(',');
+    } else if (type === 'MJ') {
+      const sels = [...card.querySelectorAll('select[data-group="soal' + qnum + '"]')];
+      ans['soal' + qnum] = sels.map(s => s.value || '').join(',');
+    } else if (type === 'Isian') {
+      const inp = card.querySelector('input[name="soal' + qnum + '"]');
+      ans['soal' + qnum] = inp ? inp.value : '';
+    } else {
+      const ta = card.querySelector('textarea[name="soal' + qnum + '"]');
+      ans['soal' + qnum] = ta ? ta.value : '';
+    }
+  });
+  return ans;
+}
+
+function applyAnswersToForm(ansObj) {
+  if (!ansObj || typeof ansObj !== 'object') return;
+  document.querySelectorAll('.question-card').forEach(card => {
+    const qnum = card.dataset.qnum;
+    const type = card.dataset.type;
+    const val = ansObj['soal' + qnum];
+    if (val === undefined || val === null) return;
+
+    if (type === 'PG' || type === 'BS') {
+      const radio = document.querySelector('input[name="soal' + qnum + '"][value="' + val + '"]');
+      if (radio) radio.checked = true;
+    } else if (type === 'PGK') {
+      const arr = String(val).split(',').map(s => s.trim()).filter(Boolean);
+      document.querySelectorAll('input[name="soal' + qnum + '"]').forEach(cb => {
+        cb.checked = arr.includes(cb.value);
+      });
+      const hint = document.getElementById('hint_soal' + qnum);
+      if (hint && arr.length > 0) {
+        hint.style.color = arr.length === 2 ? 'var(--green2)' : 'var(--amber)';
+        hint.textContent = arr.length === 2 ? '✅ 2 jawaban dipilih.' : 'ℹ️ Terpilih ' + arr.length + ' dari 2 jawaban.';
+      }
+    } else if (type === 'MJ') {
+      const parts = String(val).split(',');
+      const sels = [...card.querySelectorAll('select[data-group="soal' + qnum + '"]')];
+      sels.forEach((s, idx) => { if (parts[idx] !== undefined) s.value = parts[idx]; });
+    } else if (type === 'Isian') {
+      const inp = card.querySelector('input[name="soal' + qnum + '"]');
+      if (inp) inp.value = val;
+    } else {
+      const ta = card.querySelector('textarea[name="soal' + qnum + '"]');
+      if (ta) ta.value = val;
+    }
+  });
+}
+
+function evaluateSumatif(manualScoresMap = {}, showAutoFeedback = false) {
+  let autoScore = 0;
+  let manualScore = 0;
+  let maxScore = 0;
+  let hasManual = false;
+  const itemScores = [];
+  const tpMap = {};
+
+  document.querySelectorAll('.question-card').forEach(card => {
+    const qnum = Number(card.dataset.qnum);
+    const tp = card.dataset.tp || 'TP';
+    const type = card.dataset.type || 'PG';
+    const weight = Number(card.dataset.weight || 1);
+    const scoring = card.dataset.scoring || 'auto';
+
+    maxScore += weight;
+    if (!tpMap[tp]) {
+      tpMap[tp] = {
+        code: tp,
+        title: (TP_META[tp] && TP_META[tp].title) || tp,
+        earned: 0, max: 0, totalItems: 0, pct: 0, status: 'Perlu Peningkatan'
+      };
+    }
+    tpMap[tp].max += weight;
+    tpMap[tp].totalItems += 1;
+
+    if (scoring === 'auto') {
+      const key = String(card.dataset.key || '').trim();
+      let ansStr = '';
+      let earned = 0;
+      let fbHtml = '';
+
+      if (type === 'PG' || type === 'BS') {
+        const checked = document.querySelector('input[name="soal' + qnum + '"]:checked');
+        ansStr = checked ? String(checked.value) : '';
+        const isRight = (ansStr !== '' && ansStr === key);
+        earned = isRight ? weight : 0;
+        fbHtml = isRight
+          ? '<span style="color:var(--green2)">✅ Benar (+' + earned + '/' + weight + ' Poin)</span>'
+          : '<span style="color:var(--red)">❌ Kurang tepat (+0/' + weight + ' Poin • Kunci: ' + key + ')</span>';
+      } else if (type === 'PGK') {
+        const keyArr = key.split(',').map(s => s.trim()).filter(Boolean).sort();
+        const selArr = [...document.querySelectorAll('input[name="soal' + qnum + '"]:checked')]
+          .map(el => el.value.trim()).sort();
+        ansStr = selArr.join(',');
+        const hits = selArr.filter(v => keyArr.includes(v)).length;
+        const extraPenalty = Math.max(0, selArr.length - keyArr.length);
+        earned = Math.max(0, Math.min(weight, hits - extraPenalty));
+
+        if (earned === weight) {
+          fbHtml = '<span style="color:var(--green2)">✅ Benar Penuh (+' + earned + '/' + weight + ' Poin)</span>';
+        } else if (earned > 0) {
+          fbHtml = '<span style="color:var(--amber)">🟡 Benar Sebagian / Parsial (+' + earned + '/' + weight + ' Poin • Kunci: ' + keyArr.join(', ') + ')</span>';
+        } else {
+          fbHtml = '<span style="color:var(--red)">❌ Kurang tepat (+0/' + weight + ' Poin • Kunci: ' + keyArr.join(', ') + ')</span>';
+        }
+      } else if (type === 'MJ') {
+        const keyArr = key.split(',').map(s => s.trim());
+        const sels = [...card.querySelectorAll('select[data-group="soal' + qnum + '"]')];
+        const selArr = sels.map(s => s.value.trim());
+        ansStr = selArr.join(',');
+        const exactMatch = keyArr.length > 0 && keyArr.every((k, i) => selArr[i] === k);
+        earned = exactMatch ? weight : 0;
+        const keyLabel = keyArr.map((k, i) => (i + 1) + '-' + k).join(', ');
+        fbHtml = exactMatch
+          ? '<span style="color:var(--green2)">✅ Semua Pasangan Benar (+' + earned + '/' + weight + ' Poin)</span>'
+          : '<span style="color:var(--red)">❌ Belum tepat semua (+0/' + weight + ' Poin • Kunci: ' + keyLabel + ')</span>';
+      }
+
+      autoScore += earned;
+      tpMap[tp].earned += earned;
+      const statusItem = earned === weight ? 'Benar' : (earned > 0 ? 'Parsial' : 'Salah');
+      itemScores.push({
+        qnum, tp, type, scoring: 'auto',
+        answer: ansStr, key, earned, max: weight,
+        ratio: weight > 0 ? Number((earned / weight).toFixed(4)) : 0,
+        status: statusItem
+      });
+
+      const fb = document.getElementById('fb_soal' + qnum);
+      if (fb) {
+        fb.style.display = showAutoFeedback ? 'block' : 'none';
+        if (showAutoFeedback) fb.innerHTML = fbHtml;
+      }
+    } else {
+      hasManual = true;
+      let ansText = '';
+      if (type === 'Isian') {
+        const inpAns = card.querySelector('input[name="soal' + qnum + '"]');
+        ansText = inpAns ? inpAns.value.trim() : '';
+      } else {
+        const taAns = card.querySelector('textarea[name="soal' + qnum + '"]');
+        ansText = taAns ? taAns.value.trim() : '';
+      }
+
+      let mVal = manualScoresMap[qnum];
+      const inp = document.getElementById('manual_s' + qnum);
+      let isScored = false;
+
+      if (mVal !== undefined && mVal !== null && mVal !== '') {
+        isScored = true;
+      } else if (inp && inp.value !== '') {
+        mVal = Number(inp.value);
+        isScored = true;
+      }
+
+      const earned = isScored && !isNaN(Number(mVal))
+        ? Math.max(0, Math.min(weight, Number(mVal)))
+        : 0;
+
+      if (inp && isScored) inp.value = earned;
+
+      manualScore += earned;
+      tpMap[tp].earned += earned;
+      const statusItem = !isScored
+        ? 'Belum Dinilai'
+        : (earned === weight ? 'Benar' : (earned > 0 ? 'Parsial' : 'Salah'));
+
+      itemScores.push({
+        qnum, tp, type, scoring: 'manual',
+        answer: ansText, key: 'Rubrik Guru', earned, max: weight,
+        ratio: weight > 0 ? Number((earned / weight).toFixed(4)) : 0,
+        status: statusItem
+      });
+    }
+  });
+
+  Object.keys(tpMap).forEach(tpCode => {
+    const st = tpMap[tpCode];
+    st.pct = st.max > 0 ? Math.round((st.earned / st.max) * 100) : 0;
+    st.status = st.pct >= KKTP ? 'Tuntas' : 'Perlu Peningkatan';
+  });
+
+  const totalEarned = autoScore + manualScore;
+  const finalScore = maxScore > 0 ? Math.round((totalEarned / maxScore) * 100) : 0;
+  const statusKktp = finalScore >= KKTP ? 'Tuntas' : 'Perlu Bimbingan';
+
+  return {
+    autoScore, manualScore, totalEarned, maxScore,
+    finalScore, statusKktp, hasManual, itemScores, tpSummary: tpMap
+  };
+}
+
+// ---------------- 3. RENDER GRAFIK TP, SOROTAN & TABEL KETERCAPAIAN TP ----------------
+function renderTpRecap(evalRes) {
+  const tbody = document.getElementById('tpRecapBody');
+  const chartList = document.getElementById('tpChartList');
+  if (!tbody || !chartList) return;
+
+  tbody.innerHTML = '';
+  chartList.innerHTML = '';
+
+  const tpList = Object.keys(evalRes.tpSummary).map(code => evalRes.tpSummary[code]);
+
+  tpList.forEach((st, idx) => {
+    const isPass = st.pct >= KKTP;
+    const row = document.createElement('div');
+    row.className = 'tp-bar-row';
+    row.innerHTML =
+      '<div class="tp-bar-name">' + st.code + '<small>' + st.title + '</small></div>' +
+      '<div class="tp-bar-track">' +
+        '<div class="kktp-line" style="left:' + KKTP + '%">' +
+          (idx === 0 ? '<span class="kktp-line-tag">KKTP ' + KKTP + '%</span>' : '') +
+        '</div>' +
+        '<div class="tp-bar-fill ' + (isPass ? 'pass' : 'warn') + '" style="width:' + Math.max(st.pct, 4) + '%">' +
+          (st.pct >= 18 ? st.earned + '/' + st.max : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="tp-bar-pct" style="color:' + (isPass ? 'var(--green2)' : 'var(--red)') + '">' + st.pct + '%</div>';
+    chartList.appendChild(row);
+
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><b>' + st.code + '</b></td>' +
+      '<td>' + st.title + '</td>' +
+      '<td>' + st.earned + ' / ' + st.max + ' Poin</td>' +
+      '<td><b>' + st.pct + '%</b></td>' +
+      '<td>' + (isPass
+        ? '<span class="pill-tuntas">✅ Tuntas</span>'
+        : '<span class="pill-belum">⚠️ Perlu Peningkatan</span>') + '</td>';
+    tbody.appendChild(tr);
+  });
+
+  if (tpList.length > 0) {
+    const maxPct = Math.max(...tpList.map(t => t.pct));
+    const minPct = Math.min(...tpList.map(t => t.pct));
+    const bestTps = tpList.filter(t => t.pct === maxPct);
+    const lowTps  = tpList.filter(t => t.pct === minPct);
+    const belowKktp = tpList.filter(t => t.pct < KKTP);
+
+    document.getElementById('hlBestTitle').textContent = bestTps.map(t => t.code).join(', ') + ' (' + maxPct + '%)';
+    document.getElementById('hlBestSub').textContent = bestTps.map(t => t.title).join(' • ');
+
+    if (belowKktp.length > 0) {
+      document.getElementById('hlImproveTitle').textContent = lowTps.map(t => t.code).join(', ') + ' (' + minPct + '%)';
+      document.getElementById('hlImproveSub').textContent =
+        'Belum mencapai KKTP ' + KKTP + '%: ' + belowKktp.map(t => t.code + ' (' + t.pct + '%)').join(', ');
+    } else {
+      document.getElementById('hlImproveTitle').textContent = 'Semua TP Tuntas! 🎉';
+      document.getElementById('hlImproveSub').textContent =
+        'Pengayaan dapat difokuskan pada ' + lowTps.map(t => t.code + ' (' + t.pct + '%)').join(', ');
+    }
+  }
+
+  document.getElementById('totalSkorCell').textContent =
+    evalRes.totalEarned + ' / ' + evalRes.maxScore + ' Poin (Otomatis: ' + evalRes.autoScore + ', Guru: ' + evalRes.manualScore + ')';
+  document.getElementById('nilaiAkhirCell').textContent = 'Nilai Akhir: ' + evalRes.finalScore;
+
+  const tuntas = evalRes.finalScore >= KKTP;
+  document.getElementById('statusKktpCell').innerHTML = tuntas
+    ? '<span style="color:var(--green2)">✅ Tuntas (Memenuhi KKTP ' + KKTP + ')</span>'
+    : '<span style="color:var(--red)">⚠️ Perlu Bimbingan (Di bawah KKTP ' + KKTP + ')</span>';
+
+  const card = document.getElementById('scoreCardDisplay');
+  const big = document.getElementById('finalScoreBig');
+  const badge = document.getElementById('kktpBadgeText');
+  if (card && big && badge) {
+    card.style.display = 'block';
+    big.textContent = evalRes.finalScore;
+    if (tuntas) {
+      card.classList.remove('remedial');
+      badge.innerHTML = '<span style="color:var(--green2)">🎉 Tuntas (Memenuhi KKTP ' + KKTP + ')</span>';
+    } else {
+      card.classList.add('remedial');
+      badge.innerHTML = '<span style="color:var(--red)">📌 Belum Mencapai KKTP (' + KKTP + ')</span>';
+    }
+  }
+}
+
+// ---------------- 4. DRAF, PROGRES & PENGIRIMAN SUMATIF ----------------
+function updateProgress() {
+  const cards = [...document.querySelectorAll('.question-card')];
+  let done = 0;
+  if (matchedStudent) done++;
+  if (document.getElementById('inTanggal').value) done++;
+
+  cards.forEach(card => {
+    const qnum = card.dataset.qnum;
+    const type = card.dataset.type;
+    if (type === 'PG' || type === 'BS') {
+      if (document.querySelector('input[name="soal' + qnum + '"]:checked')) done++;
+    } else if (type === 'PGK') {
+      if (document.querySelectorAll('input[name="soal' + qnum + '"]:checked').length > 0) done++;
+    } else if (type === 'MJ') {
+      const sels = [...card.querySelectorAll('select[data-group="soal' + qnum + '"]')];
+      if (sels.length > 0 && sels.every(s => s.value !== '')) done++;
+    } else if (type === 'Isian') {
+      const inp = card.querySelector('input[name="soal' + qnum + '"]');
+      if (inp && inp.value.trim()) done++;
+    } else {
+      const ta = card.querySelector('textarea[name="soal' + qnum + '"]');
+      if (ta && ta.value.trim()) done++;
+    }
+  });
+  const total = cards.length + 2;
+  document.getElementById('progressBar').style.width = Math.round((done / total) * 100) + '%';
+}
+
+function saveDraft() {
+  const payload = {
+    nisn: document.getElementById('inNisn').value.trim(),
+    tanggal: document.getElementById('inTanggal').value,
+    absen: document.getElementById('inAbsen').value.trim(),
+    answers: collectAnswers()
+  };
+  localStorage.setItem(STORAGE, JSON.stringify(payload));
+  showModal('<div style="font-size:44px">💾</div><h3>Draf Tersimpan</h3><p>Jawaban sementara tersimpan di peramban ini.</p><button class="btn-main" onclick="closeModal()">Lanjutkan</button>');
+}
+
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(STORAGE);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d.nisn) {
+      document.getElementById('inNisn').value = d.nisn;
+      verifyNisnMatch(d.nisn);
+    }
+    if (d.tanggal) {
+      document.getElementById('inTanggal').value = d.tanggal;
+      formatTanggalDisplay(d.tanggal);
+    }
+    if (d.absen) document.getElementById('inAbsen').value = d.absen;
+    if (d.answers) applyAnswersToForm(d.answers);
+  } catch (e) {}
+}
+
+function confirmSubmitSumatif() {
+  const nisnVal = document.getElementById('inNisn').value.trim();
+  const tglVal = document.getElementById('inTanggal').value;
+
+  if (!nisnVal || !verifyNisnMatch(nisnVal)) {
+    return showModal('<div style="font-size:44px">🆔</div><h3>NISN Belum Valid</h3><p>Masukkan NISN yang terdaftar dan cocok dengan database siswa.</p><button class="btn-main" onclick="closeModal()">Periksa NISN</button>');
+  }
+  if (!tglVal) {
+    return showModal('<div style="font-size:44px">📅</div><h3>Tanggal Wajib Diisi</h3><p>Pilih Hari / Tanggal pada form kalender terlebih dahulu.</p><button class="btn-main" onclick="closeModal()">Pilih Tanggal</button>');
+  }
+
+  showModal('<div style="font-size:44px">📤</div><h3>Kirim Jawaban SAS Matematika?</h3><p>Pastikan seluruh 40 soal telah diperiksa. Setelah dikirim, jawaban akan disimpan ke database LMS dan dikunci.</p><button class="btn-light" onclick="closeModal()">Batal</button> <button class="btn-main" id="btnConfirmSend">Ya, Kirim</button>');
+
+  document.getElementById('btnConfirmSend').onclick = async () => {
+    closeModal();
+    showModal('<div class="spinner"></div><h3>Mengirim Jawaban...</h3><p>Menyimpan ke database sumatif mata pelajaran ' + SUBJECT + '.</p>');
+
+    const evalRes = evaluateSumatif({}, false);
+    const payload = {
+      action: 'submitSumatif',
+      submissionId: SUBMISSION_ID,
+      sumatifId: SUMATIF_ID,
+      examTitle: EXAM_TITLE,
+      subject: SUBJECT,
+      kktp: KKTP,
+      nisn: matchedStudent.nisn,
+      nama: matchedStudent.nama,
+      kelas: matchedStudent.kelas || matchedStudent.rombel || '',
+      absen: document.getElementById('inAbsen').value.trim(),
+      tanggal: tglVal,
+      answersJson: JSON.stringify(collectAnswers()),
+      itemScoresJson: JSON.stringify(evalRes.itemScores),
+      tpSummaryJson: JSON.stringify(evalRes.tpSummary),
+      autoScore: evalRes.autoScore,
+      manualScore: 0,
+      maxScore: evalRes.maxScore,
+      hasManual: evalRes.hasManual,
+      violations: violationCount
+    };
+
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json();
+      if (result.status === 'success') {
+        localStorage.removeItem(STORAGE);
+        lockStudentForm();
+        document.getElementById('topActions').style.display = 'none';
+        document.getElementById('statusBanner').style.display = 'block';
+        showModal('<div style="font-size:48px">✅</div><h3>Berhasil Dikirim!</h3><p>Jawaban SAS Matematika sudah masuk ke database LMS.</p><button class="btn-main" onclick="closeModal()">Selesai</button>');
+      } else {
+        showModal('<div style="font-size:44px">⚠️</div><h3>Gagal Mengirim</h3><p>' + (result.message || 'Terjadi kesalahan pada server.') + '</p><button class="btn-light" onclick="closeModal()">Tutup</button>');
+      }
+    } catch (e) {
+      showModal('<div style="font-size:44px">⚠️</div><h3>Koneksi Terputus</h3><p>Silakan coba kirim kembali.</p><button class="btn-light" onclick="closeModal()">Tutup</button>');
+    }
+  };
+}
+
+function lockStudentForm() {
+  formLocked = true;
+  document.querySelectorAll('#sumatifForm input, #sumatifForm textarea, #sumatifForm select').forEach(el => {
+    el.disabled = true;
+  });
+}
+
+// ---------------- 5. MODE BACA & PENILAIAN GURU VIA LMS ----------------
+function injectManualScoreInputs(allowEdit) {
+  document.querySelectorAll('.question-card[data-scoring="manual"]').forEach(card => {
+    const qnum = card.dataset.qnum;
+    const maxW = Number(card.dataset.weight || 1);
+    const tp = card.dataset.tp || 'TP';
+    const type = card.dataset.type || 'Uraian';
+    if (document.getElementById('manualBox_' + qnum)) return;
+
+    const row = document.createElement('div');
+    row.className = 'grading-row show';
+    row.id = 'manualBox_' + qnum;
+    row.innerHTML =
+      '<span style="font-size:calc(15px * var(--fs-scale));font-weight:900;color:#92400e">Skor Guru (Soal ' + qnum + ' • ' + type + ' • ' + tp + '):</span>' +
+      '<input type="number" id="manual_s' + qnum + '" min="0" max="' + maxW + '" step="1" placeholder="0-' + maxW + '"' + (allowEdit ? '' : ' disabled') + '>' +
+      '<span style="font-size:calc(14px * var(--fs-scale));color:var(--muted);font-weight:700">Maks: ' + maxW + ' Poin</span>';
+
+    card.appendChild(row);
+    const inp = document.getElementById('manual_s' + qnum);
+    if (inp && allowEdit) {
+      inp.addEventListener('input', () => {
+        const res = evaluateSumatif({}, true);
+        renderTpRecap(res);
+      });
+    }
+  });
+}
+
+async function loadLMSSubmissionView() {
+  document.getElementById('topActions').style.display = 'none';
+  document.getElementById('statusBanner').style.display = 'block';
+  showModal('<div class="spinner"></div><h3>Memuat Data Sumatif dari LMS...</h3>');
+
+  try {
+    const url = ENDPOINT + '?action=getSumatifSubmission&submissionId=' + encodeURIComponent(submissionId) + '&subject=' + encodeURIComponent(SUBJECT);
+    const res = await fetch(url);
+    const json = await res.json();
+
+    if (json.status !== 'success' || !json.data) {
+      return showModal('<div style="font-size:44px">❌</div><h3>Data Tidak Ditemukan</h3><p>' + (json.message || 'Submisi tidak ditemukan.') + '</p><button class="btn-light" onclick="closeModal()">Tutup</button>');
+    }
+
+    loadedSubData = json.data;
+    document.getElementById('inNisn').value = loadedSubData.nisn || '';
+    document.getElementById('inNama').value = loadedSubData.nama || '';
+    document.getElementById('inKelas').value = loadedSubData.kelas || '';
+    document.getElementById('inAbsen').value = loadedSubData.absen || '';
+    document.getElementById('inTanggal').value = loadedSubData.tanggal || '';
+    formatTanggalDisplay(loadedSubData.tanggal || '');
+
+    const nisnFb = document.getElementById('nisnStatus');
+    nisnFb.className = 'nisn-feedback nisn-ok';
+    nisnFb.textContent = '✅ Terverifikasi: ' + (loadedSubData.nama || loadedSubData.nisn);
+
+    try {
+      applyAnswersToForm(JSON.parse(loadedSubData.answersJson || '{}'));
+    } catch (e) {}
+
+    lockStudentForm();
+    closeModal();
+
+    const panel = document.getElementById('gradePanel');
+    panel.classList.add('show');
+
+    if (viewMode === 'guru') {
+      document.querySelectorAll('.teacher-rubric').forEach(el => el.classList.add('show'));
+    }
+
+    const manualMap = {};
+    try {
+      const items = JSON.parse(loadedSubData.itemScoresJson || '[]');
+      items.forEach(it => {
+        if (it.scoring === 'manual' && it.status !== 'Belum Dinilai') {
+          manualMap[it.qnum] = it.earned;
+        }
+      });
+    } catch (e) {}
+
+    const canTeacherEdit = (viewMode === 'guru') && (loadedSubData.gradeStatus !== 'Sudah Dinilai');
+    injectManualScoreInputs(canTeacherEdit);
+
+    Object.keys(manualMap).forEach(qnum => {
+      const inp = document.getElementById('manual_s' + qnum);
+      if (inp) inp.value = manualMap[qnum];
+    });
+
+    const noteEl = document.getElementById('teacherNote');
+    noteEl.value = loadedSubData.feedback || '';
+
+    const evalRes = evaluateSumatif(manualMap, true);
+    renderTpRecap(evalRes);
+
+    const stEl = document.getElementById('teacherStatus');
+    const actEl = document.getElementById('teacherActions');
+
+    if (viewMode === 'guru') {
+      if (loadedSubData.gradeStatus === 'Sudah Dinilai') {
+        noteEl.disabled = true;
+        actEl.style.display = 'none';
+        stEl.innerHTML = '🔒 <b>Penilaian Sudah Dikunci.</b> Nilai akhir: <b>' + loadedSubData.finalScore + '</b> (' + loadedSubData.statusKktp + ').';
+      } else {
+        noteEl.disabled = false;
+        actEl.style.display = 'flex';
+        stEl.innerHTML = '📝 <b>Mode Penilaian Guru Aktif.</b> Soal No. 1–28 sudah dikoreksi otomatis; silakan beri skor soal Isian Singkat (No. 29–36) &amp; Uraian (No. 37–40) berpedoman kotak rambu kunci, lalu klik <b>Simpan &amp; Kunci Nilai Sumatif</b>.';
+        document.getElementById('btnRecalculate').onclick = () => {
+          renderTpRecap(evaluateSumatif({}, true));
+        };
+        document.getElementById('btnSaveGrade').onclick = saveFinalTeacherGrade;
+      }
+    } else {
+      noteEl.disabled = true;
+      actEl.style.display = 'none';
+      if (loadedSubData.gradeStatus === 'Sudah Dinilai') {
+        stEl.innerHTML = '🏆 <b>Hasil Penilaian Guru Telah Ditetapkan.</b> Status: <b>' + loadedSubData.statusKktp + '</b>. Perhatikan grafik capaian per TP (TP1–TP4) di bawah untuk mengetahui kekuatan dan bagian yang perlu ditingkatkan.';
+      } else {
+        stEl.innerHTML = '⏳ <b>Menunggu Validasi Isian &amp; Uraian dari Guru.</b> Skor objektif (No. 1–28) sudah tampil sementara pada grafik &amp; tabel di bawah.';
+      }
+    }
+  } catch (e) {
+    showModal('<div style="font-size:44px">⚠️</div><h3>Gagal Memuat Data</h3><p>Periksa koneksi ke server LMS.</p><button class="btn-light" onclick="closeModal()">Tutup</button>');
+  }
+}
+
+async function saveFinalTeacherGrade() {
+  const emptyInputs = [...document.querySelectorAll('.grading-row input[type="number"]')]
+    .filter(inp => inp.value.trim() === '');
+  if (emptyInputs.length > 0) {
+    if (!confirm('Masih ada ' + emptyInputs.length + ' butir soal Isian/Uraian yang skornya kosong (akan dihitung 0). Lanjutkan simpan & kunci nilai?')) {
+      emptyInputs[0].focus();
+      return;
+    }
+    emptyInputs.forEach(inp => { inp.value = '0'; });
+  }
+
+  const evalRes = evaluateSumatif({}, true);
+  renderTpRecap(evalRes);
+  const noteVal = document.getElementById('teacherNote').value;
+  const btn = document.getElementById('btnSaveGrade');
+
+  btn.disabled = true;
+  btn.textContent = '⏳ Menyimpan ke Database...';
+
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'saveSumatifGrade',
+        submissionId: SUBMISSION_ID,
+        subject: SUBJECT,
+        kktp: KKTP,
+        autoScore: evalRes.autoScore,
+        manualScore: evalRes.manualScore,
+        maxScore: evalRes.maxScore,
+        finalScore: evalRes.finalScore,
+        itemScoresJson: JSON.stringify(evalRes.itemScores),
+        tpSummaryJson: JSON.stringify(evalRes.tpSummary),
+        feedback: noteVal
+      })
+    });
+    const json = await res.json();
+    if (json.status === 'success') {
+      document.querySelectorAll('.grading-row input').forEach(i => i.disabled = true);
+      document.getElementById('teacherNote').disabled = true;
+      document.getElementById('teacherActions').style.display = 'none';
+      document.getElementById('teacherStatus').innerHTML = '🔒 <b>Penilaian Berhasil Disimpan &amp; Dikunci.</b> Nilai Akhir: <b>' + evalRes.finalScore + '</b> (' + evalRes.statusKktp + ').';
+      showModal('<div style="font-size:48px">🔒</div><h3>Nilai Tersimpan</h3><p>Hasil penilaian sumatif, grafik TP, dan data butir soal sudah diperbarui di database LMS.</p><button class="btn-main" onclick="closeModal()">Selesai</button>');
+    } else {
+      alert('Gagal menyimpan: ' + (json.message || 'Kesalahan server'));
+      btn.disabled = false;
+      btn.textContent = '🔒 Simpan & Kunci Nilai Sumatif';
+    }
+  } catch (e) {
+    alert('Koneksi gagal saat menyimpan nilai.');
+    btn.disabled = false;
+    btn.textContent = '🔒 Simpan & Kunci Nilai Sumatif';
+  }
+}
+
+function showModal(html) {
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modal').style.display = 'grid';
+}
+function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+</script>
+</body>
+</html>
