@@ -1,1 +1,1592 @@
+<!doctype html>
+<!-- MASTER LKPD DIGITAL V4.2 (GAMIFIKASI MATEMATIKA - POLA BILANGAN MEMBESAR & MENGECIL) -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LKPD 3.2 Matematika - Pola Bilangan Membesar dan Mengecil (Sampai 100)</title>
+<style>
+:root {
+  --green: #059669; --green2: #047857; --green-soft: #dcfce7;
+  --ink: #1e293b; --slate: #334155; --muted: #64748b; --line: #e2e8f0;
+  --white: #ffffff; --red: #ef4444; --red-soft: #fee2e2;
+  --math-main: #4f46e5; --math-light: #e0e7ff; --math-dark: #312e81; --math-accent: #f59e0b;
+  --teal: #0d9488; --teal-soft: #ccfbf1; --teal-dark: #115e59;
+  --blue: #0284c7; --blue-soft: #e0f2fe; --blue-dark: #0c4a6e;
+  --amber: #d97706; --amber-soft: #fef3c7; --amber-dark: #92400e;
+  --rose: #e11d48; --rose-soft: #ffe4e6; --rose-dark: #9f1239;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: linear-gradient(135deg, #eef2ff, #fef3c7 52%, #ecfeff);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--ink); overflow-x: hidden;
+}
+body::before, body::after {
+  content: ""; position: fixed; z-index: -1; border-radius: 50%; filter: blur(6px); opacity: .45; pointer-events: none;
+}
+body::before { width: 260px; height: 260px; background: #c7d2fe; left: -75px; top: 120px; }
+body::after { width: 220px; height: 220px; background: #fde68a; right: -55px; bottom: 90px; }
 
+/* ================= APPBAR ================= */
+.appbar {
+  position: sticky; top: 0; z-index: 30; display: flex; gap: 10px; align-items: center; justify-content: space-between;
+  padding: 12px 18px; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid #cbd5e1;
+}
+.brand { font-weight: 900; color: var(--math-main); font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.status-text { font-size: 13px; font-weight: 800; color: var(--math-dark); background: var(--math-light); padding: 8px 14px; border-radius: 99px; display: none; }
+
+button {
+  border: 0; border-radius: 12px; padding: 10px 16px; font-weight: 800; cursor: pointer;
+  transition: .2s transform, .2s box-shadow, .2s background; font-family: inherit; font-size: 14px;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.1); }
+button:active { transform: scale(.98); }
+button:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+.btn-light { background: #f1f5f9; color: #334155; }
+.btn-main { background: var(--math-main); color: #fff; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-teal { background: var(--teal); color: #fff; }
+.btn-amber { background: var(--amber); color: #fff; }
+.btn-rose { background: var(--rose); color: #fff; }
+.btn-sm { padding: 5px 11px; font-size: 12px; border-radius: 9px; }
+
+.progress { height: 6px; background: var(--math-light); position: sticky; top: 61px; z-index: 29; }
+.progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--math-main), var(--math-accent)); transition: .3s; }
+
+/* ================= HERO & IDENTITAS ================= */
+.sheet {
+  width: min(1040px, calc(100% - 24px)); margin: 20px auto; background: #fff;
+  border-radius: 24px; box-shadow: 0 12px 35px rgba(15, 23, 42, 0.07); padding: 28px;
+}
+.hero { display: grid; grid-template-columns: 1.7fr .8fr; gap: 20px; align-items: stretch; }
+.hero-card { background: linear-gradient(135deg, #eef2ff, #fffbeb); border-radius: 22px; padding: 26px; border: 1px solid #c7d2fe; }
+.badge { display: inline-block; background: var(--math-main); color: #fff; padding: 7px 14px; border-radius: 99px; font-weight: 900; font-size: 13px; margin-bottom: 12px; }
+h1 { font-size: clamp(25px, 4vw, 33px); line-height: 1.15; margin: 0 0 12px; color: var(--math-dark); }
+h2 { margin: 0; font-size: 20px; color: var(--ink); }
+p { line-height: 1.65; font-size: 15px; color: var(--slate); }
+
+.mission {
+  background: #fff; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: 15px; border: 2px dashed var(--math-accent);
+}
+.mission-icon { font-size: 54px; animation: bob 2.8s ease-in-out infinite; margin-bottom: 8px; }
+@keyframes bob { 50% { transform: translateY(-8px) rotate(-3deg); } }
+
+.concept-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.concept-pill { border-radius: 14px; padding: 11px 14px; font-size: 13.5px; line-height: 1.5; font-weight: 600; }
+.concept-pill.c-up { background: #e0e7ff; border: 1.5px solid #a5b4fc; color: #312e81; }
+.concept-pill.c-dn { background: #ccfbf1; border: 1.5px solid #5eead4; color: #115e59; }
+
+.idgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.field label { display: block; font-size: 13px; font-weight: 900; color: #334155; margin-bottom: 6px; }
+.idgrid input, .grade-panel select, .grade-panel textarea {
+  width: 100%; font: inherit; border: 2px solid #cbd5e1; border-radius: 12px;
+  padding: 11px 14px; outline: none; background: #fff; transition: .2s;
+}
+.idgrid input:focus, .grade-panel select:focus, .grade-panel textarea:focus {
+  border-color: var(--math-main); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+.group-builder { background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 16px; padding: 16px; grid-column: 1 / -1; }
+.member-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.member-badge { background: #0f172a; color: #fff; padding: 6px 14px; border-radius: 99px; font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+.member-badge span { cursor: pointer; background: #fff; color: #0f172a; width: 20px; height: 20px; display: inline-grid; place-items: center; border-radius: 50%; font-size: 12px; }
+.add-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.readonly-group-list { margin-top: 8px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 16px; }
+.readonly-item { padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 14px; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 8px; }
+.readonly-item:last-child { border-bottom: none; }
+
+/* ================= GAME LEVEL & ZONA ================= */
+.section-title { display: flex; align-items: center; gap: 12px; border-bottom: 3px solid var(--math-light); padding-bottom: 12px; margin-bottom: 18px; }
+.num { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--math-main); color: #fff; font-weight: 900; flex: 0 0 auto; font-size: 17px; }
+
+.game-level { position: relative; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 18px; padding: 22px; margin-bottom: 10px; transition: all .3s; }
+.game-level.locked { opacity: 0.62; pointer-events: none; filter: grayscale(92%); min-height: 220px; }
+.lock-overlay { position: absolute; inset: 0; background: rgba(248, 250, 252, 0.9); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 10; border-radius: 16px; text-align: center; padding: 20px; }
+.lock-icon { font-size: 52px; margin-bottom: 8px; }
+.game-level.unlocked .lock-overlay { display: none; }
+.game-level.completed { border-color: var(--green); background: #f0fdf4; }
+
+.story-box { background: #fff; border-left: 5px solid var(--math-main); padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); font-size: 14.5px; font-weight: 600; line-height: 1.6; }
+
+/* ================= KARTU SOAL ================= */
+.q-card {
+  background: #ffffff; border: 2px solid #e2e8f0; border-radius: 18px;
+  padding: 20px; margin-bottom: 22px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: border-color .25s, box-shadow .25s;
+}
+.q-card.card-correct { border-color: #22c55e; background: #fafffe; }
+.q-card.card-wrong { border-color: #ef4444; animation: shake 0.4s; }
+
+.q-header {
+  display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px;
+  background: #f8fafc; border-left: 4px solid var(--math-main); padding: 12px 16px; border-radius: 12px;
+}
+.q-no {
+  background: var(--math-main); color: #fff; font-weight: 900; font-size: 13px;
+  padding: 4px 10px; border-radius: 99px; flex: 0 0 auto; margin-top: 2px;
+}
+.q-story { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.55; }
+
+.q-hint {
+  display: none; margin-top: 10px; padding: 9px 14px; border-radius: 10px;
+  background: var(--red-soft); color: #991b1b; font-size: 13px; font-weight: 700;
+}
+.q-hint.show { display: block; }
+
+/* ================= JEMBATAN GAMBAR -> BILANGAN (Q1 & Q5) ================= */
+.bridge-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px;
+}
+.bridge-box {
+  background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.bridge-lbl { font-size: 11.5px; font-weight: 900; color: var(--muted); }
+.bridge-objs {
+  min-height: 66px; width: 100%; background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 9px; padding: 5px; display: flex; flex-wrap: wrap; gap: 2px;
+  align-items: center; justify-content: center;
+}
+
+/* ================= KERETA LOMPATAN BILANGAN (5 GERBONG + BUSUR) ================= */
+.train-wrap {
+  background: linear-gradient(180deg, #f8fafc, #f1f5f9); border: 2px solid #cbd5e1;
+  border-radius: 16px; padding: 16px 12px 18px; margin-bottom: 14px; overflow-x: auto;
+}
+.train-track {
+  display: flex; align-items: flex-end; justify-content: center; gap: 6px;
+  min-width: 540px; padding: 4px 6px 8px; position: relative;
+  border-bottom: 4px dashed #94a3b8;
+}
+.car-unit {
+  display: flex; flex-direction: column; align-items: center; gap: 5px; position: relative;
+}
+.car-lbl { font-size: 11px; font-weight: 900; color: var(--muted); text-transform: uppercase; }
+.train-car {
+  width: 84px; height: 64px; border-radius: 14px; background: #ffffff;
+  border: 2.5px solid var(--math-main); display: grid; place-items: center;
+  font-size: 23px; font-weight: 900; color: var(--math-dark); position: relative;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.12); transition: .2s;
+}
+.train-car.teal-car { border-color: var(--teal); color: var(--teal-dark); box-shadow: 0 4px 10px rgba(13,148,136,0.12); }
+.train-car.blank-car {
+  background: #fffbeb; border: 2.5px dashed var(--amber);
+}
+.train-car.det-car { cursor: pointer; }
+.train-car.det-car:hover { transform: translateY(-3px); border-color: var(--rose); }
+.train-car.picked-broken {
+  border: 3px solid var(--rose); background: #fff1f2; color: var(--rose-dark);
+  box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.22);
+}
+.train-car.car-ok { border-color: #22c55e !important; background: #dcfce7 !important; color: #15803d !important; }
+.train-car.car-err { border-color: #ef4444 !important; background: #fee2e2 !important; color: #b91c1c !important; }
+
+.car-wheels {
+  display: flex; justify-content: space-around; width: 66px; margin-top: -5px;
+}
+.wheel {
+  width: 15px; height: 15px; border-radius: 50%; background: #334155;
+  border: 3px solid #94a3b8;
+}
+
+.coupler {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  margin-bottom: 24px; min-width: 44px;
+}
+.jump-arc {
+  font-size: 12px; font-weight: 900; padding: 3px 8px; border-radius: 99px;
+  background: var(--math-light); color: var(--math-dark); border: 1.5px solid #a5b4fc;
+  white-space: nowrap; margin-bottom: 4px;
+}
+.jump-arc.teal-arc { background: var(--teal-soft); color: var(--teal-dark); border-color: #5eead4; }
+.jump-arc.arc-ok  { background: #dcfce7; color: #15803d; border-color: #22c55e; }
+.jump-arc.arc-bad { background: #fee2e2; color: #b91c1c; border-color: #ef4444; }
+.coupler-bar { width: 22px; height: 5px; background: #64748b; border-radius: 4px; }
+
+.car-in {
+  width: 66px; height: 44px; text-align: center; font-size: 20px; font-weight: 900;
+  color: #0f172a; border: 2px solid #cbd5e1; border-radius: 10px; background: #fff;
+  outline: none; font-family: inherit; transition: .2s;
+}
+.car-in:focus { border-color: var(--math-main); box-shadow: 0 0 0 3px rgba(79,70,229,0.22); }
+
+.det-editor {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+  margin-top: 12px; padding: 10px 14px; background: #fff; border-radius: 12px; border: 1.5px dashed #cbd5e1;
+  font-size: 13px; font-weight: 800; color: var(--slate);
+}
+.mini-btn {
+  padding: 5px 10px; font-size: 12px; font-weight: 900; border-radius: 8px;
+  background: #f1f5f9; color: #1e293b; border: 1.5px solid #cbd5e1;
+}
+.mini-btn:hover { background: var(--math-light); border-color: var(--math-main); transform: none; box-shadow: none; }
+.mini-btn.plus { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+.mini-btn.minus { background: #fff1f2; color: #9f1239; border-color: #fda4af; }
+
+/* ================= PAPAN LONCAT 100 (SOAL 12) ================= */
+.board100-wrap {
+  background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px;
+  padding: 14px; margin-bottom: 14px; overflow-x: auto;
+}
+.num-board {
+  display: grid; grid-template-columns: repeat(10, minmax(30px, 1fr)); gap: 4px;
+  max-width: 580px; margin: 0 auto; user-select: none;
+}
+.nb-cell {
+  height: 36px; border-radius: 8px; background: #fff; border: 1.5px solid #cbd5e1;
+  display: grid; place-items: center; font-weight: 800; font-size: 13px; color: var(--slate);
+  cursor: pointer; transition: .14s;
+}
+.nb-cell:hover { border-color: var(--amber); background: #fffbeb; }
+.nb-cell.start-cell { background: #e0e7ff; border-color: var(--math-main); color: var(--math-dark); }
+.nb-cell.jumped {
+  background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border-color: #b45309;
+  font-weight: 900; transform: scale(1.04); box-shadow: 0 3px 8px rgba(217,119,6,0.3);
+}
+.nb-cell.nb-ok  { background: #10b981 !important; border-color: #059669 !important; color: #fff !important; }
+.nb-cell.nb-err { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; }
+
+/* ================= GRAFIK TANGGA INTERAKTIF (SOAL 15 & 16) ================= */
+.stair-stage {
+  background: linear-gradient(180deg, #f8fafc, #ffffff); border: 2px solid #cbd5e1;
+  border-radius: 16px; padding: 16px 14px; margin-bottom: 14px; overflow-x: auto;
+}
+.stair-chart {
+  display: flex; align-items: flex-end; justify-content: space-around; gap: 10px;
+  height: 195px; min-width: 460px; padding: 18px 8px 0; border-bottom: 3px solid #334155;
+}
+.stair-col {
+  flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px;
+}
+.stair-val { font-size: 12.5px; font-weight: 900; color: var(--math-dark); }
+.stair-bar {
+  width: min(56px, 85%); min-height: 10px; border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, #6366f1, #4f46e5); transition: height .3s ease;
+  box-shadow: 0 4px 10px rgba(79,70,229,0.2);
+}
+.stair-bar.teal-bar-col { background: linear-gradient(180deg, #14b8a6, #0d9488); }
+.stair-bar.user-bar { background: linear-gradient(180deg, #fbbf24, #d97706); }
+.stair-labels {
+  display: flex; justify-content: space-around; gap: 10px; min-width: 460px; padding: 8px 8px 0;
+}
+.stair-lbl-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 900; color: var(--slate); }
+
+/* ================= BARIS ATURAN & ISIAN ================= */
+.eq-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+  background: #eef2ff; border: 2px solid #c7d2fe; border-radius: 14px; padding: 12px 16px;
+  font-size: 14px; font-weight: 800; color: var(--math-dark);
+}
+.eq-bar.teal-bar  { background: #f0fdfa; border-color: #99f6e4; color: var(--teal-dark); }
+.eq-bar.amber-bar { background: #fffbeb; border-color: #fde68a; color: var(--amber-dark); }
+.eq-bar.rose-bar  { background: #fff1f2; border-color: #fecdd3; color: var(--rose-dark); }
+
+.stock-pill {
+  background: #fff; border: 1.5px solid #cbd5e1; border-radius: 99px;
+  padding: 5px 12px; font-size: 12.5px; font-weight: 800; color: var(--slate);
+}
+.stock-pill b { color: var(--math-dark); }
+
+.m-in {
+  width: 64px; height: 40px; text-align: center; font-size: 17px; font-weight: 900;
+  color: #0f172a; border: 2px solid #94a3b8; border-radius: 10px; background: #fff;
+  outline: none; transition: .2s; font-family: inherit;
+}
+.m-in.final { width: 74px; background: #fef08a; border-color: #eab308; font-size: 18px; }
+.m-in:focus { border-color: var(--math-main); box-shadow: 0 0 0 3px rgba(79,70,229,0.22); }
+
+.lkpd-val.correct { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; }
+.lkpd-val.wrong { animation: shake 0.4s; background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; }
+@keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-5px);} 75%{transform:translateX(5px);} }
+
+.check-btn { display: block; margin: 20px auto 0; background: var(--math-main); color: #fff; border-radius: 99px; padding: 13px 32px; font-weight: 900; font-size: 15px; }
+
+/* ================= PANEL PENILAIAN GURU + TABEL OBSERVASI (SOP V4.2) ================= */
+.grade-panel { display: none; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 20px; padding: 24px; margin: 20px auto; width: min(1040px, calc(100% - 24px)); }
+.grade-panel.show { display: block; }
+.obs-wrap { overflow-x: auto; margin-bottom: 18px; }
+.rubric-table {
+  width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden;
+  border: 1.5px solid #cbd5e1; font-size: 13.5px;
+}
+.rubric-table th { background: var(--math-dark); color: #fff; padding: 10px 12px; text-align: left; font-weight: 800; }
+.rubric-table td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; color: var(--ink); line-height: 1.5; }
+.rubric-table tr:nth-child(even) td { background: #f8fafc; }
+.grade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.star-rating { font-size: 32px; letter-spacing: 4px; text-align: center; margin: 12px 0 4px; color: #cbd5e1; }
+
+.modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; place-items: center; z-index: 50; padding: 18px; }
+.modal-card { width: min(520px, 100%); background: #fff; border-radius: 22px; padding: 24px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
+.spinner { width: 42px; height: 42px; border: 5px solid #e0e7ff; border-top-color: var(--math-main); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 14px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 780px) {
+  .hero, .idgrid, .grade-grid, .concept-strip { grid-template-columns: 1fr; }
+  .bridge-grid { grid-template-columns: repeat(2, 1fr); }
+  .sheet { padding: 16px; }
+  .num-board { grid-template-columns: repeat(10, minmax(24px, 1fr)); gap: 3px; }
+  .nb-cell { height: 31px; font-size: 11.5px; }
+}
+</style>
+</head>
+<body>
+
+<div class="appbar" id="appbar">
+  <div class="brand">🧮 PORTAL LMS SDN 1 SUKAHAJI</div>
+  <div class="top-actions" id="topActions">
+    <button type="button" class="btn-light" id="saveBtn">💾 Simpan Draf</button>
+    <button type="button" class="btn-main" id="sendBtn">📤 Kirim Jawaban</button>
+  </div>
+  <div class="status-text" id="statusText">✅ Lembar Kerjamu Sudah Terkirim dan Siap Dinilai Guru</div>
+</div>
+<div class="progress"><i id="progressBar"></i></div>
+
+<form id="lkpd" onsubmit="return false;">
+<section class="sheet">
+  <div class="hero">
+    <div class="hero-card">
+      <span class="badge">LEMBAR KERJA 3.2 • SERI POLA (2/2 — PENUTUP)</span>
+      <h1>Pola Bilangan Membesar dan Mengecil (Sampai 100)</h1>
+      <p><b>Matematika • Fase B / Kelas IV</b><br>Mari mengubah pola gambar menjadi <b>pola bilangan</b>, melengkapi gerbong kereta lompatan (ujung, tengah, &amp; awal), memperbaiki gerbong yang rusak, serta merancang sendiri pola bilangan sampai 100!</p>
+
+      <div class="concept-strip">
+        <div class="concept-pill c-up">🚂 <b>Pola Bilangan Membesar:</b> Selisih antargerbong selalu <b>bertambah tetap (+)</b>. Untuk mencari gerbong di depan (awal), hitung mundur (−)!</div>
+        <div class="concept-pill c-dn">📉 <b>Pola Bilangan Mengecil:</b> Selisih antargerbong selalu <b>berkurang tetap (−)</b>. Untuk mencari gerbong di depan (awal), hitung maju (+)!</div>
+      </div>
+
+      <div class="idgrid">
+        <div class="field">
+          <label>Hari / Tanggal <span style="color:red">*</span></label>
+          <input type="date" name="tanggal" id="inputTanggal" required>
+        </div>
+        <div class="field">
+          <label>Materi Pokok</label>
+          <input name="materi" value="Menemukan dan Membuat Pola Bilangan Membesar dan Mengecil" readonly>
+        </div>
+        <div class="group-builder">
+          <label>👥 Data Kelompok (1 – 5 Siswa)</label>
+          <div id="editGroupView">
+            <div class="member-list" id="memberList"></div>
+            <div class="add-row" id="addMemberTools">
+              <input type="tel" id="inNisn" placeholder="Ketik NISN temanmu..." style="flex:1;">
+              <button type="button" class="btn-main" id="btnAddMember" disabled>🔍 Cari &amp; Tambah</button>
+            </div>
+            <p style="font-size:12px; color:#64748b; margin-top:8px;" id="dbStatusText">⏳ Menghubungkan ke Database Siswa...</p>
+          </div>
+          <div id="readGroupView" style="display:none;"><div class="readonly-group-list" id="readonlyMemberList"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mission">
+      <div class="mission-icon">🚂🔢📊</div>
+      <b>🎯 Masinis Pola Bilangan</b>
+      <p>Taklukkan <b>4 Zona Gamifikasi (16 Soal Konkret)</b> — termasuk merancang pola bilanganmu sendiri di Pabrik Pola!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ZONA 1: POLA BILANGAN MEMBESAR ================= -->
+<section class="sheet">
+  <div class="section-title"><div class="num">1</div><h2>Zona 1: Kereta Lompatan — Menemukan Pola Bilangan Membesar (Soal 1–4)</h2></div>
+  <div class="game-level unlocked" id="level1">
+    <div class="story-box">
+      🚂 <b>Petunjuk:</b> Temukan dulu selisih tetap antara dua gerbong yang berdekatan, lalu lengkapi gerbong yang kosong! Hati-hati pada <b>Soal 3 (kosong di tengah)</b> dan <b>Soal 4 (kosong di gerbong pertama)</b>!
+    </div>
+    <div id="zone1Container"></div>
+    <button type="button" class="check-btn" onclick="checkLevel(1)">Periksa Zona 1 &amp; Buka Zona 2 🔓</button>
+  </div>
+</section>
+
+<!-- ================= ZONA 2: POLA BILANGAN MENGECIL ================= -->
+<section class="sheet">
+  <div class="section-title"><div class="num" style="background:var(--teal);">2</div><h2>Zona 2: Kereta Hitung Mundur — Menemukan Pola Bilangan Mengecil (Soal 5–8)</h2></div>
+  <div class="game-level locked" id="level2">
+    <div class="lock-overlay"><div class="lock-icon">🔒</div><b>Zona 2 Terkunci</b><p>Selesaikan Zona 1 dengan benar terlebih dahulu!</p></div>
+    <div class="story-box" style="border-left-color:var(--teal);">
+      📉 <b>Petunjuk:</b> Pada zona ini bilangan selalu <b>berkurang tetap (−)</b> dari kiri ke kanan! Perhatikan <b>Soal 7 (kosong di tengah)</b> dan <b>Soal 8 (kosong di awal &amp; akhir)</b> dengan saksama!
+    </div>
+    <div id="zone2Container"></div>
+    <button type="button" class="check-btn" style="background:var(--teal);" onclick="checkLevel(2)">Periksa Zona 2 &amp; Buka Zona 3 🔓</button>
+  </div>
+</section>
+
+<!-- ================= ZONA 3: DETEKTIF GERBONG RUSAK & PAPAN LONCAT 100 ================= -->
+<section class="sheet">
+  <div class="section-title"><div class="num" style="background:var(--amber);">3</div><h2>Zona 3: Detektif Gerbong Rusak &amp; Papan Loncat 100 (Soal 9–12)</h2></div>
+  <div class="game-level locked" id="level3">
+    <div class="lock-overlay"><div class="lock-icon">🔒</div><b>Zona 3 Terkunci</b><p>Selesaikan Zona 2 dengan benar terlebih dahulu!</p></div>
+    <div class="story-box" style="border-left-color:var(--amber);">
+      🕵️‍♂️ <b>Petunjuk:</b> Pada <b>Soal 9–11</b>, ada <b>1 gerbong yang angkanya salah</b> sehingga busur selisih di atasnya menyala merah! Klik gerbong yang rusak lalu perbaiki angkanya sampai <b>seluruh 4 busur selisih menyala hijau sama</b>. Pada <b>Soal 12</b>, nyalakan jejak lompatan pola pada <b>Papan 100</b>!
+    </div>
+    <div id="zone3Container"></div>
+    <button type="button" class="check-btn" style="background:var(--amber);" onclick="checkLevel(3)">Periksa Zona 3 &amp; Buka Zona 4 🔓</button>
+  </div>
+</section>
+
+<!-- ================= ZONA 4: PABRIK KREATOR POLA BILANGAN & GRAFIK TANGGA ================= -->
+<section class="sheet">
+  <div class="section-title"><div class="num" style="background:var(--rose);">4</div><h2>Zona 4: Pabrik Kreator Pola Bilangan &amp; Grafik Tangga Sekolah (Soal 13–16)</h2></div>
+  <div class="game-level locked" id="level4">
+    <div class="lock-overlay"><div class="lock-icon">🔒</div><b>Zona 4 Terkunci</b><p>Selesaikan Zona 3 dengan benar terlebih dahulu!</p></div>
+    <div class="story-box" style="border-left-color:var(--rose);">
+      🏭 <b>Misi Kreator &amp; Puncak Bab 3:</b> Pada <b>Soal 13 &amp; 14</b>, rancang sendiri 5 gerbong <b>pola bilangan membesar &amp; mengecil</b> versimu (rentang 1–100)—busur selisih otomatis memeriksa kekonsistenannya! Lalu selesaikan prediksi <b>Grafik Tangga Interaktif</b> pada Soal 15 &amp; 16!
+    </div>
+    <div id="zone4Container"></div>
+    <button type="button" class="check-btn" style="background:var(--rose);" onclick="checkLevel(4)">Kunci Jawaban Akhir Bab Pola! 🏆</button>
+    <div id="msgFinal" style="display:none; text-align:center; color:var(--green2); font-weight:900; font-size:18px; margin-top:16px; background:#dcfce7; padding:16px; border-radius:14px; border:2px solid #22c55e;">
+      🎉 SELAMAT! KAMU TELAH MENAKLUKKAN SELURUH BAB 3 POLA GAMBAR &amp; POLA BILANGAN (LKPD 3.1 – 3.2)! 🎉
+    </div>
+  </div>
+
+  <div class="actions" style="margin-top:24px; display:flex; justify-content:center;">
+    <button type="button" class="btn-main" id="sendBtn2" style="padding:14px 28px; font-size:16px; display:none;">📤 Kirim Hasil Karya ke Guru</button>
+  </div>
+</section>
+</form>
+
+<!-- ================= PANEL PENILAIAN GURU + TABEL OBSERVASI (SOP V4.2) ================= -->
+<section class="grade-panel" id="gradePanel">
+  <div class="section-title"><div class="num">★</div><h2>Rubrik &amp; Tabel Observasi Penilaian Guru</h2></div>
+
+  <div class="obs-wrap">
+    <table class="rubric-table">
+      <thead>
+        <tr>
+          <th style="width:22%;">Aspek / Zona Observasi</th>
+          <th style="width:19%;">A (Sangat Baik)</th>
+          <th style="width:19%;">B (Baik)</th>
+          <th style="width:20%;">C (Cukup)</th>
+          <th style="width:20%;">D (Perlu Bimbingan)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>1. Pola Bilangan Membesar</b><br><span style="font-size:12px; color:#64748b;">(Zona 1)</span></td>
+          <td>Tepat mengubah gambar ke bilangan &amp; melengkapi gerbong ujung, tengah, dan awal tanpa keliru.</td>
+          <td>Lancar mengisi gerbong ujung &amp; tengah; sempat 1 kali keliru pada gerbong pertama.</td>
+          <td>Masih bingung mencari gerbong kosong di tengah atau berpikir mundur untuk gerbong awal.</td>
+          <td>Belum mampu menemukan selisih tetap pada pola bilangan membesar.</td>
+        </tr>
+        <tr>
+          <td><b>2. Pola Bilangan Mengecil</b><br><span style="font-size:12px; color:#64748b;">(Zona 2)</span></td>
+          <td>Tepat menentukan selisih pengurangan tetap &amp; mengisi seluruh gerbong kosong hingga bilangan 98.</td>
+          <td>Tepat pada ≥ 3 dari 4 soal; hanya sedikit kurang teliti pada pengurangan meminjam.</td>
+          <td>Sering keliru menghitung mundur untuk suku tengah atau menghitung maju untuk suku awal.</td>
+          <td>Belum mampu menemukan aturan pola bilangan mengecil secara mandiri.</td>
+        </tr>
+        <tr>
+          <td><b>3. Detektif Gerbong Rusak &amp; Papan 100</b><br><span style="font-size:12px; color:#64748b;">(Zona 3)</span></td>
+          <td>Tepat mendeteksi &amp; memperbaiki seluruh gerbong rusak serta menandai jejak +11 di Papan 100.</td>
+          <td>Berhasil memperbaiki gerbong rusak setelah mengamati busur selisih yang menyala merah.</td>
+          <td>Masih melewatkan 1–2 angka lompatan di Papan 100 atau keliru memperbaiki gerbong pertama.</td>
+          <td>Belum peka terhadap bilangan penyusup yang merusak selisih tetap dalam barisan.</td>
+        </tr>
+        <tr>
+          <td><b>4. Membuat Pola Sendiri &amp; Grafik Tangga</b><br><span style="font-size:12px; color:#64748b;">(Zona 4)</span></td>
+          <td>Kreatif merancang sendiri pola membesar &amp; mengecil konsisten sampai 100 + tepat memprediksi grafik tangga.</td>
+          <td>Berhasil membuat kedua pola kreatif sesuai syarat dan menuntaskan grafik tangga.</td>
+          <td>Pola buatan sempat memiliki selisih pincang sebelum diperbaiki melalui busur validator.</td>
+          <td>Belum mampu menciptakan deret 5 bilangan sendiri dengan selisih konstan.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grade-grid">
+    <div class="field">
+      <label>Skala Pencapaian Pemahaman Pola Bilangan (LKPD 3.2)</label>
+      <select id="gradeScale">
+        <option value="">-- Pilih Nilai Skala --</option>
+        <option value="A">A — Sangat Baik (Menguasai penemuan, perbaikan, prediksi, dan penciptaan pola bilangan sampai 100)</option>
+        <option value="B">B — Baik (Memahami pola bilangan membesar &amp; mengecil dengan sedikit kekeliruan hitung)</option>
+        <option value="C">C — Cukup (Masih memerlukan bimbingan pada suku kosong di awal/tengah atau menjaga selisih tetap)</option>
+        <option value="D">D — Perlu Bimbingan (Belum memahami konsep selisih konstan pada pola bilangan)</option>
+      </select>
+      <div class="star-rating" id="starRating">☆☆☆☆</div>
+    </div>
+    <div class="field">
+      <label>Catatan Umpan Balik Guru</label>
+      <textarea id="gradeNote" rows="4" placeholder="Tuliskan apresiasi terhadap hasil karya pola bilangan kelompok ini..."></textarea>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:16px;">
+    <button type="button" class="btn-green" id="lockGradeBtn">🔒 Simpan &amp; Distribusikan Nilai</button>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="modal-card" id="modalBody"></div></div>
+
+<script>
+// =========================================================================
+// KONFIGURASI LKPD 3.2 MATEMATIKA (LMS V4.2)
+// =========================================================================
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycby5rj16xD-15Q1s0UxtK-h8AZEwbvAt5bsdGtsBuhkP-urB5SJzKlk8usPaNkdwcoqS/exec';
+const SUBJECT  = 'Matematika';
+const LKPD_ID  = '3.2_Pola_Bilangan';
+const STORAGE  = 'lkpd_mtk_3_2_v42';
+
+const urlParams    = new URLSearchParams(window.location.search);
+const viewMode     = urlParams.get('view');
+const submissionId = urlParams.get('submissionId');
+
+let studentList  = [];
+let groupMembers = [];
+let readOnlyMode = false;
+let unlockedMax  = 1;
+
+const modal = document.getElementById("modal"), modalBody = document.getElementById("modalBody");
+
+// =========================================================================
+// ILUSTRASI SVG INLINE UNTUK JEMBATAN GAMBAR -> BILANGAN (SOAL 1 & SOAL 5)
+// =========================================================================
+function getObjSVG(type, size = 18) {
+  if (type === 'pot') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-label="Pot Bunga">
+      <line x1="20" y1="22" x2="20" y2="12" stroke="#15803d" stroke-width="2.5"/>
+      <ellipse cx="14.5" cy="18" rx="4.2" ry="2" fill="#22c55e" transform="rotate(-25 14.5 18)"/>
+      <ellipse cx="25.5" cy="18" rx="4.2" ry="2" fill="#22c55e" transform="rotate(25 25.5 18)"/>
+      <circle cx="20" cy="9" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+      <circle cx="20" cy="9" r="2.3" fill="#92400e"/>
+      <rect x="10" y="21" width="20" height="4" rx="1.2" fill="#ea580c" stroke="#9a3412" stroke-width="1"/>
+      <polygon points="12,25 28,25 25,35 15,35" fill="#c2410c" stroke="#7c2d12" stroke-width="1.1"/>
+    </svg>`;
+  }
+  return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-label="Kotak Susu">
+    <path d="M26,9 L28,4 L33,3" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>
+    <polygon points="10,12 24,12 29,9 15,9" fill="#bae6fd" stroke="#0284c7" stroke-width="1"/>
+    <rect x="10" y="12" width="14" height="23" rx="1.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+    <polygon points="24,12 29,9 29,32 24,35" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.1"/>
+    <path d="M10,24 Q14,21 17,24 T24,24 L24,35 L10,35 Z" fill="#38bdf8"/>
+  </svg>`;
+}
+
+// =========================================================================
+// DATA 16 SOAL KONTEKSTUAL (4 ZONA GAMIFIKASI — RENTANG SAMPAI 100)
+// =========================================================================
+
+// ZONA 1 (Soal 1–4): Pola Bilangan Membesar
+const Z1_DATA = [
+  {
+    id: 'z1_q1', no: 1, icon: '🌻', bridgeObj: 'pot', bridgeCounts: [3, 7, 11, 15],
+    story: '<b>Jembatan Gambar → Bilangan (Teras Kelas):</b> Hitung banyak pot bunga pada 4 tahap gambar di bawah ini, tuliskan menjadi pola bilangan di gerbong kereta, lalu temukan aturan dan isi <b>Gerbong 5</b>!',
+    cars: [null, null, null, null, null], ans: [3, 7, 11, 15, 19], op: '+', diff: 4
+  },
+  {
+    id: 'z1_q2', no: 2, icon: '🪑',
+    story: '<b>Nomor Kursi Aula SDN 1 Sukahaji:</b> Baris kursi aula diberi nomor berpola membesar tetap: <b>12, 19, 26, ..., ...</b>. Temukan aturan tambah tetapnya lalu lengkapi Gerbong 4 dan Gerbong 5!',
+    cars: [12, 19, 26, null, null], ans: [12, 19, 26, 33, 40], op: '+', diff: 7
+  },
+  {
+    id: 'z1_q3', no: 3, icon: '💰',
+    story: '<b>Tabungan Harian Koperasi (Kosong di Tengah!):</b> Catatan tabungan Beni (dalam ribuan) membesar tetap: <b>15, ?, 33, ?, 51</b>. Temukan selisih tetapnya lalu lengkapi Gerbong 2 dan Gerbong 4!',
+    cars: [15, null, 33, null, 51], ans: [15, 24, 33, 42, 51], op: '+', diff: 9
+  },
+  {
+    id: 'z1_q4', no: 4, icon: '📚',
+    story: '<b>Nomor Loker Perpustakaan (Kosong di Awal &amp; Akhir!):</b> Nomor loker berpola membesar tetap: <b>?, 56, 68, 80, ?</b>. Berpikir mundurlah untuk menemukan <b>Gerbong 1</b> dan lanjutkan ke <b>Gerbong 5</b>!',
+    cars: [null, 56, 68, 80, null], ans: [44, 56, 68, 80, 92], op: '+', diff: 12
+  }
+];
+
+// ZONA 2 (Soal 5–8): Pola Bilangan Mengecil
+const Z2_DATA = [
+  {
+    id: 'z2_q5', no: 5, icon: '🥛', bridgeObj: 'susu', bridgeCounts: [24, 20, 16, 12],
+    story: '<b>Jembatan Gambar → Bilangan (Kotak Susu UKS):</b> Hitung banyak kotak susu yang tersisa pada 4 tahap gambar, salin ke gerbong kereta, lalu temukan aturan pengurangan dan isi <b>Gerbong 5</b>!',
+    cars: [null, null, null, null, null], ans: [24, 20, 16, 12, 8], op: '−', diff: 4
+  },
+  {
+    id: 'z2_q6', no: 6, icon: '📘',
+    story: '<b>Stok Buku Tulis Koperasi:</b> Setiap hari buku tulis di koperasi terjual sama banyak: <b>85, 77, 69, ..., ...</b>. Temukan aturan pengurangannya lalu lengkapi Gerbong 4 dan Gerbong 5!',
+    cars: [85, 77, 69, null, null], ans: [85, 77, 69, 61, 53], op: '−', diff: 8
+  },
+  {
+    id: 'z2_q7', no: 7, icon: '🍊',
+    story: '<b>Persediaan Jeruk Kantin (Kosong di Tengah!):</b> Sisa jeruk di kantin mengecil tetap tiap jam: <b>94, ?, 72, ?, 50</b>. Temukan aturan pengurangannya lalu isi Gerbong 2 dan Gerbong 4!',
+    cars: [94, null, 72, null, 50], ans: [94, 83, 72, 61, 50], op: '−', diff: 11
+  },
+  {
+    id: 'z2_q8', no: 8, icon: '🔋',
+    story: '<b>Daya Baterai Tablet Lomba (Kosong di Awal &amp; Akhir!):</b> Persentase baterai berkurang tetap tiap babak: <b>?, 85, 72, 59, ?</b>. Berpikir majulah untuk menemukan <b>Gerbong 1</b> (maksimal 100) dan lanjutkan ke <b>Gerbong 5</b>!',
+    cars: [null, 85, 72, 59, null], ans: [98, 85, 72, 59, 46], op: '−', diff: 13
+  }
+];
+
+// ZONA 3A (Soal 9–11): Detektif Gerbong Rusak
+const Z3_DET_DATA = [
+  {
+    id: 'z3_q9', no: 9, icon: '🏅',
+    story: '<b>Kereta Nomor Lomba (Pola Membesar):</b> Barisan nomor berikut seharusnya <b>membesar tetap</b>, tetapi ada <b>1 gerbong yang rusak angkanya</b>! Klik gerbong yang rusak lalu perbaiki dengan tombol <b>+1 / −1</b> sampai semua busur selisih menyala hijau sama!',
+    init: [14, 21, 29, 35, 42], brokenIdx: 2, fixedVal: 28, op: '+', diff: 7
+  },
+  {
+    id: 'z3_q10', no: 10, icon: '🎟️',
+    story: '<b>Sisa Kupon Makan Sehat (Pola Mengecil):</b> Sisa kupon berkurang tetap setiap kelas mengambil jatahnya, namun ada <b>1 gerbong yang keliru catat</b>! Klik gerbong tersebut dan perbaiki angkanya!',
+    init: [92, 83, 74, 66, 56], brokenIdx: 3, fixedVal: 65, op: '−', diff: 9
+  },
+  {
+    id: 'z3_q11', no: 11, icon: '💧',
+    story: '<b>Ketinggian Air Tandon Sekolah (Awas Gerbong Awal!):</b> Volume air berkurang tetap tiap jam, tetapi <b>salah satu gerbong salah ukur</b>! Cek busur selisihnya, klik gerbong yang rusak, lalu perbaiki!',
+    init: [88, 75, 65, 55, 45], brokenIdx: 0, fixedVal: 85, op: '−', diff: 10
+  }
+];
+
+// ZONA 3B (Soal 12): Papan Loncat 100
+const Z3_Q12_ANS = [17, 28, 39, 50, 61, 72, 83];
+
+// =========================================================================
+// STATE INTERAKTIF
+// =========================================================================
+const detState = {};   // { id: { picked: -1|0..4, vals: [v0..v4] } }
+const q12Marks = new Set();
+
+// =========================================================================
+// BANGUN SEMUA 4 ZONA
+// =========================================================================
+function buildAllZones() {
+  renderTrainZone('zone1Container', Z1_DATA, 1);
+  renderTrainZone('zone2Container', Z2_DATA, 2);
+  renderZone3();
+  renderZone4();
+}
+
+// ---------- ZONA 1 & ZONA 2: KERETA LOMPATAN ----------
+function renderTrainZone(containerId, list, lvl) {
+  const wrap = document.getElementById(containerId);
+  const isShrink = (lvl === 2);
+  wrap.innerHTML = list.map(q => {
+    let bridgeHtml = '';
+    if (q.bridgeObj) {
+      const sz = q.bridgeCounts[0] >= 20 ? 15 : 18;
+      bridgeHtml = `<div class="bridge-grid">${q.bridgeCounts.map((cnt, idx) => {
+        let objs = '';
+        for (let i = 0; i < cnt; i++) objs += getObjSVG(q.bridgeObj, sz);
+        return `<div class="bridge-box"><span class="bridge-lbl">Gambar Tahap ${idx + 1}</span><div class="bridge-objs">${objs}</div></div>`;
+      }).join('')}</div>`;
+    }
+
+    let carsHtml = '';
+    for (let i = 0; i < 5; i++) {
+      const isBlank = (q.cars[i] === null);
+      const inner = isBlank
+        ? `<input type="tel" class="car-in lkpd-val lvl${lvl}" data-ans="${q.ans[i]}" name="${q.id}_c${i+1}" placeholder="?">`
+        : `<span>${q.cars[i]}</span>`;
+
+      carsHtml += `
+        <div class="car-unit">
+          <span class="car-lbl">Gerbong ${i + 1}</span>
+          <div class="train-car ${isShrink ? 'teal-car' : ''} ${isBlank ? 'blank-car' : ''}">${inner}</div>
+          <div class="car-wheels"><span class="wheel"></span><span class="wheel"></span></div>
+        </div>`;
+      if (i < 4) {
+        carsHtml += `
+          <div class="coupler">
+            <span class="jump-arc ${isShrink ? 'teal-arc' : ''}">${q.op} ?</span>
+            <span class="coupler-bar"></span>
+          </div>`;
+      }
+    }
+
+    return `
+    <div class="q-card" id="card_${q.id}">
+      <div class="q-header">
+        <span class="q-no">Soal ${q.no}</span>
+        <div class="q-story">${q.icon} ${q.story}</div>
+      </div>
+
+      ${bridgeHtml}
+      <div class="train-wrap"><div class="train-track">${carsHtml}</div></div>
+
+      <div class="eq-bar ${isShrink ? 'teal-bar' : ''}">
+        <span>Aturan Pola Bilangan: <b>${isShrink ? 'Mengecil (−)' : 'Membesar (+)'}</b></span>
+        <span>${q.op}</span>
+        <input type="tel" class="m-in final lkpd-val lvl${lvl}" data-ans="${q.diff}" name="${q.id}_rule" placeholder="?">
+        <span>setiap gerbong!</span>
+      </div>
+      <div class="q-hint" id="hint_${q.id}"></div>
+    </div>`;
+  }).join('');
+}
+
+// ---------- ZONA 3: DETEKTIF GERBONG RUSAK (Q9–11) & PAPAN LONCAT 100 (Q12) ----------
+function renderZone3() {
+  const wrap = document.getElementById('zone3Container');
+
+  const detHtml = Z3_DET_DATA.map(q => {
+    detState[q.id] = { picked: -1, vals: [...q.init] };
+    return `
+    <div class="q-card" id="card_${q.id}">
+      <div class="q-header">
+        <span class="q-no">Soal ${q.no}</span>
+        <div class="q-story">${q.icon} ${q.story}</div>
+      </div>
+
+      <div class="train-wrap">
+        <div class="train-track" id="dtrack_${q.id}"></div>
+        <div class="det-editor" id="dedit_${q.id}">👆 Klik salah satu gerbong yang angkanya salah untuk mulai memperbaikinya!</div>
+      </div>
+      <input type="hidden" class="lkpd-val" id="hid_${q.id}" name="${q.id}_det" value="">
+
+      <div class="eq-bar amber-bar">
+        <span>Gerbong Rusak = Gerbong</span>
+        <input type="tel" class="m-in lkpd-val lvl3" data-ans="${q.brokenIdx + 1}" name="${q.id}_bidx" placeholder="?">
+        <span>&nbsp;|&nbsp; Angka Benar =</span>
+        <input type="tel" class="m-in final lkpd-val lvl3" data-ans="${q.fixedVal}" name="${q.id}_fix" placeholder="?">
+        <span>&nbsp;|&nbsp; Aturan: ${q.op}</span>
+        <input type="tel" class="m-in lkpd-val lvl3" data-ans="${q.diff}" name="${q.id}_rule" placeholder="?">
+      </div>
+      <div class="q-hint" id="hint_${q.id}"></div>
+    </div>`;
+  }).join('');
+
+  // Soal 12: Papan Loncat 100
+  let cells100 = '';
+  for (let n = 1; n <= 100; n++) {
+    cells100 += `<div class="nb-cell ${n === 17 ? 'start-cell' : ''}" id="nb12_${n}" onclick="toggleQ12Num(${n})">${n}</div>`;
+  }
+  const q12Html = `
+  <div class="q-card" id="card_z3_q12">
+    <div class="q-header">
+      <span class="q-no">Soal 12</span>
+      <div class="q-story">🐸 <b>Papan Loncat 100 (+11):</b> Katak mulai berdiri di angka <b>17</b> lalu melompat <b>membesar +11</b> sebanyak 6 kali (hingga total <b>7 angka menyala</b> termasuk 17!). Klik ke-7 angka pola tersebut pada Papan 100 di bawah ini, lalu tuliskan bilangan ke-6 dan ke-7!</div>
+    </div>
+
+    <div class="board100-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <span class="stock-pill" id="q12Stat">Angka menyala: <b>0</b> / 7 (Mulai dari 17, aturan +11)</span>
+        <button type="button" class="btn-light btn-sm" onclick="clearQ12Board()">🧹 Bersihkan Papan</button>
+      </div>
+      <div class="num-board">${cells100}</div>
+    </div>
+    <input type="hidden" class="lkpd-val" id="hid_z3_q12" name="z3_q12_board" value="">
+
+    <div class="eq-bar amber-bar">
+      <span>Bilangan ke-6 =</span>
+      <input type="tel" class="m-in final lkpd-val lvl3" data-ans="72" name="z3_q12_n6" placeholder="?">
+      <span>&nbsp;|&nbsp; Bilangan ke-7 =</span>
+      <input type="tel" class="m-in final lkpd-val lvl3" data-ans="83" name="z3_q12_n7" placeholder="?">
+    </div>
+    <div class="q-hint" id="hint_z3_q12"></div>
+  </div>`;
+
+  wrap.innerHTML = detHtml + q12Html;
+  Z3_DET_DATA.forEach(q => refreshDetTrain(q.id, false));
+}
+
+function pickDetCar(id, idx) {
+  if (readOnlyMode) return;
+  const q = Z3_DET_DATA.find(x => x.id === id);
+  const st = detState[id];
+  if (st.picked !== idx) {
+    st.vals = [...q.init];
+    st.picked = idx;
+  }
+  refreshDetTrain(id, true);
+}
+
+function stepDetCar(id, delta) {
+  if (readOnlyMode) return;
+  const st = detState[id];
+  if (st.picked === -1) return;
+  st.vals[st.picked] = Math.max(1, Math.min(100, st.vals[st.picked] + delta));
+  refreshDetTrain(id, true);
+}
+
+function refreshDetTrain(id, triggerProgress = true) {
+  const q = Z3_DET_DATA.find(x => x.id === id);
+  const st = detState[id];
+  const v = st.vals;
+  const diffs = [v[1] - v[0], v[2] - v[1], v[3] - v[2], v[4] - v[3]];
+  const allSame = diffs.every(d => d === diffs[0] && d !== 0);
+  const expDiff = q.op === '+' ? q.diff : -q.diff;
+  const fmt = d => (d > 0 ? `+${d}` : `${d}`);
+
+  let html = '';
+  for (let i = 0; i < 5; i++) {
+    const isPicked = (st.picked === i);
+    const carCls = allSame ? 'car-ok' : (isPicked ? 'picked-broken' : '');
+    html += `
+      <div class="car-unit">
+        <span class="car-lbl">Gerbong ${i + 1}</span>
+        <div class="train-car det-car ${carCls}" onclick="pickDetCar('${id}', ${i})">${v[i]}</div>
+        <div class="car-wheels"><span class="wheel"></span><span class="wheel"></span></div>
+      </div>`;
+    if (i < 4) {
+      const arcCls = allSame ? 'arc-ok' : (diffs[i] === expDiff ? '' : 'arc-bad');
+      html += `
+        <div class="coupler">
+          <span class="jump-arc ${arcCls}">${fmt(diffs[i])}</span>
+          <span class="coupler-bar"></span>
+        </div>`;
+    }
+  }
+  document.getElementById('dtrack_' + id).innerHTML = html;
+
+  const ed = document.getElementById('dedit_' + id);
+  if (st.picked === -1) {
+    ed.innerHTML = `👆 Klik salah satu gerbong yang angkanya salah untuk mulai memperbaikinya!`;
+  } else {
+    ed.innerHTML = `
+      <span>🔧 Memperbaiki <b>Gerbong ${st.picked + 1}</b> (Nilai: <b>${v[st.picked]}</b>):</span>
+      <button type="button" class="mini-btn minus" onclick="stepDetCar('${id}', -5)">−5</button>
+      <button type="button" class="mini-btn minus" onclick="stepDetCar('${id}', -1)">−1</button>
+      <button type="button" class="mini-btn plus" onclick="stepDetCar('${id}', 1)">+1</button>
+      <button type="button" class="mini-btn plus" onclick="stepDetCar('${id}', 5)">+5</button>
+      ${allSame ? '<span style="color:#15803d; font-weight:900;">✅ Seluruh busur sudah sama!</span>' : ''}`;
+  }
+
+  document.getElementById('hid_' + id).value = st.picked !== -1 ? JSON.stringify(st) : '';
+  if (triggerProgress) { clearHint(id); updateProgress(); }
+}
+
+function toggleQ12Num(n, triggerProgress = true) {
+  if (readOnlyMode && triggerProgress) return;
+  const cell = document.getElementById('nb12_' + n);
+  if (!cell) return;
+  cell.classList.remove('nb-ok', 'nb-err');
+  if (q12Marks.has(n)) { q12Marks.delete(n); cell.classList.remove('jumped'); }
+  else { q12Marks.add(n); cell.classList.add('jumped'); }
+  syncQ12Hidden(triggerProgress);
+}
+
+function clearQ12Board() {
+  if (readOnlyMode) return;
+  q12Marks.clear();
+  for (let n = 1; n <= 100; n++) {
+    const c = document.getElementById('nb12_' + n);
+    if (c) c.classList.remove('jumped', 'nb-ok', 'nb-err');
+  }
+  syncQ12Hidden(true);
+}
+
+function syncQ12Hidden(triggerProgress = true) {
+  const arr = [...q12Marks].sort((a, b) => a - b);
+  document.getElementById('q12Stat').innerHTML = `Angka menyala: <b>${arr.length}</b> / 7 (Mulai dari 17, aturan +11)`;
+  document.getElementById('hid_z3_q12').value = arr.length ? JSON.stringify(arr) : '';
+  if (triggerProgress) { clearHint('z3_q12'); updateProgress(); }
+}
+
+// ---------- ZONA 4: PABRIK KREATOR POLA BILANGAN (Q13–14) & GRAFIK TANGGA (Q15–16) ----------
+function renderZone4() {
+  const wrap = document.getElementById('zone4Container');
+
+  const makeCreatorTrain = (id, no, mode) => {
+    const isGrow = (mode === 'grow');
+    const story = isGrow
+      ? `🏭 <b>Pabrik Pola Bilangan Membesar (Karya Kelompokmu!):</b> Rancang sendiri deret <b>5 bilangan membesar tetap</b> untuk nomor kursi panggung sekolah! Syarat: Bilangan 1 antara <b>5 sampai 25</b>, bertambah tetap minimal <b>+6</b> tiap gerbong, dan Bilangan 5 maksimal <b>100</b>!`
+      : `🏭 <b>Pabrik Pola Bilangan Mengecil (Karya Kelompokmu!):</b> Ciptakan sendiri deret <b>5 bilangan mengecil tetap</b> untuk jadwal stok koperasi harian! Syarat: Bilangan 1 antara <b>60 sampai 100</b>, berkurang tetap minimal <b>−7</b> tiap gerbong, dan Bilangan 5 minimal <b>1</b>!`;
+
+    let cars = '';
+    for (let i = 0; i < 5; i++) {
+      cars += `
+        <div class="car-unit">
+          <span class="car-lbl">Suku ${i + 1}</span>
+          <div class="train-car blank-car" id="ccar_${id}_${i}">
+            <input type="tel" class="car-in lkpd-val" id="cin_${id}_${i}" name="${id}_c${i+1}" placeholder="?" oninput="updateCreatorArcs('${id}')">
+          </div>
+          <div class="car-wheels"><span class="wheel"></span><span class="wheel"></span></div>
+        </div>`;
+      if (i < 4) {
+        cars += `
+          <div class="coupler">
+            <span class="jump-arc" id="carc_${id}_${i}">?</span>
+            <span class="coupler-bar"></span>
+          </div>`;
+      }
+    }
+
+    return `
+    <div class="q-card" id="card_${id}">
+      <div class="q-header">
+        <span class="q-no">Soal ${no}</span>
+        <div class="q-story">${story}</div>
+      </div>
+
+      <div class="train-wrap">
+        <div class="train-track">${cars}</div>
+        <div style="text-align:center; margin-top:10px; font-size:13px; font-weight:800; color:var(--slate);" id="cstat_${id}">
+          ✍️ Ketik 5 bilangan sesuai syarat — busur di atas akan mengecek selisihnya secara otomatis!
+        </div>
+      </div>
+
+      <div class="eq-bar rose-bar">
+        <span>Aturan Pola Bilangan Karya Kelompokku: <b>${isGrow ? 'Membesar (+)' : 'Mengecil (−)'}</b></span>
+        <span>${isGrow ? '+' : '−'}</span>
+        <input type="tel" class="m-in final lkpd-val" id="crule_${id}" name="${id}_rule" placeholder="?">
+      </div>
+      <div class="q-hint" id="hint_${id}"></div>
+    </div>`;
+  };
+
+  // Soal 15: Grafik Tangga Tabungan (16, 28, 40, 52, [64], [76], [88], aturan +12)
+  const q15Fixed = [16, 28, 40, 52];
+  const q15Ans   = [64, 76, 88];
+  const q15Bars = [
+    ...q15Fixed.map((v, i) => `
+      <div class="stair-col">
+        <span class="stair-val">${v}</span>
+        <div class="stair-bar" style="height:${v}%;"></div>
+      </div>`),
+    ...q15Ans.map((v, i) => `
+      <div class="stair-col">
+        <span class="stair-val" id="s15v_${i}">?</span>
+        <div class="stair-bar user-bar" id="s15b_${i}" style="height:8%;"></div>
+      </div>`)
+  ].join('');
+  const q15Lbls = [
+    ...q15Fixed.map((_, i) => `<div class="stair-lbl-col"><span>Hari ${i + 1}</span></div>`),
+    ...q15Ans.map((v, i) => `
+      <div class="stair-lbl-col">
+        <span>⭐ Hari ${i + 5}</span>
+        <input type="tel" class="m-in lkpd-val lvl4" style="width:54px; height:34px; font-size:15px;" data-ans="${v}" id="s15in_${i}" name="z4_q15_h${i+5}" placeholder="?" oninput="syncStairChart('15', ${i})">
+      </div>`)
+  ].join('');
+
+  // Soal 16: Grafik Tangga Persediaan Air Mineral (100, 86, 72, [58], [44], [30], aturan -14)
+  const q16Fixed = [100, 86, 72];
+  const q16Ans   = [58, 44, 30];
+  const q16Bars = [
+    ...q16Fixed.map((v, i) => `
+      <div class="stair-col">
+        <span class="stair-val">${v}</span>
+        <div class="stair-bar teal-bar-col" style="height:${v}%;"></div>
+      </div>`),
+    ...q16Ans.map((v, i) => `
+      <div class="stair-col">
+        <span class="stair-val" id="s16v_${i}">?</span>
+        <div class="stair-bar user-bar" id="s16b_${i}" style="height:8%;"></div>
+      </div>`)
+  ].join('');
+  const q16Lbls = [
+    ...q16Fixed.map((_, i) => `<div class="stair-lbl-col"><span>Jam ${i + 1}</span></div>`),
+    ...q16Ans.map((v, i) => `
+      <div class="stair-lbl-col">
+        <span>⭐ Jam ${i + 4}</span>
+        <input type="tel" class="m-in lkpd-val lvl4" style="width:54px; height:34px; font-size:15px;" data-ans="${v}" id="s16in_${i}" name="z4_q16_j${i+4}" placeholder="?" oninput="syncStairChart('16', ${i})">
+      </div>`)
+  ].join('');
+
+  wrap.innerHTML =
+    makeCreatorTrain('z4_q13', 13, 'grow') +
+    makeCreatorTrain('z4_q14', 14, 'shrink') +
+    `
+    <!-- SOAL 15: GRAFIK TANGGA TABUNGAN MEMBESAR -->
+    <div class="q-card" id="card_z4_q15">
+      <div class="q-header">
+        <span class="q-no">Soal 15</span>
+        <div class="q-story">📊 <b>Grafik Tangga Tabungan Bakti Sosial:</b> Tabungan kelas IV (dalam ribuan rupiah) naik tetap setiap hari: Hari 1 = <b>16</b>, Hari 2 = <b>28</b>, Hari 3 = <b>40</b>, Hari 4 = <b>52</b>. Ketik prediksi tabungan pada <b>Hari 5, 6, dan 7</b> (batang grafik otomatis naik membentuk tangga rapi!) lalu tulis aturannya!</div>
+      </div>
+
+      <div class="stair-stage">
+        <div class="stair-chart">${q15Bars}</div>
+        <div class="stair-labels">${q15Lbls}</div>
+      </div>
+
+      <div class="eq-bar">
+        <span>Aturan Kenaikan Tabungan: +</span>
+        <input type="tel" class="m-in final lkpd-val lvl4" data-ans="12" name="z4_q15_rule" placeholder="?">
+        <span>ribu rupiah setiap hari!</span>
+      </div>
+      <div class="q-hint" id="hint_z4_q15"></div>
+    </div>
+
+    <!-- SOAL 16: GRAFIK TANGGA PERSEDIAAN MENGECIL DARI 100 -->
+    <div class="q-card" id="card_z4_q16">
+      <div class="q-header">
+        <span class="q-no">Soal 16</span>
+        <div class="q-story">📉 <b>Grafik Tangga Air Mineral Lomba Olahraga (Mulai 100):</b> Sekolah menyediakan <b>100 botol</b> air mineral yang berkurang tetap setiap jam: Jam 1 = <b>100</b>, Jam 2 = <b>86</b>, Jam 3 = <b>72</b>. Lengkapi sisa botol pada <b>Jam 4, 5, dan 6</b> agar tangga grafiknya turun merata, lalu tuliskan aturan pengurangannya!</div>
+      </div>
+
+      <div class="stair-stage">
+        <div class="stair-chart">${q16Bars}</div>
+        <div class="stair-labels">${q16Lbls}</div>
+      </div>
+
+      <div class="eq-bar teal-bar">
+        <span>Aturan Pengurangan Persediaan: −</span>
+        <input type="tel" class="m-in final lkpd-val lvl4" data-ans="14" name="z4_q16_rule" placeholder="?">
+        <span>botol setiap jam!</span>
+      </div>
+      <div class="q-hint" id="hint_z4_q16"></div>
+    </div>`;
+}
+
+function getCreatorNums(id) {
+  const nums = [];
+  for (let i = 0; i < 5; i++) {
+    const raw = document.getElementById(`cin_${id}_${i}`).value.trim();
+    nums.push(raw === '' || isNaN(Number(raw)) ? null : Number(raw));
+  }
+  return nums;
+}
+
+function evaluateCreatorTrain(id) {
+  const nums = getCreatorNums(id);
+  const diffs = [];
+  for (let i = 0; i < 4; i++) {
+    diffs.push((nums[i] !== null && nums[i + 1] !== null) ? (nums[i + 1] - nums[i]) : null);
+  }
+  if (nums.some(x => x === null)) return { ok: false, diffs, msg: 'Isi seluruh 5 gerbong bilangan terlebih dahulu!' };
+  if (nums.some(x => !Number.isInteger(x))) return { ok: false, diffs, msg: 'Gunakan bilangan cacah bulat saja!' };
+
+  const allSame = diffs.every(d => d === diffs[0]);
+  if (id === 'z4_q13') {
+    if (nums[0] < 5 || nums[0] > 25) return { ok: false, diffs, msg: 'Bilangan 1 harus di antara 5 sampai 25!' };
+    if (nums[4] > 100) return { ok: false, diffs, msg: 'Bilangan 5 tidak boleh melebihi 100!' };
+    if (!diffs.every(d => d > 0)) return { ok: false, diffs, msg: 'Semua bilangan harus MEMBESAR dari kiri ke kanan!' };
+    if (!allSame) return { ok: false, diffs, msg: `Selisih antargerbong belum tetap (${diffs.join(', ')})! Samakan penambahan setiap gerbong.` };
+    if (diffs[0] < 6) return { ok: false, diffs, msg: 'Penambahan tetap tiap gerbong minimal +6!' };
+    return { ok: true, diffs, absDiff: diffs[0] };
+  } else {
+    if (nums[0] < 60 || nums[0] > 100) return { ok: false, diffs, msg: 'Bilangan 1 harus di antara 60 sampai 100!' };
+    if (nums[4] < 1) return { ok: false, diffs, msg: 'Bilangan 5 harus minimal 1 (tidak boleh nol atau negatif)!' };
+    if (!diffs.every(d => d < 0)) return { ok: false, diffs, msg: 'Semua bilangan harus MENGECIL dari kiri ke kanan!' };
+    if (!allSame) return { ok: false, diffs, msg: `Selisih pengurangan belum tetap (${diffs.join(', ')})! Samakan pengurangan setiap gerbong.` };
+    if (Math.abs(diffs[0]) < 7) return { ok: false, diffs, msg: 'Pengurangan tetap tiap gerbong minimal −7!' };
+    return { ok: true, diffs, absDiff: Math.abs(diffs[0]) };
+  }
+}
+
+function updateCreatorArcs(id) {
+  const ev = evaluateCreatorTrain(id);
+  const fmt = d => (d === null ? '?' : (d > 0 ? `+${d}` : `${d}`));
+  const allFilled = ev.diffs.every(d => d !== null);
+  const allSame = allFilled && ev.diffs.every(d => d === ev.diffs[0] && d !== 0);
+
+  for (let i = 0; i < 4; i++) {
+    const arc = document.getElementById(`carc_${id}_${i}`);
+    if (!arc) continue;
+    arc.textContent = fmt(ev.diffs[i]);
+    arc.classList.remove('arc-ok', 'arc-bad');
+    if (ev.ok) arc.classList.add('arc-ok');
+    else if (allFilled && !allSame) arc.classList.add('arc-bad');
+  }
+  for (let i = 0; i < 5; i++) {
+    const car = document.getElementById(`ccar_${id}_${i}`);
+    if (car) {
+      car.classList.remove('car-ok');
+      if (ev.ok) car.classList.add('car-ok');
+    }
+  }
+  const st = document.getElementById('cstat_' + id);
+  if (st) {
+    st.innerHTML = ev.ok
+      ? `<span style="color:#15803d;">✅ Hebat! Pola bilangan karyamu sah dan memiliki selisih tetap (${id === 'z4_q13' ? '+' : '−'}${ev.absDiff})!</span>`
+      : `⚙️ ${ev.msg}`;
+  }
+  clearHint(id);
+}
+
+function syncStairChart(qNum, idx) {
+  const inp = document.getElementById(`s${qNum}in_${idx}`);
+  const bar = document.getElementById(`s${qNum}b_${idx}`);
+  const lbl = document.getElementById(`s${qNum}v_${idx}`);
+  if (!inp || !bar || !lbl) return;
+  const raw = inp.value.trim();
+  const num = Number(raw);
+  if (raw === '' || isNaN(num)) {
+    bar.style.height = '8%';
+    lbl.textContent = '?';
+  } else {
+    const pct = Math.max(6, Math.min(100, num));
+    bar.style.height = pct + '%';
+    lbl.textContent = num;
+  }
+}
+
+function flashHint(id, msg) {
+  const el = document.getElementById('hint_' + id);
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+}
+function clearHint(id) {
+  const el = document.getElementById('hint_' + id);
+  if (el) { el.textContent = ''; el.classList.remove('show'); }
+}
+
+function sameNumberSet(setA, arrB) {
+  if (setA.size !== arrB.length) return false;
+  return arrB.every(x => setA.has(x));
+}
+
+// =========================================================================
+// VALIDASI GAMIFIKASI PER ZONA
+// =========================================================================
+function checkLevel(lvl) {
+  let allCorrect = true;
+
+  // 1. Cek semua input standar dengan data-ans pada level ini
+  const inputs = document.querySelectorAll('.lvl' + lvl + ':not([readonly])');
+  inputs.forEach(inp => {
+    inp.classList.remove('correct', 'wrong');
+    if (inp.value.trim() === String(inp.dataset.ans).trim()) {
+      inp.classList.add('correct');
+    } else {
+      inp.classList.add('wrong');
+      allCorrect = false;
+      setTimeout(() => inp.classList.remove('wrong'), 500);
+    }
+  });
+
+  // 2. Feedback spesifik & validasi widget per zona
+  if (lvl === 1 || lvl === 2) {
+    const list = lvl === 1 ? Z1_DATA : Z2_DATA;
+    list.forEach(q => {
+      clearHint(q.id);
+      const card = document.getElementById('card_' + q.id);
+      card.classList.remove('card-correct', 'card-wrong');
+      const eqOk = [...card.querySelectorAll('.lvl' + lvl)].every(el => el.classList.contains('correct'));
+      if (!eqOk) {
+        card.classList.add('card-wrong');
+        flashHint(q.id, `⚠️ Periksa kembali selisih tetap antargerbong (${q.op}${q.diff}) dan hitung ulang kotak gerbong yang bertanda merah!`);
+      } else {
+        card.classList.add('card-correct');
+        card.querySelectorAll('.jump-arc').forEach(a => { a.textContent = `${q.op}${q.diff}`; a.classList.add('arc-ok'); });
+      }
+    });
+  } else if (lvl === 3) {
+    // Soal 9–11 (Detektif Gerbong Rusak)
+    Z3_DET_DATA.forEach(q => {
+      clearHint(q.id);
+      const card = document.getElementById('card_' + q.id);
+      card.classList.remove('card-correct', 'card-wrong');
+      const st = detState[q.id];
+      const trainOk = (st.picked === q.brokenIdx && st.vals[q.brokenIdx] === q.fixedVal);
+      const eqOk = [...card.querySelectorAll('.lvl3')].every(el => el.classList.contains('correct'));
+      if (!trainOk) {
+        allCorrect = false; card.classList.add('card-wrong');
+        flashHint(q.id, st.picked === -1
+          ? `⚠️ Klik dulu gerbong yang angkanya salah, lalu perbaiki dengan tombol +1 / −1 sampai semua busur menyala hijau!`
+          : `⚠️ Gerbong yang diperbaiki belum tepat! Amati busur selisih berwarna merah lalu perbaiki gerbong yang merusak selisih tetap.`);
+      } else if (!eqOk) {
+        card.classList.add('card-wrong');
+        flashHint(q.id, `⚠️ Keretamu sudah diperbaiki dengan tepat! Periksa kembali isian nomor gerbong, angka benar, dan aturan di bawah.`);
+      } else card.classList.add('card-correct');
+    });
+
+    // Soal 12 (Papan Loncat 100)
+    clearHint('z3_q12');
+    const c12 = document.getElementById('card_z3_q12');
+    c12.classList.remove('card-correct', 'card-wrong');
+    const boardOk = sameNumberSet(q12Marks, Z3_Q12_ANS);
+    for (let n = 1; n <= 100; n++) {
+      const cell = document.getElementById('nb12_' + n);
+      if (!cell) continue;
+      cell.classList.remove('nb-ok', 'nb-err');
+      if (q12Marks.has(n)) cell.classList.add(Z3_Q12_ANS.includes(n) ? 'nb-ok' : 'nb-err');
+    }
+    const q12EqOk = [...c12.querySelectorAll('.lvl3')].every(el => el.classList.contains('correct'));
+    if (!boardOk) {
+      allCorrect = false; c12.classList.add('card-wrong');
+      flashHint('z3_q12', `⚠️ Papan Loncat 100 belum tepat! Matikan angka berwarna merah dan nyalakan seluruh 7 angka mulai dari 17 lalu +11 terus (17, 28, ...).`);
+    } else if (!q12EqOk) {
+      c12.classList.add('card-wrong');
+      flashHint('z3_q12', `⚠️ Papan Loncat 100 sudah hijau semua! Tuliskan bilangan ke-6 dan ke-7 pada kotak di bawah.`);
+    } else c12.classList.add('card-correct');
+  } else if (lvl === 4) {
+    // Soal 13 & 14 (Validator Kreator Pola Bilangan!)
+    ['z4_q13', 'z4_q14'].forEach(cid => {
+      clearHint(cid);
+      const card = document.getElementById('card_' + cid);
+      const ruleInp = document.getElementById('crule_' + cid);
+      card.classList.remove('card-correct', 'card-wrong');
+      ruleInp.classList.remove('correct', 'wrong');
+
+      const ev = evaluateCreatorTrain(cid);
+      updateCreatorArcs(cid);
+      if (!ev.ok) {
+        allCorrect = false;
+        card.classList.add('card-wrong');
+        flashHint(cid, `⚠️ ${ev.msg}`);
+      } else {
+        if (ruleInp.value.trim() === String(ev.absDiff)) {
+          ruleInp.classList.add('correct');
+          for (let i = 0; i < 5; i++) document.getElementById(`cin_${cid}_${i}`).classList.add('correct');
+          card.classList.add('card-correct');
+        } else {
+          ruleInp.classList.add('wrong');
+          allCorrect = false;
+          card.classList.add('card-wrong');
+          flashHint(cid, `⚠️ Pola 5 bilangan karyamu sudah sah! Tuliskan angka selisih tetapnya (${ev.absDiff}) pada kotak aturan di bawah.`);
+          setTimeout(() => ruleInp.classList.remove('wrong'), 500);
+        }
+      }
+    });
+
+    // Soal 15 & 16 (Grafik Tangga)
+    ['z4_q15', 'z4_q16'].forEach(qid => {
+      clearHint(qid);
+      const card = document.getElementById('card_' + qid);
+      card.classList.remove('card-correct', 'card-wrong');
+      const eqOk = [...card.querySelectorAll('.lvl4')].every(el => el.classList.contains('correct'));
+      if (!eqOk) {
+        card.classList.add('card-wrong');
+        flashHint(qid, qid === 'z4_q15'
+          ? '⚠️ Periksa kembali kenaikan tetap (+12) pada Hari 5, 6, 7 agar tangga grafiknya naik merata!'
+          : '⚠️ Periksa kembali pengurangan tetap (−14) pada Jam 4, 5, 6 agar tangga grafiknya turun merata!');
+      } else card.classList.add('card-correct');
+    });
+  }
+
+  if (allCorrect) {
+    document.getElementById('level' + lvl).classList.add('completed');
+    if (lvl === 4) {
+      document.getElementById('msgFinal').style.display = 'block';
+      document.getElementById('sendBtn2').style.display = 'block';
+      document.getElementById('msgFinal').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      unlockedMax = Math.max(unlockedMax, lvl + 1);
+      const next = document.getElementById('level' + (lvl + 1));
+      if (next) {
+        next.classList.remove('locked');
+        next.classList.add('unlocked');
+        next.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  } else {
+    const firstWrong = document.querySelector(`#level${lvl} .card-wrong, #level${lvl} .wrong`);
+    if (firstWrong) firstWrong.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+// =========================================================================
+// PEMULIHAN STATE VISUAL (DRAF & ARSIP PENILAIAN GURU/SISWA)
+// =========================================================================
+function restoreInteractiveStates(answers) {
+  if (!answers) return;
+
+  // 1. Zona 3A (Detektif Gerbong)
+  Z3_DET_DATA.forEach(q => {
+    const raw = answers[q.id + '_det'];
+    if (raw) {
+      try {
+        const obj = JSON.parse(raw);
+        if (obj && Array.isArray(obj.vals) && obj.vals.length === 5) {
+          detState[q.id] = { picked: Number(obj.picked), vals: obj.vals.map(Number) };
+          refreshDetTrain(q.id, false);
+        }
+      } catch (e) {}
+    }
+  });
+
+  // 2. Zona 3B (Papan Loncat 100)
+  if (answers.z3_q12_board) {
+    try {
+      const arr = JSON.parse(answers.z3_q12_board);
+      q12Marks.clear();
+      if (Array.isArray(arr)) arr.forEach(n => toggleQ12Num(Number(n), false));
+    } catch (e) {}
+  }
+
+  // 3. Zona 4 (Busur Kreator Q13–14 & Grafik Tangga Q15–16)
+  updateCreatorArcs('z4_q13');
+  updateCreatorArcs('z4_q14');
+  for (let i = 0; i < 3; i++) {
+    syncStairChart('15', i);
+    syncStairChart('16', i);
+  }
+}
+
+function normalizeDateForInput(raw) {
+  if (!raw) return '';
+  const s = String(raw).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const d = new Date(s);
+  if (!isNaN(d.getTime())) {
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+  return '';
+}
+
+// =========================================================================
+// MESIN LMS V4.2 (KONTRAK PAYLOAD GAS + TANGGAL KALENDER)
+// =========================================================================
+document.addEventListener("DOMContentLoaded", () => {
+  buildAllZones();
+  if (submissionId) {
+    loadLMSViewMode();
+  } else {
+    fetchStudents();
+    loadDraft();
+    setupInputs();
+    updateProgress();
+  }
+});
+
+async function fetchStudents() {
+  const statusText = document.getElementById("dbStatusText");
+  const btnAdd = document.getElementById("btnAddMember");
+  try {
+    let res = await fetch(ENDPOINT + "?action=getStudents");
+    let result = await res.json();
+    if (result.status === 'success') {
+      studentList = result.data;
+      statusText.innerHTML = "✅ Database Siswa Terhubung. Ketik NISN anggota kelompok lalu klik Cari & Tambah.";
+      btnAdd.disabled = false;
+      try {
+        let sess = JSON.parse(localStorage.getItem('sdn1_sukahaji_lms_session') || 'null');
+        if (sess && sess.user && sess.user.role === 'Siswa') {
+          if (!groupMembers.find(m => m.nisn === String(sess.user.username))) {
+            groupMembers.push({ nisn: String(sess.user.username), nama: sess.user.nama });
+            renderMembers();
+            updateProgress();
+          }
+        }
+      } catch (e) {}
+    }
+  } catch (e) { statusText.innerHTML = "⚠️ Gagal memuat database."; }
+}
+
+document.getElementById("btnAddMember").onclick = () => {
+  let nisnInput = document.getElementById("inNisn").value.trim();
+  if (!nisnInput) return;
+  let found = studentList.find(s => String(s.nisn) === nisnInput);
+  if (!found) return showModal("<h3>❌ NISN Tidak Ditemukan</h3><button class='btn-main' onclick='closeModal()'>Tutup</button>");
+  if (groupMembers.find(m => m.nisn === found.nisn)) return;
+  if (groupMembers.length >= 5) return showModal("<h3>⚠️ Kelompok Penuh</h3><button class='btn-light' onclick='closeModal()'>Tutup</button>");
+  groupMembers.push({ nisn: found.nisn, nama: found.nama });
+  renderMembers();
+  document.getElementById("inNisn").value = "";
+  updateProgress();
+};
+
+function renderMembers() {
+  document.getElementById("memberList").innerHTML = groupMembers.map((m, i) => `
+    <div class="member-badge">${m.nama} (${m.nisn}) <span onclick="removeMember(${i})">✖</span></div>
+  `).join('');
+  document.getElementById("readonlyMemberList").innerHTML = groupMembers.map((m, i) => `
+    <div class="readonly-item"><span>${i + 1}.</span> <span>${m.nama}</span> <span style="color:#64748b; font-size:12px; margin-left:auto;">NISN: ${m.nisn}</span></div>
+  `).join('');
+}
+function removeMember(idx) { groupMembers.splice(idx, 1); renderMembers(); updateProgress(); }
+
+function getValFields() { return [...document.querySelectorAll(".lkpd-val")]; }
+
+function collect() {
+  let d = {};
+  getValFields().forEach(el => { if (el.name) d[el.name] = el.value; });
+  const tglVal = document.querySelector('[name="tanggal"]').value;
+  if (tglVal) d.tanggal = tglVal;
+  return d;
+}
+
+function setupInputs() {
+  getValFields().forEach(el => {
+    el.addEventListener("input", updateProgress);
+    el.addEventListener("change", updateProgress);
+  });
+  document.querySelector('[name="tanggal"]').addEventListener("input", updateProgress);
+  document.querySelector('[name="tanggal"]').addEventListener("change", updateProgress);
+}
+
+function updateProgress() {
+  const vals = getValFields();
+  let filled = 0;
+  vals.forEach(x => {
+    const v = String(x.value || "").trim();
+    if (v && v !== "[]" && v !== "{}") filled++;
+  });
+  if (String(document.querySelector('[name="tanggal"]').value).trim()) filled++;
+  const pct = Math.min(100, Math.round((filled + (groupMembers.length > 0 ? 1 : 0)) / (vals.length + 2) * 100));
+  document.getElementById("progressBar").style.width = pct + "%";
+}
+
+document.getElementById("saveBtn").onclick = () => {
+  localStorage.setItem(STORAGE, JSON.stringify({
+    members: groupMembers,
+    tanggal: document.querySelector('[name="tanggal"]').value,
+    unlockedMax: unlockedMax,
+    answers: collect()
+  }));
+  showModal("<div style='font-size:46px'>💾</div><h3>Draf Tersimpan</h3><p>Semua jawaban kereta lompatan, papan 100, dan pola bilangan karyamu sudah tersimpan di perangkat ini.</p><button class='btn-main' onclick='closeModal()'>Lanjut</button>");
+};
+
+function loadDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORAGE));
+    if (!d) return;
+    if (d.members) { groupMembers = d.members; renderMembers(); }
+    if (d.tanggal) document.querySelector('[name="tanggal"]').value = normalizeDateForInput(d.tanggal);
+    if (d.unlockedMax && d.unlockedMax > 1) {
+      unlockedMax = d.unlockedMax;
+      for (let i = 2; i <= unlockedMax; i++) {
+        const el = document.getElementById('level' + i);
+        if (el) { el.classList.remove('locked'); el.classList.add('unlocked'); }
+      }
+    }
+    if (d.answers) {
+      getValFields().forEach(el => { if (d.answers[el.name] !== undefined) el.value = d.answers[el.name]; });
+      restoreInteractiveStates(d.answers);
+    }
+  } catch (e) {}
+}
+
+document.getElementById("sendBtn").onclick = document.getElementById("sendBtn2").onclick = async () => {
+  let tgl = document.querySelector('[name="tanggal"]').value.trim();
+  if (groupMembers.length === 0 || !tgl) {
+    return showModal("<h3>⚠️ Belum Lengkap</h3><p>Isi Hari/Tanggal pada kalender dan pastikan Anggota Kelompok terisi!</p><button class='btn-light' onclick='closeModal()'>Tutup</button>");
+  }
+
+  showModal("<div class='spinner'></div><h3>Mengirim Karya &amp; Jawaban...</h3>");
+  let payload = {
+    action: 'submitLKPD',
+    lkpdId: LKPD_ID,
+    subject: SUBJECT,
+    hariTanggal: tgl,
+    materiPokok: document.querySelector('[name="materi"]').value,
+    members: groupMembers,
+    answers: JSON.stringify(collect())
+  };
+
+  try {
+    let res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    let result = await res.json();
+    if (result.status === 'success') {
+      localStorage.removeItem(STORAGE);
+      readOnlyMode = true;
+      document.querySelectorAll("input,select,textarea,button").forEach(el => el.disabled = true);
+      showModal(`<div style='font-size:52px'>✅</div><h3>Berhasil Dikirim!</h3><p>Seluruh jawaban pola bilangan dan karya kreatif kelompokmu telah masuk ke Dasbor Guru.</p>`);
+      document.getElementById("appbar").style.display = "none";
+    } else {
+      showModal("<h3>⚠️ Gagal Mengirim</h3><p>Silakan coba kirim kembali.</p><button class='btn-light' onclick='closeModal()'>Tutup</button>");
+    }
+  } catch (e) {
+    showModal("<h3>⚠️ Koneksi Terputus</h3><p>Periksa jaringan internet lalu coba lagi.</p><button class='btn-light' onclick='closeModal()'>Tutup</button>");
+  }
+};
+
+async function loadLMSViewMode() {
+  readOnlyMode = true;
+  document.getElementById("topActions").style.display = "none";
+  document.getElementById("statusText").style.display = "block";
+  document.getElementById("editGroupView").style.display = "none";
+  document.getElementById("readGroupView").style.display = "block";
+  showModal("<div class='spinner'></div><h3>Memuat Data Arsip...</h3>");
+
+  try {
+    let res = await fetch(ENDPOINT + "?action=getSubmission&lkpdId=" + encodeURIComponent(LKPD_ID) + "&submissionId=" + encodeURIComponent(submissionId));
+    let result = await res.json();
+    if (result.status === 'success') {
+      let answers = JSON.parse(result.answers || '{}');
+      if (result.members) { groupMembers = result.members; renderMembers(); }
+      else { document.getElementById("readonlyMemberList").innerHTML = `<div class="readonly-item"><i>(Anggota Tercatat di Database)</i></div>`; }
+
+      const tglEl = document.querySelector('[name="tanggal"]');
+      if (tglEl) {
+        const tglRestored = normalizeDateForInput(answers.tanggal || result.hariTanggal || '');
+        if (tglRestored) tglEl.value = tglRestored;
+      }
+
+      Object.keys(answers).forEach(k => {
+        if (k === 'tanggal') return;
+        let el = document.querySelector(`[name="${k}"]`);
+        if (el) el.value = answers[k];
+      });
+
+      restoreInteractiveStates(answers);
+
+      document.querySelectorAll('.game-level').forEach(el => {
+        el.classList.remove('locked');
+        el.classList.add('unlocked');
+        let ovr = el.querySelector('.lock-overlay');
+        if (ovr) ovr.remove();
+      });
+
+      document.querySelectorAll("input,select,textarea,button").forEach(el => {
+        if (!el.closest('#gradePanel')) {
+          el.disabled = true;
+          el.readOnly = true;
+        }
+      });
+      closeModal();
+
+      let panel = document.getElementById("gradePanel");
+      panel.classList.add("show");
+      let scale = document.getElementById("gradeScale");
+      let note  = document.getElementById("gradeNote");
+      let btn   = document.getElementById("lockGradeBtn");
+
+      if (viewMode === 'guru') {
+        if (result.gradeStatus === 'Sudah Dinilai') {
+          scale.value = result.grade;
+          note.value = result.feedback;
+          scale.disabled = true;
+          note.disabled = true;
+          btn.style.display = "none";
+          renderStars(scale.value);
+        } else {
+          btn.onclick = () => submitTeacherGrade(scale.value, note.value);
+        }
+      } else {
+        btn.style.display = "none";
+        scale.disabled = true;
+        note.disabled = true;
+        if (result.gradeStatus === 'Sudah Dinilai') {
+          scale.value = result.grade;
+          note.value = result.feedback;
+          renderStars(scale.value);
+        }
+      }
+    } else {
+      showModal("<h3>⚠️ Data Tidak Ditemukan</h3>");
+    }
+  } catch (e) { showModal("<h3>⚠️ Gagal Memuat Arsip</h3>"); }
+}
+
+function renderStars(v) {
+  const n = { A:4, B:3, C:2, D:1 }[v] || 0;
+  const st = document.getElementById("starRating");
+  st.textContent = '★'.repeat(n) + '☆'.repeat(4 - n);
+  st.style.color = n ? '#f59e0b' : '#cbd5e1';
+}
+document.getElementById("gradeScale").addEventListener("change", e => renderStars(e.target.value));
+
+async function submitTeacherGrade(grade, feedback) {
+  if (!grade) return alert("Pilih skala penilaian terlebih dahulu!");
+  let btn = document.getElementById("lockGradeBtn");
+  btn.disabled = true;
+  btn.innerText = "⏳ Menyimpan...";
+  try {
+    let res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'saveGrade',
+        lkpdId: LKPD_ID,
+        submissionId: submissionId,
+        grade: grade,
+        feedback: feedback
+      })
+    });
+    let result = await res.json();
+    if (result.status === 'success') {
+      btn.innerText = "✅ Tersimpan & Terdistribusi";
+      document.getElementById("gradeScale").disabled = true;
+      document.getElementById("gradeNote").disabled = true;
+    } else {
+      alert("Gagal menyimpan nilai.");
+      btn.disabled = false;
+      btn.innerText = "🔒 Simpan & Distribusikan Nilai";
+    }
+  } catch (e) {
+    alert("Koneksi gagal.");
+    btn.disabled = false;
+    btn.innerText = "🔒 Simpan & Distribusikan Nilai";
+  }
+}
+
+function showModal(html) { modalBody.innerHTML = html; modal.style.display = "grid"; }
+function closeModal() { modal.style.display = "none"; }
+</script>
+</body>
+</html>
